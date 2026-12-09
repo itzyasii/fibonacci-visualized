@@ -160,7 +160,7 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
   const [xUpper, setXUpper] = useState("2");
   const [yLower, setYLower] = useState("0");
   const [yUpper, setYUpper] = useState("1");
-  const parsed = useMemo(() => { try { const tree = parse(expression); if (mode !== "multi" && containsVariable(tree, "y")) throw new Error("This calculator uses one variable, x. Open the multivariable explorer to use y."); return { tree, error: "" }; } catch (e) { return { tree: null, error: e instanceof Error ? e.message : "Invalid expression." }; } }, [expression, mode]);
+  const parsed = useMemo(() => { try { const tree = simplify(parse(expression)); if (mode !== "multi" && containsVariable(tree, "y")) throw new Error("This calculator uses one variable, x. Open the multivariable explorer to use y."); return { tree, error: "" }; } catch (e) { return { tree: null, error: e instanceof Error ? e.message : "Invalid expression." }; } }, [expression, mode]);
   const derivativeTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "x")) : null, [parsed.tree]);
   const partialXTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "x")) : null, [parsed.tree]);
   const partialYTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "y")) : null, [parsed.tree]);
