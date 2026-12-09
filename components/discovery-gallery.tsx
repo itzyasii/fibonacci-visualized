@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Exhibit = "orbit" | "density" | "blackhole" | "uncertainty" | "superposition" | "tunnel" | "light" | "relativity" | "sound";
 
@@ -31,12 +31,29 @@ function Artwork({ id, value, setValue }: { id: Exhibit; value: number; setValue
 
 export function DiscoveryGallery() {
   const [active, setActive] = useState<Exhibit>("orbit");
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      section.classList.add("is-visible");
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        section.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
   const [values, setValues] = useState<Record<string, number>>({ uncertainty: 38, superposition: 0, light: 35, sound: 0 });
   const topic = topics.find(item => item.id === active)!;
   const value = values[active] ?? 0;
   const setValue = (next: number) => setValues(current => ({ ...current, [active]: next }));
   const groups = [{ title: "The cosmos", ids: ["orbit","density","blackhole"] as Exhibit[] }, { title: "The quantum world", ids: ["uncertainty","superposition","tunnel"] as Exhibit[] }, { title: "The rules of reality", ids: ["light","relativity","sound"] as Exhibit[] }];
-  return <section className="discoveries-section section-shell" id="discoveries">
+  return <section ref={sectionRef} className="discoveries-section section-shell" id="discoveries">\n    <div className="universe-atmosphere" aria-hidden="true"><span className="universe-orbit universe-orbit-one"/><span className="universe-orbit universe-orbit-two"/><span className="universe-orbit universe-orbit-three"/><span className="universe-core"/><span className="universe-star universe-star-one"/><span className="universe-star universe-star-two"/><span className="universe-star universe-star-three"/></div>
     <div className="section-heading"><div><p className="eyebrow">A UNIVERSE OF QUESTIONS</p><h2>Curiosity goes <em>beyond numbers.</em></h2></div><p>Explore a collection of interactive scientific exhibits. Change a condition, watch the artwork respond, and uncover the idea behind it.</p></div>
     <div className="discovery-gallery">
       <aside className="discovery-index" aria-label="Choose a science exhibit">{groups.map(group=><div className="discovery-index-group" key={group.title}><span>{group.title}</span>{group.ids.map(id=>{const item=topics.find(topic=>topic.id===id)!;return <button key={id} className={active===id?"active":""} onClick={()=>setActive(id)}><span>{String(topics.indexOf(item)+1).padStart(2,"0")}</span>{item.title}</button>})}</div>)}</aside>
