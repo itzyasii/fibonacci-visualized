@@ -1204,3 +1204,33 @@ svg { max-width:100%; }
   .orbit-art .earth-rotation,
   .orbit-art .sunlight-beam { animation:none; }
 }
+
+
+/* Bidirectional scroll motion — subtle reveals that replay in either direction. */
+[data-scroll-motion="true"] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 620ms cubic-bezier(.2,.7,.2,1),
+    transform 720ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--scroll-delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-scroll-motion="true"][data-scroll-state="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+[data-scroll-motion="true"][data-scroll-state="hidden"][data-scroll-direction="up"] {
+  transform: translate3d(0, -22px, 0);
+}
+[data-scroll-motion="true"][data-scroll-state="hidden"][data-scroll-direction="down"] {
+  transform: translate3d(0, 22px, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-motion="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
