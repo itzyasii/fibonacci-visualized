@@ -182,6 +182,7 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ too
   if (!item) notFound();
 
   const canonicalUrl = siteUrl + "/tools/" + tool;
+  const toolNumber = String(Object.keys(toolPages).indexOf(tool) + 1).padStart(2, "0");
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -233,44 +234,67 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ too
   return (
     <>
       <SiteHeader />
-      <main className="tools-page">
+      <main className="tools-page" data-tool-page={tool}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
         <section className="tool-detail-hero section-shell">
-          <Link className="tool-back-link" href="/tools">← All math tools</Link>
-          <p className="eyebrow">{item.group} / INTERACTIVE TOOL</p>
-          <h1>{item.title.split(" & ")[0]}{item.title.includes(" & ") ? <> <em>& {item.title.split(" & ")[1]}</em></> : null}</h1>
-          <p>{item.intro}</p>
-          <ToolSelect
+          <div className="tool-detail-overline">
+            <Link className="tool-back-link" href="/tools">← All math tools</Link>
+            <span>MATHEMATICS STUDIO <i>·</i> FIELD GUIDE {toolNumber} / 09</span>
+          </div>
+          <div className="tool-detail-title-row">
+            <div className="tool-detail-copy">
+              <p className="eyebrow">{item.group} / INTERACTIVE INSTRUMENT</p>
+              <h1>{item.title.split(" & ")[0]}{item.title.includes(" & ") ? <> <em>& {item.title.split(" & ")[1]}</em></> : null}</h1>
+              <p>{item.intro}</p>
+            </div>
+            <div className="tool-detail-index" aria-hidden="true">
+              <span>INSTRUMENT</span>
+              <strong>{toolNumber}</strong>
+              <i>09 TO EXPLORE</i>
+            </div>
+          </div>
+          <div className="tool-detail-controls">
+            <div className="tool-detail-signals"><span><i/> INTERACTIVE</span><span>RUNS IN YOUR BROWSER</span><span>FREE TO EXPLORE</span></div>
+            <ToolSelect
             label="JUMP TO ANOTHER TOOL"
             value={tool}
             basePath="/tools/"
-            options={Object.entries(toolPages).map(([slug, value]) => ({ value: slug, label: value.title }))}
-          />
+              options={Object.entries(toolPages).map(([slug, value]) => ({ value: slug, label: value.title }))}
+            />
+          </div>
         </section>
+        <div className="tool-workspace-divider section-shell" aria-hidden="true">
+          <span>THE WORKSPACE</span><span>ADJUST · OBSERVE · UNDERSTAND</span>
+        </div>
 
         {item.component === "math" && <MathTools initialTab={item.tab as "calculator" | "sequence" | "golden" | "recurrence" | "number"} standalone />}
         {item.component === "calculus" && <CalculusTools initialMode={item.tab as "derivative" | "integral" | "multi"} standalone />}
         {item.component === "unit" && <UnitConverter standalone />}
 
         <section className="tool-seo-content section-shell" aria-labelledby="tool-overview-title">
-          <p className="eyebrow">UNDERSTANDING THE MATHEMATICS</p>
-          <h2 id="tool-overview-title">About the {item.title.toLowerCase()}</h2>
-          <p>{item.overview}</p>
-          <div className="tool-seo-faq">
-            <h2>Frequently asked questions</h2>
-            {item.faqs.map((faq) => (
-              <article className="tool-seo-faq-item" key={faq.question}>
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
-              </article>
-            ))}
+          <div className="tool-seo-intro">
+            <p className="eyebrow">A NOTE ON THE MATHEMATICS</p>
+            <h2 id="tool-overview-title">Understand the idea <em>behind the result.</em></h2>
+            <p>{item.overview}</p>
           </div>
-          <p className="tool-seo-related">
-            Explore more mathematics with the <Link href="/tools">complete collection of interactive math tools</Link>, or return to the <Link href="/">Fibonacci sequence visualizer</Link>.
-          </p>
+          <div className="tool-seo-faq">
+            <div className="tool-seo-faq-heading"><span>REFERENCE / 0{toolNumber}</span><h2>Questions worth asking.</h2></div>
+            <div className="tool-seo-faq-list">
+              {item.faqs.map((faq, index) => (
+                <details className="tool-seo-faq-item" key={faq.question}>
+                  <summary><span>{String(index + 1).padStart(2, "0")}</span><strong>{faq.question}</strong><i aria-hidden="true">+</i></summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          <div className="tool-seo-related">
+            <span>CONTINUE EXPLORING</span>
+            <p>Mathematics connects one idea to another. Explore the <Link href="/tools">complete tool collection</Link>, read the <Link href="/equations">equations and their stories</Link>, or return to the <Link href="/">Fibonacci sequence visualizer</Link>.</p>
+          </div>
         </section>
       </main>
       <SiteFooter />
