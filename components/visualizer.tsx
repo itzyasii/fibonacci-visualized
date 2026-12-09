@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type ExportFormat = "csv" | "json";
 
-const DEFAULT_SEQUENCE = [1n, 1n];
+const DEFAULT_SEQUENCE = [0n, 1n];
 const MAX_TERMS = 100;
 const FACTS = [
   { title: "A sum with a shortcut", body: "The sum of the first n Fibonacci numbers is one less than the next Fibonacci number: F₀ + … + Fₙ = Fₙ₊₂ − 1." },
@@ -55,7 +55,7 @@ export function FibonacciVisualizer() {
   const [limit, setLimit] = useState(20);
   const [playing, setPlaying] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [seedA, setSeedA] = useState("1");
+  const [seedA, setSeedA] = useState("0");
   const [seedB, setSeedB] = useState("1");
   const [notice, setNotice] = useState("");
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});

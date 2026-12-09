@@ -15,7 +15,11 @@ export const metadata: Metadata = {
   },
 };
 
-const equations = [
+type EquationEntry = {
+  number: string; field: string; title: string; formula: string; conditions?: string; lines?: string[]; meaning: string; symbols: [string, string][]; thinker: string; attribution: string; note: string;
+};
+
+const equations: EquationEntry[] = [
   {
     number: "01",
     field: "SEQUENCES · NUMBER THEORY",
@@ -157,6 +161,7 @@ const equations = [
 
 const references = [
   { label: "MacTutor — Fibonacci biography and Liber Abaci", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/" },
+  { label: "George Gheverghese Joseph — Fibonacci numbers in ancient and medieval India", url: "https://www.cs.cornell.edu/courses/cs2110/2016fa/L23-Fibonacci/Singh-so-called-Fibs.pdf" },
   { label: "Stanford Encyclopedia — The Uncertainty Principle", url: "https://plato.stanford.edu/entries/qt-uncertainty/" },
   { label: "Stanford Encyclopedia — Mass and Energy", url: "https://plato.stanford.edu/entries/equivME/" },
   { label: "OpenStax — Maxwell’s Equations", url: "https://openstax.org/books/college-physics/pages/24-1-maxwells-equations-electromagnetic-waves-predicted-and-observed" },

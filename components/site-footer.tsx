@@ -21,7 +21,7 @@ export function SiteFooter() {
         <span className="yap-credit-caption">AN EDUCATIONAL EXPERIENCE BY</span>
         <a className="yap-credit-lockup" href="https://yap-studios.vercel.app/" target="_blank" rel="noreferrer" aria-label="YAP Studios — visit studio website">
           <YapMark />
-          <span className="yap-credit-wordmark"><strong>YAP<span>.</span></strong><small>STUDIOS</small></span>
+          <span className="yap-credit-wordmark"><strong>YAP<span>.</span></strong><small>STUDIO</small></span>
         </a>
       </div>
     </footer>
