@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ToolSelect } from "@/components/tool-select";
 
 const siteUrl = "https://fibonacci-visualized.netlify.app";
+const socialImage = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&h=630&fit=crop&crop=center";
 
 const toolPages = {
   fibonacci: {
@@ -154,7 +155,7 @@ export async function generateMetadata({ params }: { params: Promise<{ tool: str
       description: item.description,
       url: canonical,
       images: [{
-        url: "/opengraph-image",
+        url: socialImage,
         width: 1200,
         height: 630,
         alt: item.title + " — interactive mathematics tool",
@@ -166,7 +167,7 @@ export async function generateMetadata({ params }: { params: Promise<{ tool: str
       creator: "@itzyasiii",
       title: fullTitle,
       description: item.description,
-      images: ["/opengraph-image"],
+      images: [socialImage],
     },
     robots: {
       index: true,
