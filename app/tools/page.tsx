@@ -18,7 +18,7 @@ export default function ToolsPage() {
       <nav className="header-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/equations">Equations</Link><Link href="/#discoveries">Discoveries</Link><Link href="/tools" aria-current="page">Math tools</Link></nav>
     </header>
     <main className="tools-page">
-      <section className="tools-hero section-shell"><p className="eyebrow"><span className="eyebrow-line"/> THE EXPERIMENTAL MATHEMATICS STUDIO</p><h1>Don't just learn the rules.<br/><em>Play with them.</em></h1><p>From a single Fibonacci term to an entirely new recurrence, explore mathematical ideas by changing the numbers and seeing what follows.</p><div className="tools-hero-meta"><span>05 INTERACTIVE TOOLS</span><span>EXACT INTEGER ARITHMETIC</span><span>BUILT FOR CURIOSITY</span></div></section>
+      <section className="tools-hero section-shell"><p className="eyebrow"><span className="eyebrow-line"/> THE EXPERIMENTAL MATHEMATICS STUDIO</p><h1>Don&apos;t just learn the rules.<br/><em>Play with them.</em></h1><p>From a single Fibonacci term to an entirely new recurrence, explore mathematical ideas by changing the numbers and seeing what follows.</p><div className="tools-hero-meta"><span>05 INTERACTIVE TOOLS</span><span>EXACT INTEGER ARITHMETIC</span><span>BUILT FOR CURIOSITY</span></div></section>
       <MathTools />
     </main>
     <SiteFooter />
