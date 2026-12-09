@@ -39,6 +39,20 @@ export default function HomePage() {
       <SiteHeader home />
 
       <main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Fibonacci Visualized",
+            url: "https://fibonacci-visualized.netlify.app/",
+            description: "Interactive tool to visualize the Fibonacci sequence, Golden Ratio and Golden Spiral.",
+            applicationCategory: "EducationalApplication",
+            operatingSystem: "Any",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            author: { "@type": "Person", name: "Yasir Ali" },
+          }).replace(/</g, "\\u003c") }}
+        />
         <section className="hero section-shell">
           <div className="hero-copy">
             <p className="eyebrow">
