@@ -17,8 +17,20 @@ const topics: { id: Exhibit; category: string; title: string; intro: string; det
 ];
 
 function Artwork({ id, value, setValue }: { id: Exhibit; value: number; setValue: (n: number) => void }) {
+  const [orbitPlaying, setOrbitPlaying] = useState(true);
+  const [earthPlaying, setEarthPlaying] = useState(true);
+  const [orbitSpeed, setOrbitSpeed] = useState(1);
+  const [orbitPosition, setOrbitPosition] = useState(0);
+  const [earthPosition, setEarthPosition] = useState(0);
+  const orbitStyle = {
+    "--orbit-duration": `${10 / orbitSpeed}s`,
+    "--orbit-delay": `${-(orbitPosition / 100) * (10 / orbitSpeed)}s`,
+    "--orbit-play-state": orbitPlaying ? "running" : "paused",
+    "--earth-delay": `${-(earthPosition / 100) * 160}s`,
+    "--earth-play-state": earthPlaying ? "running" : "paused",
+  } as React.CSSProperties;
   const common = { viewBox: "0 0 520 280", role: "img" as const, "aria-label": "Interactive scientific illustration" };
-  if (id === "orbit") return <div className="exhibit-art orbit-art"><div className="orbit-3d-stage"><svg {...common} className="orbit-3d-svg"><defs>
+  if (id === "orbit") return <div className="exhibit-art orbit-art" style={orbitStyle}><div className="orbit-3d-stage"><svg {...common} className="orbit-3d-svg"><defs>
     <radialGradient id="earthOcean3d" cx="31%" cy="24%" r="76%"><stop stopColor="#c2d9c8"/><stop offset=".28" stopColor="#6faaa4"/><stop offset=".68" stopColor="#356a78"/><stop offset="1" stopColor="#142e46"/></radialGradient>
     <radialGradient id="earthAtmosphere3d" cx="50%" cy="50%" r="50%"><stop offset=".78" stopColor="#82b9b8" stopOpacity="0"/><stop offset=".91" stopColor="#9bcac5" stopOpacity=".32"/><stop offset="1" stopColor="#d5a34a" stopOpacity=".55"/></radialGradient>
     <radialGradient id="earthSpecular3d" cx="27%" cy="20%" r="70%"><stop stopColor="#fff" stopOpacity=".48"/><stop offset=".35" stopColor="#d9eee0" stopOpacity=".12"/><stop offset="1" stopColor="#071c32" stopOpacity=".42"/></radialGradient>
@@ -68,7 +80,16 @@ function Artwork({ id, value, setValue }: { id: Exhibit; value: number; setValue
   </g>
   <circle cx="260" cy="140" r="82" fill="none" stroke="#d5a34a" strokeOpacity=".32" strokeDasharray="2 7"/>
   <path d="M112 96Q260 18 408 96" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="1"/>
-  </svg></div><div className="art-overlay-label">INTERNATIONAL SPACE STATION <strong>≈ 90 MIN / ORBIT · ≈ 16 SUNRISES / DAY</strong></div><div className="orbit-caption" aria-hidden="true"><span>DAYLIGHT</span><span>EARTH&apos;S SHADOW</span></div></div>;
+  </svg></div><div className="art-overlay-label">INTERNATIONAL SPACE STATION <strong>≈ 90 MIN / ORBIT · ≈ 16 SUNRISES / DAY</strong></div><div className="orbit-caption" aria-hidden="true"><span>DAYLIGHT</span><span>EARTH&apos;S SHADOW</span></div><div className="orbit-console" aria-label="Orbital simulation controls">
+    <div className="orbit-console-top"><span>MISSION CONTROLS</span><span>SIMULATED ORBIT · {orbitSpeed.toFixed(1)}×</span></div>
+    <div className="orbit-control-row">
+      <button type="button" className="orbit-play" onClick={() => setOrbitPlaying(current => !current)} aria-pressed={!orbitPlaying}>{orbitPlaying ? "Ⅱ Pause orbit" : "▶ Resume orbit"}</button>
+      <label className="orbit-speed-control">ORBIT SPEED<select value={orbitSpeed} onChange={event => setOrbitSpeed(Number(event.target.value))}><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    </div>
+    <label className="orbit-range-control"><span>STATION POSITION <output>{Math.round(orbitPosition)}%</output></span><input type="range" min="0" max="100" value={orbitPosition} onChange={event => { setOrbitPosition(Number(event.target.value)); setOrbitPlaying(false); }} /></label>
+    <label className="orbit-range-control"><span>EARTH ROTATION <output>{Math.round(earthPosition)}%</output></span><input type="range" min="0" max="100" value={earthPosition} onChange={event => { setEarthPosition(Number(event.target.value)); setEarthPlaying(false); }} /></label>
+    <div className="orbit-control-foot"><button type="button" onClick={() => setEarthPlaying(current => !current)} aria-pressed={!earthPlaying}>{earthPlaying ? "Pause Earth" : "Rotate Earth"}</button><button type="button" onClick={() => { setOrbitPosition(0); setEarthPosition(0); setOrbitSpeed(1); setOrbitPlaying(false); setEarthPlaying(false); }}>Reset view</button></div>
+  </div></div>;
   if (id === "density") return <div className="exhibit-art density-art"><svg {...common}><circle cx="260" cy="140" r="93" fill="none" stroke="currentColor" strokeOpacity=".15" strokeDasharray="3 7"/><circle cx="260" cy="140" r="65" fill="#d5a34a" opacity=".13"/><circle cx="260" cy="140" r="48" fill="#d5a34a" opacity=".25"/><circle cx="260" cy="140" r="27" fill="#f0d69b"/><g fill="none" stroke="#d5a34a" strokeOpacity=".55">{[0,45,90,135].map(a=><ellipse key={a} cx="260" cy="140" rx="104" ry="35" transform={`rotate(${a} 260 140)`}/>)}</g><path d="M260 34v-16m-7 8h14M260 246v16m-7-8h14" stroke="currentColor" opacity=".5"/></svg><div className="art-overlay-label">NEUTRON STAR <strong>CITY-SIZED · EXTREMELY DENSE</strong></div></div>;
   if (id === "blackhole") return <div className="exhibit-art blackhole-art"><svg {...common}><defs><radialGradient id="disk"><stop stopColor="#f3d9a0"/><stop offset=".45" stopColor="#d58a53"/><stop offset="1" stopColor="#8b5a72" stopOpacity="0"/></radialGradient></defs><ellipse cx="260" cy="140" rx="170" ry="48" fill="url(#disk)" transform="rotate(-12 260 140)"/><ellipse cx="260" cy="140" rx="158" ry="37" fill="none" stroke="#e4b36f" strokeWidth="7" opacity=".75" transform="rotate(-12 260 140)"/><circle cx="260" cy="140" r="55" fill="#090d17"/><circle cx="260" cy="140" r="62" fill="none" stroke="#d5a34a" strokeWidth="1.5" strokeDasharray="2 5"/><path d="M72 76q55-34 100 0m176 128q55 34 100 0" fill="none" stroke="#9eb6c1" strokeWidth="2" opacity=".45"/></svg><div className="art-overlay-label">ARTIST&apos;S IMPRESSION <strong>EVENT HORIZON · NOT TO SCALE</strong></div></div>;
   if (id === "uncertainty") return <div className="exhibit-art wave-art"><svg {...common}><path d={Array.from({length:150},(_,i)=>{const x=24+i*3.2;const sigma=18+value*1.05;const y=140-68*Math.exp(-((x-260)**2)/(2*sigma*sigma))*Math.cos((x-260)*.22);return `${i?"L":"M"}${x.toFixed(1)} ${y.toFixed(1)}`}).join(" ")} fill="none" stroke="#477c82" strokeWidth="3"/><path d={Array.from({length:150},(_,i)=>{const x=24+i*3.2;const sigma=18+value*1.05;const y=140+68*Math.exp(-((x-260)**2)/(2*sigma*sigma));return `${i?"L":"M"}${x.toFixed(1)} ${y.toFixed(1)}`}).join(" ")} fill="none" stroke="#d5a34a" strokeDasharray="3 5" strokeWidth="1.5"/><path d="M24 140H496" stroke="currentColor" opacity=".2"/></svg><div className="art-overlay-label">POSITION SPREAD <strong>{value < 35 ? "NARROWER" : "WIDER"} · MOMENTUM SPREAD {value < 35 ? "WIDER" : "NARROWER"}</strong></div><label className="art-control">POSITION SPREAD <input type="range" min="10" max="90" value={value} onChange={e=>setValue(Number(e.target.value))}/></label></div>;
