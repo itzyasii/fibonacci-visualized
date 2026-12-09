@@ -1120,3 +1120,87 @@ svg { max-width:100%; }
 @media(prefers-reduced-motion:reduce) {
   .spiral-progress { transition: none; }
 }
+
+
+/* ISS exhibit — a compact visual model of sixteen day/night crossings */
+.orbit-art {
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(71,124,130,.12),transparent 54%),
+    radial-gradient(ellipse at 50% 110%,rgba(213,163,74,.09),transparent 55%),
+    linear-gradient(145deg,#e9ece4 0%,#dfe7df 52%,#d7e0dc 100%);
+}
+.orbit-art::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(53,83,91,.18) .7px,transparent .7px);
+  background-size:19px 19px;
+  opacity:.25;
+  mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+}
+.orbit-art svg { position:relative; z-index:1; overflow:visible; }
+.orbit-art .earth-rotation {
+  transform-box:view-box;
+  transform-origin:260px 140px;
+  animation:earth-day-cycle 160s linear infinite;
+}
+.orbit-art .orbit-satellite {
+  transform-box:view-box;
+  transform-origin:260px 140px;
+  animation:orbit-turn 10s linear infinite;
+}
+.orbit-art .sunlight-beam {
+  animation:sunlight-breathe 5s ease-in-out infinite;
+}
+.orbit-art .orbit-caption {
+  position:absolute;
+  right:15px;
+  bottom:13px;
+  z-index:2;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:6px;
+  max-width:70%;
+}
+.orbit-art .orbit-caption span {
+  padding:5px 7px;
+  border:1px solid rgba(83,112,111,.2);
+  background:rgba(245,242,233,.66);
+  color:#526b70;
+  font:7px var(--mono);
+  letter-spacing:.09em;
+  backdrop-filter:blur(5px);
+}
+.orbit-art .orbit-caption span:first-child::before,
+.orbit-art .orbit-caption span:last-child::before {
+  content:"";
+  display:inline-block;
+  width:5px;
+  height:5px;
+  margin:0 5px 1px 0;
+  border-radius:50%;
+  background:#d5a34a;
+}
+.orbit-art .orbit-caption span:last-child::before { background:#34485d; }
+@keyframes earth-day-cycle {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
+}
+@keyframes sunlight-breathe {
+  0%,100% { opacity:.65; }
+  50% { opacity:1; }
+}
+@media(max-width:430px) {
+  .orbit-art .art-overlay-label { top:11px; left:11px; max-width:calc(100% - 22px); font-size:7px; }
+  .orbit-art .art-overlay-label strong { font-size:7px; line-height:1.5; }
+  .orbit-art .orbit-caption { right:8px; bottom:8px; gap:4px; }
+  .orbit-art .orbit-caption span { padding:4px 5px; font-size:6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orbit-art .orbit-satellite,
+  .orbit-art .earth-rotation,
+  .orbit-art .sunlight-beam { animation:none; }
+}
