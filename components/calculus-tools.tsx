@@ -11,6 +11,7 @@ type Node =
 
 const FUNCTIONS = ["sin", "cos", "tan", "exp", "ln", "log", "sqrt"];
 function tokenize(source: string): string[] {
+  source = source.replace(/[−–]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/π/g, "pi");
   const tokens = source.match(/(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?|[a-zA-Z]+|[()+\-*/^]/gi);
   if (!tokens || tokens.join("").replace(/\s/g, "") !== source.replace(/\s/g, "")) throw new Error("Use numbers, x, y, + − × ÷, powers and supported functions.");
   return tokens;
@@ -64,6 +65,53 @@ function derivative(n: Node, v: "x" | "y"): Node {
   if (b.kind === "number") return bin("*", bin("*", b, bin("^", a, num(b.value - 1))), da);
   return bin("*", bin("^", a, b), bin("+", bin("*", db, call("ln", a)), bin("*", b, bin("/", da, a))));
 }
+function simplify(n: Node): Node {
+  if (n.kind === "number" || n.kind === "variable") return n;
+  if (n.kind === "call") {
+    const value = simplify(n.value);
+    if (value.kind === "number") {
+      const fn: Record<string, (v: number) => number> = { sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, ln: Math.log, log: Math.log10, sqrt: Math.sqrt };
+      const result = fn[n.name](value.value);
+      if (Number.isFinite(result)) return num(result);
+    }
+    return call(n.name, value);
+  }
+  if (n.kind === "unary") {
+    const value = simplify(n.value);
+    if (value.kind === "number") return num(n.op === "-" ? -value.value : value.value);
+    if (n.op === "+") return value;
+    if (value.kind === "unary") return value.op === "-" ? value.value : { kind: "unary", op: "-", value: value.value };
+    return { kind: "unary", op: n.op, value };
+  }
+  const left = simplify(n.left), right = simplify(n.right);
+  if (left.kind === "number" && right.kind === "number") {
+    const a = left.value, b = right.value;
+    const value = n.op === "+" ? a + b : n.op === "-" ? a - b : n.op === "*" ? a * b : n.op === "/" ? a / b : a ** b;
+    if (Number.isFinite(value)) return num(value);
+  }
+  if (n.op === "+") {
+    if (right.kind === "number" && right.value === 0) return left;
+    if (left.kind === "number" && left.value === 0) return right;
+  }
+  if (n.op === "-") {
+    if (right.kind === "number" && right.value === 0) return left;
+    if (left.kind === "number" && left.value === 0) return simplify({ kind: "unary", op: "-", value: right });
+  }
+  if (n.op === "*") {
+    if ((left.kind === "number" && left.value === 0) || (right.kind === "number" && right.value === 0)) return num(0);
+    if (left.kind === "number" && left.value === 1) return right;
+    if (right.kind === "number" && right.value === 1) return left;
+    if (left.kind === "number" && right.kind !== "number") return right.kind === "unary" ? simplify({ kind: "binary", op: "*", left, right: right.value }) : { kind: "binary", op: "*", left, right };
+    if (right.kind === "number" && left.kind === "binary" && left.op === "*") return simplify({ kind: "binary", op: "*", left: num(left.left.kind === "number" ? left.left.value * right.value : right.value), right: left.left.kind === "number" ? left.right : left });
+  }
+  if (n.op === "/" && right.kind === "number" && right.value === 1) return left;
+  if (n.op === "^") {
+    if (right.kind === "number" && right.value === 1) return left;
+    if (right.kind === "number" && right.value === 0) return num(1);
+    if (left.kind === "number" && left.value === 1) return num(1);
+  }
+  return { kind: "binary", op: n.op, left, right };
+}
 function evaluate(n: Node, x: number, y: number): number {
   if (n.kind === "number") return n.value;
   if (n.kind === "variable") return n.name === "x" ? x : y;
@@ -92,7 +140,7 @@ function graphPoints(tree: Node, a: number, b: number, count = 100) { const raw=
 
 export function CalculusTools({ initialMode = "derivative", standalone = false }: { initialMode?: "derivative" | "integral" | "multi"; standalone?: boolean }) {
   const [mode, setMode] = useState<"derivative" | "integral" | "multi">(initialMode);
-  const [expression, setExpression] = useState("x^3 + 2x^2 - 5x + 1");
+  const [expression, setExpression] = useState(initialMode === "multi" ? "x^2 + x*y + y^2" : initialMode === "integral" ? "sin(x)" : "x^3 + 2x^2 - 5x + 1");
   const [point, setPoint] = useState("2");
   const [lower, setLower] = useState("0");
   const [upper, setUpper] = useState("3");
@@ -103,18 +151,22 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
   const [yLower, setYLower] = useState("0");
   const [yUpper, setYUpper] = useState("1");
   const parsed = useMemo(() => { try { return { tree: parse(expression), error: "" }; } catch (e) { return { tree: null, error: e instanceof Error ? e.message : "Invalid expression." }; } }, [expression]);
-  const derivativeTree = useMemo(() => parsed.tree ? derivative(parsed.tree, "x") : null, [parsed.tree]);
-  const derivativeValue = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(point); try { return evaluate(derivative(parsed.tree, "x"), x, 0); } catch { return NaN; } }, [parsed.tree, point]);
-  const integral = useMemo(() => { if (!parsed.tree) return NaN; try { return integrateSimpson(x => evaluate(parsed.tree!, x, 0), Number(lower), Number(upper), 1000); } catch { return NaN; } }, [parsed.tree, lower, upper]);
-  const partialX = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(xPoint), y = Number(yPoint), h = 1e-5 * Math.max(1, Math.abs(x)); try { return (evaluate(parsed.tree!, x + h, y) - evaluate(parsed.tree!, x - h, y)) / (2 * h); } catch { return NaN; } }, [parsed.tree, xPoint, yPoint]);
-  const partialY = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(xPoint), y = Number(yPoint), h = 1e-5 * Math.max(1, Math.abs(y)); try { return (evaluate(parsed.tree!, x, y + h) - evaluate(parsed.tree!, x, y - h)) / (2 * h); } catch { return NaN; } }, [parsed.tree, xPoint, yPoint]);
-  const doubleIntegral = useMemo(() => { if (!parsed.tree) return NaN; const xa = Number(xLower), xb = Number(xUpper), ya = Number(yLower), yb = Number(yUpper), nx = 100, ny = 100; if (![xa, xb, ya, yb].every(Number.isFinite)) return NaN; let sum = 0; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = xa + (i + .5) * (xb - xa) / nx, y = ya + (j + .5) * (yb - ya) / ny; sum += evaluate(parsed.tree!, x, y); } return sum * (xb - xa) * (yb - ya) / (nx * ny); }, [parsed.tree, xLower, xUpper, yLower, yUpper]);
-  const validPoint = Number.isFinite(Number(point));
-  const graph = useMemo(()=>parsed.tree ? graphPoints(parsed.tree,Number(point)-4,Number(point)+4) : null,[parsed.tree,point]);
-  const integralGraph = useMemo(()=>parsed.tree ? graphPoints(parsed.tree,Number(lower),Number(upper)) : null,[parsed.tree,lower,upper]);
+  const derivativeTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "x")) : null, [parsed.tree]);
+  const partialXTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "x")) : null, [parsed.tree]);
+  const partialYTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "y")) : null, [parsed.tree]);
+  const derivativeValue = useMemo(() => { if (!derivativeTree || !point.trim()) return NaN; return safeEval(derivativeTree, Number(point)); }, [derivativeTree, point]);
+  const integral = useMemo(() => { if (!parsed.tree || !lower.trim() || !upper.trim()) return NaN; const a = Number(lower), b = Number(upper); if (![a,b].every(Number.isFinite)) return NaN; if (a === b) return 0; try { return integrateSimpson(x => safeEval(parsed.tree!, x), a, b, 1000); } catch { return NaN; } }, [parsed.tree, lower, upper]);
+  const partialX = useMemo(() => partialXTree && xPoint.trim() && yPoint.trim() ? safeEval(partialXTree, Number(xPoint), Number(yPoint)) : NaN, [partialXTree, xPoint, yPoint]);
+  const partialY = useMemo(() => partialYTree && xPoint.trim() && yPoint.trim() ? safeEval(partialYTree, Number(xPoint), Number(yPoint)) : NaN, [partialYTree, xPoint, yPoint]);
+  const doubleIntegral = useMemo(() => { if (!parsed.tree) return NaN; const xa = Number(xLower), xb = Number(xUpper), ya = Number(yLower), yb = Number(yUpper), nx = 100, ny = 100; if (![xa, xb, ya, yb].every(Number.isFinite) || ![xLower,xUpper,yLower,yUpper].every(v => v.trim())) return NaN; if (xa === xb || ya === yb) return 0; let sum = 0; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = xa + (i + .5) * (xb - xa) / nx, y = ya + (j + .5) * (yb - ya) / ny; const value = safeEval(parsed.tree!, x, y); if (!Number.isFinite(value)) return NaN; sum += value; } return sum * (xb - xa) * (yb - ya) / (nx * ny); }, [parsed.tree, xLower, xUpper, yLower, yUpper]);
+  const validPoint = point.trim() !== "" && Number.isFinite(Number(point));
+  const validMultiPoint = xPoint.trim() !== "" && yPoint.trim() !== "" && Number.isFinite(Number(xPoint)) && Number.isFinite(Number(yPoint));
+  const validIntegralBounds = lower.trim() !== "" && upper.trim() !== "" && Number.isFinite(Number(lower)) && Number.isFinite(Number(upper));
+  const graph = useMemo(()=>parsed.tree && validPoint ? graphPoints(parsed.tree,Number(point)-4,Number(point)+4) : null,[parsed.tree,point,validPoint]);
+  const integralGraph = useMemo(()=>parsed.tree && validIntegralBounds && Number(lower) !== Number(upper) ? graphPoints(parsed.tree,Number(lower),Number(upper)) : null,[parsed.tree,lower,upper,validIntegralBounds]);
   const tangent = useMemo(()=>{if(!parsed.tree||!Number.isFinite(Number(point)))return null;const x=Number(point),y=safeEval(parsed.tree,x),m=safeEval(derivative(parsed.tree,"x"),x);return Number.isFinite(y)&&Number.isFinite(m)?{x,y,m}:null;},[parsed.tree,point]);
-  const surface = useMemo(()=>{if(!parsed.tree)return [];const rows:string[]=[];for(let j=0;j<=10;j++){const pts:string[]=[];for(let i=0;i<=10;i++){const x=-2+i*.4,y=-2+j*.4,z=safeEval(parsed.tree,x,y),X=270+(x-y)*43,Y=185+(x+y)*22-(Number.isFinite(z)?z:0)*13;pts.push(X.toFixed(1)+","+Y.toFixed(1));}rows.push(pts.join(" "));}for(let i=0;i<=10;i++){const pts:string[]=[];for(let j=0;j<=10;j++){const x=-2+i*.4,y=-2+j*.4,z=safeEval(parsed.tree,x,y),X=270+(x-y)*43,Y=185+(x+y)*22-(Number.isFinite(z)?z:0)*13;pts.push(X.toFixed(1)+","+Y.toFixed(1));}rows.push(pts.join(" "));}return rows;},[parsed.tree]);
-  const vectorField = useMemo(()=>{if(!parsed.tree)return [];const arrows:{x1:number;y1:number;x2:number;y2:number}[]=[];for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++){const h=1e-4,dx=(safeEval(parsed.tree,x+h,y)-safeEval(parsed.tree,x-h,y))/(2*h),dy=(safeEval(parsed.tree,x,y+h)-safeEval(parsed.tree,x,y-h))/(2*h);if(!Number.isFinite(dx)||!Number.isFinite(dy))continue;const mag=Math.hypot(dx,dy)||1,scale=13/Math.max(1,mag),X=220+x*37,Y=120-y*30;arrows.push({x1:X,y1:Y,x2:X+dx*scale,y2:Y-dy*scale});}return arrows;},[parsed.tree]);
+  const surface = useMemo(()=>{if(!parsed.tree)return [];const cx=Number(xPoint),cy=Number(yPoint);if(!Number.isFinite(cx)||!Number.isFinite(cy))return [];const project=(i:number,j:number)=>{const x=cx-2+i*.4,y=cy-2+j*.4,z=safeEval(parsed.tree!,x,y),X=270+(i-j)*17.2,Y=185+(i+j-10)*8.8-(Number.isFinite(z)?Math.max(-12,Math.min(12,z)):0)*7;return X.toFixed(1)+","+Y.toFixed(1);};const rows:string[]=[];for(let j=0;j<=10;j++){const pts:string[]=[];for(let i=0;i<=10;i++)pts.push(project(i,j));rows.push(pts.join(" "));}for(let i=0;i<=10;i++){const pts:string[]=[];for(let j=0;j<=10;j++)pts.push(project(i,j));rows.push(pts.join(" "));}return rows;},[parsed.tree,xPoint,yPoint]);
+  const vectorField = useMemo(()=>{if(!parsed.tree)return [];const cx=Number(xPoint),cy=Number(yPoint);if(!Number.isFinite(cx)||!Number.isFinite(cy))return [];const arrows:{x1:number;y1:number;x2:number;y2:number}[]=[];for(let ix=-2;ix<=2;ix++)for(let iy=-2;iy<=2;iy++){const x=cx+ix,y=cy+iy,h=1e-4,dx=(safeEval(parsed.tree,x+h,y)-safeEval(parsed.tree,x-h,y))/(2*h),dy=(safeEval(parsed.tree,x,y+h)-safeEval(parsed.tree,x,y-h))/(2*h);if(!Number.isFinite(dx)||!Number.isFinite(dy))continue;const mag=Math.hypot(dx,dy)||1,scale=13/Math.max(1,mag),X=220+ix*37,Y=120-iy*30;arrows.push({x1:X,y1:Y,x2:X+dx*scale,y2:Y-dy*scale});}return arrows;},[parsed.tree,xPoint,yPoint]);
   return <section className="calculus-section section-shell" id="calculus-tools">
     {!standalone && <div className="math-tools-heading"><div><p className="eyebrow">PHASE 04 · CALCULUS LABORATORY</p><h2>Study how things <em>change.</em></h2><p>Move from algebraic expressions to rates of change, accumulated area and functions of several variables.</p></div><span className="math-tools-mark">∂</span></div>}
     {!standalone && <div className="calculus-tabs" role="tablist" aria-label="Calculus calculators">
@@ -123,7 +175,7 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
       <button className={mode === "multi" ? "active" : ""} aria-selected={mode === "multi"} role="tab" onClick={() => setMode("multi")}>Multivariable</button>
     </div>}
     <div className="calculus-panel">
-      <label className="calculus-expression">FUNCTION · f(x, y)<input value={expression} onChange={e => { setExpression(e.target.value); }} spellCheck={false} aria-label="Mathematical expression" /><small>Use x and y, parentheses, + − * / ^, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x.</small></label>
+      <label className="calculus-expression">FUNCTION · f(x, y)<input value={expression} onChange={e => { setExpression(e.target.value); }} spellCheck={false} aria-label="Mathematical expression" /><small>Use x and y, parentheses, + − × ÷, powers, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x. You can also type π.</small></label>
       {parsed.error && <p className="tool-error" role="alert">{parsed.error}</p>}
       {mode === "derivative" && <div className="calculus-result-grid">
         <div><span>SYMBOLIC DERIVATIVE · df / dx</span><strong>{derivativeTree ? print(derivativeTree) : "—"}</strong></div>
@@ -136,20 +188,20 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
         <div><span>DEFINITE INTEGRAL</span><strong>∫ f(x) dx</strong><small>Numerically approximated using composite Simpson&apos;s rule (1,000 subintervals).</small></div>
         <label className="calculus-field">Lower bound · a<input value={lower} onChange={e => setLower(e.target.value)} inputMode="decimal" /></label>
         <label className="calculus-field">Upper bound · b<input value={upper} onChange={e => setUpper(e.target.value)} inputMode="decimal" /></label>
-        <div className="calculus-highlight"><span>ACCUMULATED SIGNED AREA · a → b</span><strong>{fmt(integral)}</strong></div>
+        <div className="calculus-highlight"><span>ACCUMULATED SIGNED AREA · a → b</span><strong>{fmt(integral)}</strong>{!Number.isFinite(integral) && <small>Check the expression and both bounds. The function must be defined throughout the interval.</small>}</div>
         <div className="calculus-visual"><div className="calculus-visual-heading"><span>AREA UNDER THE CURVE</span><small>Shaded region from {lower} to {upper}</small></div>{integralGraph && <svg viewBox="0 0 600 270" role="img" aria-label="Curve and shaded integral region"><path d="M40 230H560 M40 30V230" className="calc-axis"/><path d={integralGraph.area} className="calc-area"/><path d={integralGraph.path} className="calc-curve"/><text x="560" y="258" textAnchor="end">x</text><text x="28" y="24">f(x)</text></svg>}</div>
         <div className="calculus-steps"><span>HOW THE INTEGRAL IS APPROXIMATED</span><ol><li><b>Set the interval.</b> The limits are a = {lower} and b = {upper}.</li><li><b>Partition the interval.</b> Simpson’s rule uses 1,000 equal, even-width subintervals, with h = (b − a)/1,000 = {fmt((Number(upper)-Number(lower))/1000)}.</li><li><b>Sample the function.</b> Evaluate f(x) at the endpoints and intermediate points.</li><li><b>Apply the weights.</b> Alternate weights 4 and 2 to interior samples, then multiply the weighted sum by h/3.</li><li><b>Read the result.</b> The approximation is {fmt(integral)}. Regions below the x-axis count negatively.</li></ol><p>This is a numerical definite integral, not a symbolic antiderivative.</p></div>
       </div>}
       {mode === "multi" && <div className="calculus-multi">
-        <div className="calculus-subhead"><span>01 / PARTIAL DERIVATIVES</span><p>Estimate the gradient at a point with central finite differences.</p></div>
+        <div className="calculus-subhead"><span>01 / PARTIAL DERIVATIVES</span><p>Differentiate with respect to one variable while holding the other constant; evaluate the exact symbolic partials at the selected point.</p></div>
         <div className="calculus-fields"><label className="calculus-field">x<input value={xPoint} onChange={e => setXPoint(e.target.value)} /></label><label className="calculus-field">y<input value={yPoint} onChange={e => setYPoint(e.target.value)} /></label></div>
-        <div className="calculus-result-grid two"><div className="calculus-highlight"><span>∂f / ∂x</span><small>{parsed.tree ? print(derivative(parsed.tree, "x")) : "—"}</small><strong>{fmt(partialX)}</strong></div><div className="calculus-highlight"><span>∂f / ∂y</span><small>{parsed.tree ? print(derivative(parsed.tree, "y")) : "—"}</small><strong>{fmt(partialY)}</strong></div></div>
-        <div className="calculus-subhead"><span>02 / DOUBLE INTEGRAL</span><p>Approximate the volume under z = f(x, y) over a rectangular region using a 100 × 100 midpoint grid.</p></div>
+        <div className="calculus-result-grid two"><div className="calculus-highlight"><span>∂f / ∂x</span><small>{parsed.tree ? print(derivative(parsed.tree, "x")) : "—"}</small><strong>{fmt(partialX)}</strong>{!Number.isFinite(partialX) && <small>Enter valid coordinates where the partial derivative exists.</small>}</div><div className="calculus-highlight"><span>∂f / ∂y</span><small>{parsed.tree ? print(derivative(parsed.tree, "y")) : "—"}</small><strong>{fmt(partialY)}</strong>{!Number.isFinite(partialY) && <small>Enter valid coordinates where the partial derivative exists.</small>}</div></div>
+        <div className="calculus-subhead"><span>02 / DOUBLE INTEGRAL</span><p>Approximate the signed volume over your rectangular region with a 100 × 100 midpoint Riemann sum.</p></div>
         <div className="calculus-fields four">{[[xLower,setXLower,"x minimum"],[xUpper,setXUpper,"x maximum"],[yLower,setYLower,"y minimum"],[yUpper,setYUpper,"y maximum"]].map(([value,setter,label]) => <label className="calculus-field" key={label as string}>{label as string}<input value={value as string} onChange={e => (setter as (v:string)=>void)(e.target.value)} /></label>)}</div>
-        <div className="calculus-highlight"><span>∬ f(x, y) dA · RECTANGULAR REGION</span><strong>{fmt(doubleIntegral)}</strong></div>
-        <div className="calculus-visual"><div className="calculus-visual-heading"><span>3D FUNCTION SURFACE</span><small>z = f(x, y), sampled over −2 ≤ x,y ≤ 2</small></div><svg viewBox="0 0 540 350" role="img" aria-label="Wireframe 3D function surface">{surface.map((pts,i)=><polyline key={i} points={pts} className="calc-surface-line"/>)}<path d="M50 300 L470 300 L520 260" className="calc-axis"/><text x="478" y="319">x</text><text x="518" y="253">y</text><text x="45" y="34">z</text></svg></div>
+        <div className="calculus-highlight"><span>∬ f(x, y) dA · RECTANGULAR REGION</span><strong>{fmt(doubleIntegral)}</strong>{!Number.isFinite(doubleIntegral) && <small>Check the expression and rectangular bounds.</small>}</div>
+        <div className="calculus-visual"><div className="calculus-visual-heading"><span>3D FUNCTION SURFACE</span><small>z = f(x, y), sampled around ({xPoint}, {yPoint})</small></div><svg viewBox="0 0 540 350" role="img" aria-label="Wireframe 3D function surface">{surface.map((pts,i)=><polyline key={i} points={pts} className="calc-surface-line"/>)}<path d="M50 300 L470 300 L520 260" className="calc-axis"/><text x="478" y="319">x</text><text x="518" y="253">y</text><text x="45" y="34">z</text></svg></div>
         <div className="calculus-visual"><div className="calculus-visual-heading"><span>GRADIENT VECTOR FIELD</span><small>Direction of steepest increase at sampled points</small></div><svg viewBox="0 0 440 250" role="img" aria-label="Gradient vector field"><path d="M35 120H405 M220 20V225" className="calc-axis"/>{vectorField.map((a,i)=><g key={i}><line x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} className="calc-vector"/><circle cx={a.x1} cy={a.y1} r="2" className="calc-point"/></g>)}<text x="410" y="115">x</text><text x="230" y="18">y</text></svg></div>
-        <div className="calculus-steps"><span>HOW MULTIVARIABLE CALCULUS IS WORKED OUT</span><ol><li><b>Choose a point.</b> Evaluate around (x, y) = ({xPoint}, {yPoint}).</li><li><b>Find partial derivatives.</b> ∂f/∂x = {parsed.tree ? print(derivative(parsed.tree,"x")) : "—"} and ∂f/∂y = {parsed.tree ? print(derivative(parsed.tree,"y")) : "—"}.</li><li><b>Build the gradient.</b> At the selected point, ∇f ≈ ({fmt(partialX)}, {fmt(partialY)}). Its direction points toward steepest local increase.</li><li><b>Set a rectangular region.</b> x: [{xLower}, {xUpper}], y: [{yLower}, {yUpper}].</li><li><b>Approximate the double integral.</b> Split the region into 10,000 rectangles, sample each midpoint and sum f(x,y)·ΔA. Result: {fmt(doubleIntegral)}.</li></ol><p>The surface and vector field are visual samples; the double integral uses a midpoint Riemann sum.</p></div>
+        <div className="calculus-steps"><span>HOW MULTIVARIABLE CALCULUS IS WORKED OUT</span><ol><li><b>Choose a point.</b> Evaluate around (x, y) = ({xPoint}, {yPoint}).</li><li><b>Find partial derivatives.</b> ∂f/∂x = {parsed.tree ? print(derivative(parsed.tree,"x")) : "—"} and ∂f/∂y = {parsed.tree ? print(derivative(parsed.tree,"y")) : "—"}.</li><li><b>Build the gradient.</b> At the selected point, ∇f = ({fmt(partialX)}, {fmt(partialY)}). Its direction points toward steepest local increase.</li><li><b>Set a rectangular region.</b> x: [{xLower}, {xUpper}], y: [{yLower}, {yUpper}].</li><li><b>Approximate the double integral.</b> Split the region into 10,000 rectangles, sample each midpoint and sum f(x,y)·ΔA. Result: {fmt(doubleIntegral)}.</li></ol><p>The surface is sampled around the selected point. The vector field uses local numerical slopes; the double integral uses a midpoint Riemann sum. These visualizations are explanatory samples, not exact renderings.</p></div>
       </div>}
       <p className="calculus-footnote">Calculations run in your browser. Numerical results are approximations; expressions outside the supported syntax are rejected rather than evaluated as code.</p>
     </div>
