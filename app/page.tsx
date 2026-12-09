@@ -180,7 +180,7 @@ export default function HomePage() {
               <div className="discovery-facts">
                 <div className="discovery-fact"><span className="discovery-symbol">c</span><h4>Light has a defined speed</h4><p>In vacuum, light travels at exactly 299,792,458 metres per second. The value of c is fixed by the modern definition of the metre.</p><a href="https://www.nist.gov/si-redefinition/meter" target="_blank" rel="noreferrer">NIST · The metre ↗</a></div>
                 <div className="discovery-fact"><span className="discovery-symbol">◷</span><h4>Your GPS uses relativity</h4><p>Satellite clocks run at a different rate from clocks on Earth. Relativistic corrections are essential for GPS positioning to work accurately.</p><a href="https://www.nist.gov/blogs/taking-measure/putting-einstein-test-worlds-most-accurate-clocks" target="_blank" rel="noreferrer">NIST · GPS and relativity ↗</a></div>
-                <div className="discovery-fact"><span className="discovery-symbol">〰</span><h4>Sound needs something to travel through</h4><p>Sound is a mechanical disturbance carried by matter. In the near-vacuum of space, there is no air to carry the familiar sound waves.</p><a href="https://science.nasa.gov/solar-system/what-is-space/" target="_blank" rel="noreferrer">NASA · Space ↗</a></div>
+                <div className="discovery-fact"><span className="discovery-symbol">〰</span><h4>Sound needs something to travel through</h4><p>Sound is a mechanical disturbance carried by matter. In the near-vacuum of space, there is no air to carry the familiar sound waves.</p><a href="https://science.nasa.gov/ems/02_anatomy/" target="_blank" rel="noreferrer">NASA · Space ↗</a></div>
               </div>
             </article>
           </div>
