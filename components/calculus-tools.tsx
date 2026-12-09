@@ -40,6 +40,12 @@ function parse(source: string): Node {
   function expression(): Node { let n = product(); while (peek() === "+" || peek() === "-") { const op = take() as "+" | "-"; n = { kind: "binary", op, left: n, right: product() }; } return n; }
   const result = expression(); if (i !== tokens.length) throw new Error(`Unexpected token: ${peek()}`); return result;
 }
+function containsVariable(n: Node, name: "x" | "y"): boolean {
+  if (n.kind === "variable") return n.name === name;
+  if (n.kind === "number") return false;
+  if (n.kind === "unary" || n.kind === "call") return containsVariable(n.value, name);
+  return containsVariable(n.left, name) || containsVariable(n.right, name);
+}
 const num = (value: number): Node => ({ kind: "number", value });
 const bin = (op: "+" | "-" | "*" | "/" | "^", left: Node, right: Node): Node => ({ kind: "binary", op, left, right });
 const call = (name: string, value: Node): Node => ({ kind: "call", name, value });
@@ -154,7 +160,7 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
   const [xUpper, setXUpper] = useState("2");
   const [yLower, setYLower] = useState("0");
   const [yUpper, setYUpper] = useState("1");
-  const parsed = useMemo(() => { try { return { tree: parse(expression), error: "" }; } catch (e) { return { tree: null, error: e instanceof Error ? e.message : "Invalid expression." }; } }, [expression]);
+  const parsed = useMemo(() => { try { const tree = parse(expression); if (mode !== "multi" && containsVariable(tree, "y")) throw new Error("This calculator uses one variable, x. Open the multivariable explorer to use y."); return { tree, error: "" }; } catch (e) { return { tree: null, error: e instanceof Error ? e.message : "Invalid expression." }; } }, [expression, mode]);
   const derivativeTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "x")) : null, [parsed.tree]);
   const partialXTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "x")) : null, [parsed.tree]);
   const partialYTree = useMemo(() => parsed.tree ? simplify(derivative(parsed.tree, "y")) : null, [parsed.tree]);
@@ -178,7 +184,7 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
       <button className={mode === "multi" ? "active" : ""} aria-selected={mode === "multi"} role="tab" onClick={() => setMode("multi")}>Multivariable</button>
     </div>}
     <div className="calculus-panel">
-      <label className="calculus-expression">FUNCTION · f(x, y)<input value={expression} onChange={e => { setExpression(e.target.value); }} spellCheck={false} aria-label="Mathematical expression" /><small>Use x and y, parentheses, + − × ÷, powers, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x. You can also type π.</small></label>
+      <label className="calculus-expression">{mode === "multi" ? "FUNCTION · f(x, y)" : "FUNCTION · f(x)"}<input value={expression} onChange={e => { setExpression(e.target.value); }} spellCheck={false} aria-label="Mathematical expression" /><small>{mode === "multi" ? "Use x and y" : "Use x"} with parentheses, + − × ÷, powers, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x. You can also type π.</small></label>
       {parsed.error && <p className="tool-error" role="alert">{parsed.error}</p>}
       {mode === "derivative" && <div className="calculus-result-grid">
         <div><span>SYMBOLIC DERIVATIVE · df / dx</span><strong>{derivativeTree ? print(derivativeTree) : "—"}</strong></div>
