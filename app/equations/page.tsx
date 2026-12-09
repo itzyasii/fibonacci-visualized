@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
 };
 
-const equations = [
+type EquationEntry = {\n  number: string; field: string; title: string; formula: string; conditions?: string; lines?: string[]; meaning: string; symbols: [string, string][]; thinker: string; attribution: string; note: string;\n};\n\nconst equations: EquationEntry[] = [
   {
     number: "01",
     field: "SEQUENCES · NUMBER THEORY",
