@@ -1,12 +1,14 @@
 # Fibonacci Visualized — Brand foundation
 
 ## Brand idea
-A beautifully designed mathematics publication brought to life through interactive technology. Mathematics leads; technology serves understanding.
+A beautifully designed mathematics publication brought to life through interactive technology. Mathematics leads; technology serves understanding. The emotional promise is curiosity and discovery.
 
-## Mark
-The primary mark is an original geometric construction: a modular square frame, nested Fibonacci-sized divisions, and a continuous arc. The divisions reference the additive structure behind the sequence; the arc suggests growth and exploration. A terracotta center provides a single point of focus.
+## Primary mark — The Unfolding
+The mark is a pure abstract geometric aperture. Four deliberately unequal, interlocking forms create a distinctive central negative space: a visual passage that suggests there is more to discover. Its identity comes from silhouette, proportion, controlled asymmetry and the relationship between positive and negative space—not from a literal Fibonacci spiral, Greek letter, numeral, infinity symbol or generic math icon.
 
-Use the standalone symbol for favicon, compact navigation, and small app surfaces. Pair it with the wordmark “Fibonacci Visualized” for the primary lockup. Keep clear space around the symbol equal to at least one quarter of its width. Do not stretch, rotate, add effects, or substitute the infinity glyph.
+Use the standalone symbol for favicon, compact navigation and small app surfaces. Pair it with the wordmark “Fibonacci Visualized” for the primary lockup. Preserve the open central aperture and unequal geometry. Keep clear space around the symbol equal to at least one quarter of its width. Do not stretch, rotate, add shadows, gradients or decorative effects. The mark must remain recognizable in one color and at small sizes.
+
+The mark may animate through progressive assembly: its four forms move into alignment and reveal the central aperture. Motion should feel like a discovery, not a loading spinner. Respect reduced-motion preferences.
 
 ## Color system
 - Parchment — `#F5F2E9`: primary page background.
