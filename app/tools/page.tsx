@@ -5,10 +5,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { ToolSelect } from "@/components/tool-select";
 
 export const metadata: Metadata = {
-  title: "Math Tools — Interactive Mathematics Studio",
-  description: "Choose a focused mathematics tool: Fibonacci calculator, sequence explorer, Golden Ratio, recurrence builder, number theory, calculus and unit conversion.",
+  title: "Interactive Math Tools & Calculators",
+  description: "Explore free interactive mathematics tools: Fibonacci and sequence calculators, Golden Ratio explorer, recurrence builder, number theory, calculus visualizations, and metric–imperial unit conversion.",
   alternates: { canonical: "/tools" },
-  openGraph: { title: "Math Tools — Fibonacci Visualized", description: "A collection of focused, interactive mathematics tools.", url: "https://fibonacci-visualized.netlify.app/tools" },
+  openGraph: { type: "website", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion.", url: "/tools" },\n  twitter: { card: "summary_large_image", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion." },
 };
 
 const tools = [
