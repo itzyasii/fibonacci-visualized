@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   title: "Interactive Math Tools & Calculators",
   description: "Explore free interactive mathematics tools: Fibonacci and sequence calculators, Golden Ratio explorer, recurrence builder, number theory, calculus visualizations, and metric–imperial unit conversion.",
   alternates: { canonical: "/tools" },
-  openGraph: { type: "website", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion.", url: "/tools" },\n  twitter: { card: "summary_large_image", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion." },
+  openGraph: { type: "website", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion.", url: "/tools" },
+  twitter: { card: "summary_large_image", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion." },
 };
 
 const tools = [
