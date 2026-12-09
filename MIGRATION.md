@@ -20,7 +20,7 @@
 
 - Phase 0 — baseline audit of indexed URLs, metadata, content, deployment and current behavior.
 - Phase 1 — React/Next.js foundation, editorial design tokens, typed math utilities, and CI.
-- Phase 2 — migrate the existing visualizer, spiral, controls, statistics, export, keyboard shortcuts, facts and quiz.
+- Phase 2 — migrate the existing visualizer, spiral, controls, statistics, export, keyboard shortcuts, facts and quiz. In progress: interactive lab, autoplay, custom seeds, theme toggle, BigInt-safe sequence state, CSV/JSON export, keyboard shortcuts and quiz integrated; final QA and remaining visual parity still required.
 - Phase 3 — add the interactive math playground and new sequence tools.
 - Phase 4 — responsive, accessibility, motion and performance refinement.
 - Phase 5 — SEO parity and regression validation.
