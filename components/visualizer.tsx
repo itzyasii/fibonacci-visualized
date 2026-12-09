@@ -39,7 +39,7 @@ function makeSpiralPath() {
   const points: string[] = [];
   const growth = Math.log((1 + Math.sqrt(5)) / 2) / (Math.PI / 2);
   for (let i = 0; i <= 480; i += 1) {
-    const theta = i / 480 * Math.PI * 5;
+    const theta = i / 480 * Math.PI * 3;
     const radius = 9 * Math.exp(growth * theta);
     const x = 160 + radius * Math.cos(theta);
     const y = 120 + radius * Math.sin(theta);
@@ -230,8 +230,8 @@ export function FibonacciVisualizer() {
                 <path className="spiral-track" d={SPIRAL_PATH}/>
                 <path className="spiral-progress" d={SPIRAL_PATH} pathLength="1" strokeDasharray="1" strokeDashoffset={1 - Math.max(.08, Math.min(1, (sequence.length - 1) / 12))}/>
                 <circle className="spiral-origin" cx="160" cy="120" r="4"/>
-                <circle className="spiral-tip-halo" cx="260" cy="120" r="8"/>
-                <circle className="spiral-tip" cx="260" cy="120" r="3"/>
+                <circle className="spiral-tip-halo" cx="61" cy="120" r="8"/>
+                <circle className="spiral-tip" cx="61" cy="120" r="3"/>
                 <text className="spiral-svg-label" x="174" y="109">φ</text>
                 <text className="spiral-svg-caption" x="18" y="20">RADIUS × φ / 90°</text>
               </svg>
