@@ -36,7 +36,7 @@ export default function HomePage() {
         <Link className="brand" href="/" aria-label="Fibonacci Visualized home">
           <span className="brand-mark" aria-hidden="true">∞</span>
           <span>Fibonacci <span className="brand-light">Visualized</span></span>
-        </a>
+        </Link>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="#sequence">The sequence</a>
           <a href="#about">About</a>
