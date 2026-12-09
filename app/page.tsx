@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FibonacciMark } from "@/components/fibonacci-mark";
 import { FibonacciVisualizer } from "@/components/visualizer";
 import { SiteFooter } from "@/components/site-footer";
+import { DiscoveryGallery } from "@/components/discovery-gallery";
 
 const openingSequence = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
 
@@ -201,43 +202,9 @@ export default function HomePage() {
         </section>
 
 
-        <section className="discoveries-section section-shell" id="discoveries">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">A UNIVERSE OF QUESTIONS</p>
-              <h2>Curiosity goes <em>beyond numbers.</em></h2>
-            </div>
-            <p>From the strange rules of the quantum world to the scale of the cosmos, physics is full of ideas that stretch intuition.</p>
-          </div>
-          <div className="discovery-groups">
-            <article className="discovery-group">
-              <div className="discovery-group-heading"><span>01 / THE COSMOS</span><h3>Space</h3><p>Worlds, stars and the vastness between them.</p></div>
-              <div className="discovery-facts">
-                <div className="discovery-fact"><span className="discovery-symbol">◌</span><h4>Sixteen sunrises a day</h4><p>The International Space Station circles Earth roughly every 90 minutes. Its crew can see about 16 sunrises and sunsets in a 24-hour day.</p><a href="https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/" target="_blank" rel="noreferrer">NASA · ISS facts ↗</a></div>
-                <div className="discovery-fact"><span className="discovery-symbol">✧</span><h4>A teaspoon of a star</h4><p>A teaspoon of neutron-star material would have a mass comparable to Mount Everest. Matter is packed into an extraordinarily dense remnant.</p><a href="https://science.nasa.gov/universe/stories/quick-reads/whats-inside-a-dead-star/" target="_blank" rel="noreferrer">NASA · Neutron stars ↗</a></div>
-                <div className="discovery-fact"><span className="discovery-symbol">◎</span><h4>A one-way boundary</h4><p>Inside a black hole’s event horizon, not even light can escape. Astronomers study the hot matter and motion around black holes to detect them.</p><a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noreferrer">NASA · Black holes ↗</a></div>
-              </div>
-            </article>
-            <article className="discovery-group">
-              <div className="discovery-group-heading"><span>02 / THE VERY SMALL</span><h3>Quantum</h3><p>Nature at scales where everyday intuition breaks.</p></div>
-              <div className="discovery-facts">
-                <div className="discovery-fact"><span className="discovery-symbol">⌁</span><h4>Nature has a built-in uncertainty</h4><p>Position and momentum cannot both have arbitrarily small spreads in the same quantum state. This is a feature of the theory, not just poor instruments.</p><a href="https://plato.stanford.edu/entries/qt-uncertainty/" target="_blank" rel="noreferrer">Stanford Encyclopedia ↗</a></div>
-                <div className="discovery-fact"><span className="discovery-symbol">⧖</span><h4>States can be superposed</h4><p>Quantum states can combine into superpositions. Their components can interfere, producing outcomes that cannot be explained by treating particles as tiny classical objects following definite paths.</p><a href="https://www.bristol.ac.uk/qet-labs/outreach/quantum-timeline/theory/" target="_blank" rel="noreferrer">University of Bristol ↗</a></div>
-                <div className="discovery-fact"><span className="discovery-symbol">↗</span><h4>Particles can tunnel</h4><p>Quantum tunnelling gives a particle a non-zero chance of crossing an energy barrier that classical physics says it could not cross.</p><a href="https://www.nobelprize.org/uploads/2018/06/esaki-lecture.pdf" target="_blank" rel="noreferrer">Nobel Prize · Tunnelling ↗</a></div>
-              </div>
-            </article>
-            <article className="discovery-group">
-              <div className="discovery-group-heading"><span>03 / THE RULES OF REALITY</span><h3>Physics</h3><p>Elegant laws hiding inside everyday technology.</p></div>
-              <div className="discovery-facts">
-                <div className="discovery-fact"><span className="discovery-symbol">c</span><h4>Light has a defined speed</h4><p>In vacuum, light travels at exactly 299,792,458 metres per second. The value of c is fixed by the modern definition of the metre.</p><a href="https://www.nist.gov/si-redefinition/meter" target="_blank" rel="noreferrer">NIST · The metre ↗</a></div>
-                <div className="discovery-fact"><span className="discovery-symbol">◷</span><h4>Your GPS uses relativity</h4><p>Satellite clocks run at a different rate from clocks on Earth. Relativistic corrections are essential for GPS positioning to work accurately.</p><a href="https://www.nist.gov/blogs/taking-measure/putting-einstein-test-worlds-most-accurate-clocks" target="_blank" rel="noreferrer">NIST · GPS and relativity ↗</a></div>
-                <div className="discovery-fact"><span className="discovery-symbol">〰</span><h4>Sound needs something to travel through</h4><p>Sound is a mechanical disturbance carried by matter. Most of space is so close to a vacuum that ordinary sound cannot travel there, although dense gas clouds can carry pressure waves.</p><a href="https://science.nasa.gov/ems/02_anatomy/" target="_blank" rel="noreferrer">NASA · Space ↗</a></div>
-              </div>
-            </article>
-          </div>
-          <div className="discoveries-cta"><p>Want to see the mathematics behind these ideas?</p><Link className="button button-primary" href="/equations">Explore equations <span aria-hidden="true">↗</span></Link></div>
-        </section>
-\n        <section className="playground-preview section-shell" id="learn">
+        <DiscoveryGallery />
+
+        <section className="playground-preview section-shell" id="learn">
           <div className="playground-card">
             <div>
               <p className="eyebrow">A CLOSER LOOK</p>
