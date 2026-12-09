@@ -1184,6 +1184,8 @@ svg { max-width:100%; }
   transform-box:view-box;
   transform-origin:260px 140px;
   animation:earth-day-cycle 160s linear infinite;
+  animation-delay:var(--earth-delay,0s);
+  animation-play-state:var(--earth-play-state,running);
 }
 .orbit-art .orbit-satellite {
   transform-box:view-box;
@@ -1880,6 +1882,80 @@ svg { max-width:100%; }
 }
 
 
+
+/* Interactive ISS orbital console */
+.orbit-console {
+  position:absolute;
+  z-index:3;
+  right:clamp(10px,2.5vw,22px);
+  bottom:clamp(10px,2.5vw,20px);
+  left:clamp(10px,2.5vw,22px);
+  display:grid;
+  gap:9px;
+  max-width:560px;
+  margin-inline:auto;
+  padding:12px 14px 10px;
+  border:1px solid rgba(71,91,100,.2);
+  background:rgba(245,242,233,.94);
+  box-shadow:0 8px 24px rgba(24,39,48,.12);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  color:#202b38;
+}
+.orbit-console-top,.orbit-control-row,.orbit-range-control>span,.orbit-control-foot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.orbit-console-top { color:#788481; font:8px var(--mono); letter-spacing:.12em; }
+.orbit-console-top span:last-child { color:#477c82; }
+.orbit-control-row { justify-content:flex-start; }
+.orbit-play,.orbit-control-foot button {
+  min-height:34px;
+  padding:0 11px;
+  border:1px solid rgba(32,43,56,.16);
+  background:#202b38;
+  color:#fbfaf6;
+  font:10px var(--sans);
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.orbit-play:hover,.orbit-control-foot button:hover { background:#477c82; border-color:#477c82; }
+.orbit-play:active,.orbit-control-foot button:active { transform:scale(.97); }
+.orbit-speed-control { display:flex; align-items:center; gap:9px; color:#788481; font:8px var(--mono); letter-spacing:.08em; }
+.orbit-speed-control select {
+  min-height:32px;
+  padding:0 26px 0 9px;
+  border:1px solid rgba(32,43,56,.16);
+  border-radius:0;
+  background:#fbfaf6;
+  color:#202b38;
+  font:10px var(--mono);
+}
+.orbit-range-control { display:grid; gap:4px; color:#788481; font:8px var(--mono); letter-spacing:.08em; }
+.orbit-range-control output { color:#477c82; font-variant-numeric:tabular-nums; }
+.orbit-range-control input { width:100%; height:14px; margin:0; accent-color:#477c82; cursor:ew-resize; }
+.orbit-control-foot { justify-content:flex-end; }
+.orbit-control-foot button { min-height:28px; padding:0 9px; background:transparent; color:#477c82; }
+.orbit-control-foot button:hover { color:#fff; }
+.orbit-console button:focus-visible,.orbit-console select:focus-visible,.orbit-console input:focus-visible {
+  outline:2px solid #477c82;
+  outline-offset:3px;
+}
+.orbit-art .orbit-caption { bottom:auto; top:12px; }
+@media(max-width:560px) {
+  .orbit-console { right:8px; bottom:8px; left:8px; gap:7px; padding:9px 10px 8px; }
+  .orbit-console-top { font-size:7px; }
+  .orbit-play { min-height:32px; }
+  .orbit-speed-control { margin-left:auto; }
+  .orbit-range-control { font-size:7px; }
+  .orbit-control-foot button { min-height:30px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orbit-play,.orbit-control-foot button { transition:none; }
+}
+
 /* Dimensional Earth and ISS model */
 .orbit-art {
   perspective:1100px;
@@ -1915,7 +1991,9 @@ svg { max-width:100%; }
   transform-box:view-box;
   transform-origin:260px 140px;
   transform-style:preserve-3d;
-  animation:orbit-turn-3d 10s linear infinite;
+  animation:orbit-turn-3d var(--orbit-duration,10s) linear infinite;
+  animation-delay:var(--orbit-delay,0s);
+  animation-play-state:var(--orbit-play-state,running);
 }
 .orbit-art .satellite-3d {
   transform-style:preserve-3d;
