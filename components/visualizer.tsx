@@ -144,9 +144,9 @@ export function FibonacciVisualizer() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     chart.scrollTo({
       left: chart.scrollWidth,
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: reduceMotion || playing ? "auto" : "smooth",
     });
-  }, [sequence.length]);
+  }, [sequence.length, playing]);
 
   const current = sequence[sequence.length - 1] ?? 0n;
   const previous = sequence[sequence.length - 2] ?? 0n;
