@@ -15,16 +15,13 @@ export const metadata: Metadata = {
   },
 };
 
-type EquationEntry = {
-  number: string; field: string; title: string; formula: string; conditions?: string; lines?: string[]; meaning: string; symbols: [string, string][]; thinker: string; attribution: string; note: string;
-};
-
-const equations: EquationEntry[] = [
+const equations = [
   {
     number: "01",
     field: "SEQUENCES · NUMBER THEORY",
     title: "The Fibonacci recurrence",
     formula: "Fₙ = Fₙ₋₁ + Fₙ₋₂",
+    lines: [],
     conditions: "F₀ = 0,  F₁ = 1",
     meaning: "Every term is built by adding the two terms immediately before it. Start with 0 and 1: the next term is 1, then 2, then 3, then 5. The rule is simple, but its patterns connect to combinatorics, number theory, growth models and the Golden Ratio.",
     symbols: [
@@ -41,6 +38,7 @@ const equations: EquationEntry[] = [
     field: "CLASSICAL MECHANICS",
     title: "Newton’s second law",
     formula: "ΣF = dp / dt",
+    lines: [],
     conditions: "For constant mass:  ΣF = ma",
     meaning: "The net force on an object equals the rate at which its momentum changes. If the object's mass stays constant, momentum change reduces to mass multiplied by acceleration. More net force means a greater change in motion; more mass means more force is needed for the same acceleration.",
     symbols: [
@@ -58,6 +56,7 @@ const equations: EquationEntry[] = [
     field: "GRAVITATION",
     title: "Newton’s law of universal gravitation",
     formula: "F = G · m₁m₂ / r²",
+    lines: [],
     conditions: "Magnitude of the force between two point masses",
     meaning: "Every pair of masses attracts each other. The force grows with either mass and weakens with the square of the distance between their centres. Double the distance and the force becomes one quarter as strong.",
     symbols: [
@@ -98,6 +97,7 @@ const equations: EquationEntry[] = [
     field: "SPECIAL RELATIVITY",
     title: "Mass–energy equivalence",
     formula: "E₀ = mc²",
+    lines: [],
     conditions: "Rest energy of an object",
     meaning: "Mass is a form of energy. Even an object at rest has energy because of its mass. The speed of light is squared in the relationship, so a small amount of mass corresponds to an enormous amount of energy.",
     symbols: [
@@ -114,6 +114,7 @@ const equations: EquationEntry[] = [
     field: "QUANTUM MECHANICS",
     title: "The Schrödinger equation",
     formula: "iℏ ∂ψ / ∂t = Ĥψ",
+    lines: [],
     conditions: "Time-dependent form",
     meaning: "This equation describes how a quantum system's state changes over time. The wavefunction ψ encodes the state; the Hamiltonian Ĥ represents the system's energy and dynamics. Solving the equation lets physicists predict how the state evolves.",
     symbols: [
@@ -132,6 +133,8 @@ const equations: EquationEntry[] = [
     field: "QUANTUM MECHANICS",
     title: "Heisenberg’s uncertainty principle",
     formula: "Δx · Δp ≥ ℏ / 2",
+    conditions: "",
+    lines: [],
     meaning: "A quantum particle cannot have an arbitrarily precise position and momentum at the same time. This is not merely a limitation of imperfect instruments; it is built into the mathematical structure of quantum mechanics.",
     symbols: [
       ["Δx", "Uncertainty (spread) in position."],
@@ -147,6 +150,7 @@ const equations: EquationEntry[] = [
     field: "GEOMETRY",
     title: "The Pythagorean theorem",
     formula: "a² + b² = c²",
+    lines: [],
     conditions: "For a right-angled triangle",
     meaning: "The square of the longest side (the hypotenuse) equals the sum of the squares of the other two sides. It connects geometry to algebra and is used in surveying, architecture, navigation and physics.",
     symbols: [
