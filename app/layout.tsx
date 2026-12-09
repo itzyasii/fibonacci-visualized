@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "quantum mechanics equations",
     "space science facts",
     "quantum physics facts",
-    "physics fun facts",
+    "physics fun facts",\n    "fibonacci calculator",\n    "sequence explorer",\n    "custom recurrence builder",\n    "number theory tools",\n    "prime factorization calculator",\n    "greatest common divisor calculator",\n    "least common multiple calculator",
   ],
   authors: [{ name: "Yasir Ali - Mathematics Educator & Full Stack Developer" }],
   creator: "Yasir Ali",
