@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
+import { FibonacciMark } from "@/components/fibonacci-mark";
 
 export const metadata: Metadata = {
   title: "Equations Explained — The Ideas and Thinkers Behind Them",
@@ -167,7 +168,7 @@ export default function EquationsPage() {
     <>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Fibonacci Visualized home">
-          <span className="brand-mark"><span className="brand-mark-inner"><i /><i /><i /><i /></span></span>
+          <span className="brand-mark"><FibonacciMark /></span>
           <span>Fibonacci <span className="brand-light">Visualized</span></span>
         </Link>
         <nav className="header-nav" aria-label="Main navigation">
