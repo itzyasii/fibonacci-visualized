@@ -1,4 +1,5 @@
-import Link from "next/link";\nimport { FibonacciMark } from "@/components/fibonacci-mark";
+import Link from "next/link";
+import { FibonacciMark } from "@/components/fibonacci-mark";
 
 const openingSequence = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
 
