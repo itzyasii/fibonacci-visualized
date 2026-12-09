@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FibonacciMark } from "@/components/fibonacci-mark";
+import { SiteHeader } from "@/components/site-header";
 import { MathTools } from "@/components/math-tools";
 import { CalculusTools } from "@/components/calculus-tools";
 import { UnitConverter } from "@/components/unit-converter";
@@ -32,10 +32,7 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ too
   const item = toolPages[tool as keyof typeof toolPages];
   if (!item) notFound();
   return <>
-    <header className="site-header">
-      <Link className="brand" href="/" aria-label="Fibonacci Visualized home"><span className="brand-mark"><FibonacciMark /></span><span>Fibonacci <span className="brand-light">Visualized</span></span></Link>
-      <nav className="header-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/equations">Equations</Link><Link href="/#discoveries">Discoveries</Link><Link href="/tools" aria-current="page">Math tools</Link></nav>
-    </header>
+    <SiteHeader />
     <main className="tools-page">
       <section className="tool-detail-hero section-shell"><Link className="tool-back-link" href="/tools">← All math tools</Link><p className="eyebrow">{item.group} / INTERACTIVE TOOL</p><h1>{item.title.split(" & ")[0]}{item.title.includes(" & ") ? <> <em>& {item.title.split(" & ")[1]}</em></> : null}</h1><p>{item.intro}</p><ToolSelect label="JUMP TO ANOTHER TOOL" value={tool} basePath="/tools/" options={Object.entries(toolPages).map(([slug, value])=>({ value: slug, label: value.title }))} /></section>
       {item.component === "math" && <MathTools initialTab={item.tab as "calculator" | "sequence" | "golden" | "recurrence" | "number"} standalone />}
