@@ -1065,3 +1065,58 @@ svg { max-width:100%; }
 @media (prefers-reduced-motion: reduce) {
   .footer-column a { transition: none; }
 }
+
+
+/* Geometric interpretation — sequence-driven golden spiral */
+.spiral-lab { overflow: hidden; }
+.spiral-stage {
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  margin-top: 20px;
+  border: 1px solid var(--lab-line);
+  background:
+    radial-gradient(circle at 50% 50%, var(--lab-paper) 0, transparent 62%),
+    var(--lab-panel);
+}
+.spiral-stage svg { display: block; width: min(100%, 480px); max-height: 330px; }
+.spiral-construction { fill: none; stroke: var(--lab-muted); stroke-width: .7; opacity: .26; }
+.spiral-track { fill: none; stroke: var(--lab-line); stroke-width: 2.2; stroke-linecap: round; opacity: .9; }
+.spiral-progress {
+  fill: none;
+  stroke: var(--lab-accent);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 650ms cubic-bezier(.2,.7,.2,1);
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--lab-accent) 25%, transparent));
+}
+.spiral-origin { fill: var(--lab-accent); }
+.spiral-tip-halo { fill: var(--lab-accent); fill-opacity: .12; stroke: var(--lab-accent); stroke-opacity: .45; stroke-width: 1; }
+.spiral-tip { fill: var(--lab-accent); }
+.spiral-svg-label { fill: var(--lab-accent); font: italic 16px Georgia,serif; }
+.spiral-svg-caption { fill: var(--lab-muted); font: 7px var(--mono); letter-spacing: .1em; opacity: .8; }
+.spiral-annotation { right: 14px; bottom: 12px; padding: 8px 10px; border: 1px solid var(--lab-line); background: color-mix(in srgb, var(--lab-paper) 88%, transparent); backdrop-filter: blur(6px); }
+.spiral-annotation strong { font-size: 18px; }
+.spiral-reading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-left: 2px solid var(--lab-accent);
+  background: var(--lab-panel);
+}
+.spiral-reading > div { display: grid; gap: 7px; min-width: 0; }
+.spiral-reading strong { overflow-wrap: anywhere; color: var(--lab-ink); font: 500 clamp(13px, 2vw, 17px) var(--mono); }
+.spiral-reading-index { flex: 0 0 auto; color: var(--lab-accent); font: 11px var(--mono); }
+.spiral-lab .lab-caption { max-width: 66ch; line-height: 1.8; }
+@media(max-width:680px) {
+  .spiral-stage { aspect-ratio: 1.18 / 1; }
+  .spiral-stage svg { width: 100%; }
+  .spiral-annotation { right: 8px; bottom: 8px; padding: 6px 8px; }
+  .spiral-annotation strong { font-size: 15px; }
+  .spiral-reading { padding: 11px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .spiral-progress { transition: none; }
+}
