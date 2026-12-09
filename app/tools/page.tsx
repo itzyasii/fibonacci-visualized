@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FibonacciMark } from "@/components/fibonacci-mark";
+import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ToolSelect } from "@/components/tool-select";
 
@@ -25,10 +25,7 @@ const tools = [
 
 export default function ToolsPage() {
   return <>
-    <header className="site-header">
-      <Link className="brand" href="/" aria-label="Fibonacci Visualized home"><span className="brand-mark"><FibonacciMark /></span><span>Fibonacci <span className="brand-light">Visualized</span></span></Link>
-      <nav className="header-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/equations">Equations</Link><Link href="/#discoveries">Discoveries</Link><Link href="/tools" aria-current="page">Math tools</Link></nav>
-    </header>
+    <SiteHeader />
     <main className="tools-page">
       <section className="tools-hero section-shell"><p className="eyebrow"><span className="eyebrow-line"/> THE EXPERIMENTAL MATHEMATICS STUDIO</p><h1>One question at a time.<br/><em>One tool at a time.</em></h1><p>A focused collection of interactive mathematical instruments. Choose an experiment and give the idea room to unfold.</p><div className="tools-hero-meta"><span>09 DEDICATED TOOLS</span><span>SEQUENCES · CALCULUS · MEASUREMENTS</span><span>BUILT FOR CURIOSITY</span></div></section>
       <section className="tool-directory section-shell" aria-labelledby="tool-directory-title">
