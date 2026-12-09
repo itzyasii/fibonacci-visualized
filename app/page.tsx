@@ -124,7 +124,7 @@ export default function HomePage() {
                 <circle className="spiral-orbit-point" cx="436" cy="220" r="3.5" />
               </g>
               <text className="spiral-math-label" x="274" y="207">φ</text>
-            </svg>      </svg>
+            </svg>
             <div className="art-footer">
               <span>φ</span> ≈ 1.6180339887
             </div>
