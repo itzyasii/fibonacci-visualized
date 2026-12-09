@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FibonacciMark } from "@/components/fibonacci-mark";
+import { FibonacciVisualizer } from "@/components/visualizer";
 
 const openingSequence = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
 
@@ -104,6 +105,8 @@ export default function HomePage() {
           </div>
           <p className="sequence-caption">1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144 …</p>
         </section>
+
+        <FibonacciVisualizer />
 
         <section className="intro-section section-shell" id="about">
           <div className="intro-label">
