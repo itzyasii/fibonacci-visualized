@@ -21,6 +21,20 @@ function format(value: bigint) {
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
+function logBigInt(value: bigint) {
+  if (value <= 0n) return 0;
+  const digits = value.toString();
+  return Math.log(Number(digits.slice(0, 12))) + Math.max(0, digits.length - 12) * Math.LN10;
+}
+
+function bigintRatio(numerator: bigint, denominator: bigint) {
+  if (denominator === 0n) return null;
+  const a = numerator.toString();
+  const b = denominator.toString();
+  const ratio = (Number(a.slice(0, 16)) / Number(b.slice(0, 16))) * Math.pow(10, a.length - b.length);
+  return Number.isFinite(ratio) ? ratio : null;
+}
+
 function makeSpiralPath() {
   const points: string[] = [];
   for (let i = 0; i <= 420; i += 1) {
@@ -125,8 +139,8 @@ export function FibonacciVisualizer() {
   const current = sequence[sequence.length - 1] ?? 0n;
   const previous = sequence[sequence.length - 2] ?? 0n;
   const sum = useMemo(() => sequence.reduce((total, value) => total + value, 0n), [sequence]);
-  const ratio = previous === 0n ? null : Number(current) / Number(previous);
-  const maxLog = Math.max(1, ...sequence.map((value) => Math.log(Number(value > 0n ? value : 1n) + 1)));
+  const ratio = bigintRatio(current, previous);
+  const maxLog = Math.max(1, ...sequence.map((value) => logBigInt(value + 1n)));
 
   const applyCustom = () => {
     try {
