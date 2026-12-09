@@ -1242,7 +1242,7 @@ svg { max-width:100%; }
 }
 @media(prefers-reduced-motion:reduce) {
   .orbit-art .orbit-satellite,
-  .orbit-art .earth-rotation,
+  .orbit-art .earth-rotation { animation-play-state:paused; }
   .orbit-art .sunlight-beam { animation:none; }
 }
 
