@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const STORAGE_KEY = "fibonacci-visualized-welcome-seen";
 
@@ -114,7 +115,7 @@ export function WelcomeModal() {
           discover the ideas connecting numbers to nature and the universe.
         </p>
 
-        <a className="welcome-continue" href="/#sequence" onClick={dismiss}>
+        <Link className="welcome-continue" href="/#sequence" onClick={dismiss}>
           Begin exploring <span aria-hidden="true">↗</span>
         </a>
 
