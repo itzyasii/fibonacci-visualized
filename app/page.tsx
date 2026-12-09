@@ -48,6 +48,8 @@ export default function HomePage() {
           <a href="#sequence">The sequence</a>
           <a href="#about">About</a>
           <a href="#nature">In nature</a>
+          <Link href="/equations">Equations</Link>
+          <a href="#discoveries">Discoveries</a>
           <a href="#learn">Learn</a>
         </nav>
       </header>
@@ -255,27 +257,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <FibonacciMark />
-          </span>
-          <span>
-            Fibonacci <span className="brand-light">Visualized</span>
-          </span>
-        </Link>
-        <p>
-          An educational experience by{" "}
-          <a
-            href="https://yap-studios.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            YAP Studios
-          </a>
-          .
-        </p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
