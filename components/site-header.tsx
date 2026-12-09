@@ -36,7 +36,7 @@ export function SiteHeader({ home = false }: SiteHeaderProps) {
           <Link href="/#discoveries">Discoveries</Link>
         </>}
         <details className="nav-tool-menu">
-          <summary aria-label="Browse math tools">Math tools <span aria-hidden="true">⌄</span></summary>
+          <summary aria-label="Browse math tools">Math tools</summary>
           <div className="nav-tool-dropdown">
             <Link className="nav-tool-overview" href="/tools">All math tools <span aria-hidden="true">↗</span></Link>
             <div className="nav-tool-links">
