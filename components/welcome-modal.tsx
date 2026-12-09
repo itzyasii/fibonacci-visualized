@@ -64,6 +64,20 @@ export function WelcomeModal() {
       }}
     >
       <section
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const focusable = event.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]");
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }}
         className="welcome-dialog"
         role="dialog"
         aria-modal="true"
@@ -100,7 +114,7 @@ export function WelcomeModal() {
           discover the ideas connecting numbers to nature and the universe.
         </p>
 
-        <a className="welcome-continue" href="#sequence" onClick={dismiss}>
+        <a className="welcome-continue" href="/#sequence" onClick={dismiss}>
           Begin exploring <span aria-hidden="true">↗</span>
         </a>
 
