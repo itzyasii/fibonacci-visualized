@@ -6,6 +6,7 @@ import { MathTools } from "@/components/math-tools";
 import { CalculusTools } from "@/components/calculus-tools";
 import { UnitConverter } from "@/components/unit-converter";
 import { SiteFooter } from "@/components/site-footer";
+import { ToolSelect } from "@/components/tool-select";
 
 const toolPages = {
   fibonacci: { title:"Fibonacci calculator", description:"Calculate exact Fibonacci numbers by index.", intro:"Find the exact value of a Fibonacci term and inspect its neighboring terms.", group:"SEQUENCES", component:"math", tab:"calculator" },
@@ -36,7 +37,7 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ too
       <nav className="header-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/equations">Equations</Link><Link href="/#discoveries">Discoveries</Link><Link href="/tools" aria-current="page">Math tools</Link></nav>
     </header>
     <main className="tools-page">
-      <section className="tool-detail-hero section-shell"><Link className="tool-back-link" href="/tools">← All math tools</Link><p className="eyebrow">{item.group} / INTERACTIVE TOOL</p><h1>{item.title.split(" & ")[0]}{item.title.includes(" & ") ? <> <em>& {item.title.split(" & ")[1]}</em></> : null}</h1><p>{item.intro}</p><label className="tool-detail-select">JUMP TO ANOTHER TOOL<select value={tool} onChange={event => window.location.assign("/tools/" + event.target.value)}>{Object.entries(toolPages).map(([slug, value])=><option key={slug} value={slug}>{value.title}</option>)}</select></label></section>
+      <section className="tool-detail-hero section-shell"><Link className="tool-back-link" href="/tools">← All math tools</Link><p className="eyebrow">{item.group} / INTERACTIVE TOOL</p><h1>{item.title.split(" & ")[0]}{item.title.includes(" & ") ? <> <em>& {item.title.split(" & ")[1]}</em></> : null}</h1><p>{item.intro}</p><ToolSelect label="JUMP TO ANOTHER TOOL" value={tool} basePath="/tools/" options={Object.entries(toolPages).map(([slug, value])=>({ value: slug, label: value.title }))} /></section>
       {item.component === "math" && <MathTools initialTab={item.tab as "calculator" | "sequence" | "golden" | "recurrence" | "number"} standalone />}
       {item.component === "calculus" && <CalculusTools initialMode={item.tab as "derivative" | "integral" | "multi"} standalone />}
       {item.component === "unit" && <UnitConverter standalone />}
