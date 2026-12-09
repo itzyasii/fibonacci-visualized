@@ -40,7 +40,6 @@ function parse(source: string): Node {
   const result = expression(); if (i !== tokens.length) throw new Error(`Unexpected token: ${peek()}`); return result;
 }
 const num = (value: number): Node => ({ kind: "number", value });
-const variable = (name: string): Node => ({ kind: "variable", name });
 const bin = (op: "+" | "-" | "*" | "/" | "^", left: Node, right: Node): Node => ({ kind: "binary", op, left, right });
 const call = (name: string, value: Node): Node => ({ kind: "call", name, value });
 function derivative(n: Node, v: "x" | "y"): Node {
