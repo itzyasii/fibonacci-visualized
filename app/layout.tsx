@@ -68,14 +68,11 @@ export const viewport: Viewport = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "WebSite",
   name: "Fibonacci Visualized",
   url: siteUrl + "/",
-  description: "Interactive mathematics learning experience for the Fibonacci sequence, Golden Ratio and mathematical patterns.",
-  applicationCategory: "EducationalApplication",
-  operatingSystem: "Any",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  author: { "@type": "Person", name: "Yasir Ali" },
+  description: "An interactive mathematics learning experience exploring Fibonacci patterns, the Golden Ratio and mathematical ideas.",
+  publisher: { "@type": "Person", name: "Yasir Ali" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
