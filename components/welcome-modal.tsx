@@ -117,7 +117,7 @@ export function WelcomeModal() {
 
         <Link className="welcome-continue" href="/#sequence" onClick={dismiss}>
           Begin exploring <span aria-hidden="true">↗</span>
-        </a>
+        </Link>
 
         <div className="welcome-divider" />
         <div className="welcome-credit">
