@@ -40,8 +40,14 @@ export const metadata: Metadata = {
     "fibonacci visualization online",
     "fibonacci spiral canvas",
   ],
-  authors: [{ name: "Yasir Ali" }],
+  authors: [{ name: "Yasir Ali - Mathematics Educator & Full Stack Developer" }],
   creator: "Yasir Ali",
+  other: {
+    "twitter:url": siteUrl,
+    "article:author": "Yasir Ali",
+    "article:section": "Education",
+    "article:tag": ["Mathematics", "Education", "Fibonacci", "Golden Ratio"],
+  },
   robots: {
     index: true,
     follow: true,
