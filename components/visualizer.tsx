@@ -79,7 +79,7 @@ export function FibonacciVisualizer() {
   const reset = useCallback(() => {
     stop();
     setSequence(DEFAULT_SEQUENCE);
-    setSeedA("1");
+    setSeedA("0");
     setSeedB("1");
     setNotice("Sequence reset");
   }, [stop]);
