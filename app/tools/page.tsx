@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Interactive Math Tools — Fibonacci, Sequences & Golden Ratio",
   description: "Calculate Fibonacci numbers, explore mathematical sequences, experiment with the Golden Ratio, build custom recurrences, investigate number theory and explore calculus.",
   alternates: { canonical: "/tools" },
-  openGraph: { title: "Interactive Mathematics Workspace", description: "Experiment with sequences, recurrences, the Golden Ratio and number theory.", url: "https://fibonacci-visualized.netlify.app/tools" },
+  openGraph: { title: "Interactive Mathematics Workspace", description: "Experiment with sequences, recurrences, derivatives, integrals and multivariable functions.", url: "https://fibonacci-visualized.netlify.app/tools" },
 };
 
 export default function ToolsPage() {
