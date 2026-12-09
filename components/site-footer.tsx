@@ -40,7 +40,7 @@ export function SiteFooter() {
           <Link href="/equations">The equation library</Link>
           <Link href="/#sequence">The Fibonacci sequence</Link>
           <Link href="/#nature">Patterns in nature</Link>
-          <Link href="/#discover">A universe of questions</Link>
+          <Link href="/#discoveries">A universe of questions</Link>
         </nav>
 
         <nav className="footer-column" aria-label="Math tools">
