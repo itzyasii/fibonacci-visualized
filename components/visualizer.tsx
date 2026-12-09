@@ -40,7 +40,7 @@ function makeSpiralPath() {
   const growth = Math.log((1 + Math.sqrt(5)) / 2) / (Math.PI / 2);
   for (let i = 0; i <= 480; i += 1) {
     const theta = i / 480 * Math.PI * 3;
-    const radius = 9 * Math.exp(growth * theta);
+    const radius = 5.5 * Math.exp(growth * theta);
     const x = 160 + radius * Math.cos(theta);
     const y = 120 + radius * Math.sin(theta);
     points.push(`${i === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`);
@@ -238,7 +238,7 @@ export function FibonacciVisualizer() {
               <div className="spiral-annotation"><span>GOLDEN RATIO</span><strong>φ ≈ 1.618</strong></div>
             </div>
             <div className="spiral-reading">
-              <div><span className="lab-kicker">THE RECURSIVE STEP</span><strong>{format(previous)} + {format(sequence.length >= 3 ? sequence[sequence.length - 2] : current)} = {format(current)}</strong></div>
+              <div><span className="lab-kicker">THE RECURSIVE STEP</span><strong>{format(sequence.length >= 3 ? sequence[sequence.length - 3] : sequence[0])} + {format(sequence.length >= 3 ? sequence[sequence.length - 2] : sequence[1])} = {format(sequence.length >= 3 ? current : (sequence[0] + sequence[1]))}</strong></div>
               <span className="spiral-reading-index">F{sequence.length - 1}</span>
             </div>
             <p className="lab-caption">The Fibonacci ratios approach φ. This logarithmic spiral expresses the same growth factor geometrically: its radius multiplies by φ with every quarter-turn. It is a mathematical companion to—not the same construction as—the quarter-circle arcs in a Fibonacci square tiling.</p>
