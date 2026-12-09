@@ -894,3 +894,107 @@ svg { max-width:100%; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+
+/* Homepage hero — a quiet, continuously unfolding golden spiral */
+.hero-art {
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #ded7c8;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.58), transparent 67%),
+    linear-gradient(145deg, #f0eee7 0%, #eae8df 100%);
+  box-shadow: 0 18px 50px rgba(32,43,56,.055), inset 0 1px 0 rgba(255,255,255,.72);
+}
+.hero-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(rgba(71,124,130,.16) .7px, transparent .7px);
+  background-size: 18px 18px;
+  content: "";
+  opacity: .24;
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 82%);
+}
+.hero-art::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.34);
+  content: "";
+  pointer-events: none;
+}
+.spiral-art { position: relative; z-index: 1; }
+.spiral-grid {
+  stroke: #9ba9a0;
+  stroke-width: .75;
+  stroke-dasharray: 2 7;
+  opacity: .38;
+}
+.spiral-guide {
+  fill: none;
+  stroke: #b8b9a9;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: .62;
+}
+.spiral-line {
+  fill: none;
+  stroke: url(#spiral-stroke);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(181,138,74,.18));
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: spiral-unfurl 3.2s cubic-bezier(.22,.72,.24,1) .25s forwards;
+}
+.spiral-origin-ring {
+  fill: none;
+  stroke: #477c82;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spiral-origin-pulse 4.8s ease-in-out 3.2s infinite;
+}
+.spiral-point { fill: #477c82; }
+.spiral-orbit {
+  transform-box: view-box;
+  transform-origin: 260px 220px;
+  animation: spiral-orbit-turn 24s linear infinite;
+}
+.spiral-orbit-halo {
+  fill: rgba(213,163,74,.13);
+  stroke: rgba(181,138,74,.35);
+  stroke-width: 1;
+}
+.spiral-orbit-point {
+  fill: #d5a34a;
+  stroke: #f7f2e6;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px rgba(213,163,74,.55));
+}
+.spiral-math-label {
+  fill: #477c82;
+  font: italic 15px Georgia,serif;
+  opacity: .76;
+}
+@keyframes spiral-unfurl {
+  0% { stroke-dashoffset: 1; opacity: .25; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes spiral-orbit-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes spiral-origin-pulse {
+  0%,100% { opacity: .35; transform: scale(.86); }
+  50% { opacity: .9; transform: scale(1.28); }
+}
+@media(max-width:680px) {
+  .hero-art { padding: 18px 12px 14px; }
+  .spiral-line { stroke-width: 3.8; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .spiral-line { stroke-dashoffset: 0; animation: none; }
+  .spiral-orbit,.spiral-origin-ring { animation: none; }
+}
