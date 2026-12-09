@@ -4,7 +4,7 @@ import { FibonacciVisualizer } from "@/components/visualizer";
 import { SiteFooter } from "@/components/site-footer";
 import { DiscoveryGallery } from "@/components/discovery-gallery";
 
-const openingSequence = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
+const openingSequence = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
 
 const natureExamples = [
   {
@@ -136,7 +136,7 @@ export default function HomePage() {
           >
             {openingSequence.map((number, index) => (
               <div className="sequence-cell" key={index}>
-                <span className="sequence-index">F{index + 1}</span>
+                <span className="sequence-index">F{index}</span>
                 <span className="sequence-number">{number}</span>
               </div>
             ))}
