@@ -25,7 +25,7 @@ function makeSpiralPath() {
   const points: string[] = [];
   for (let i = 0; i <= 420; i += 1) {
     const theta = i / 420 * Math.PI * 5.5;
-    const radius = 2.4 * Math.exp(0.115 * theta);
+    const radius = 12 * Math.exp(0.115 * theta);
     const x = 160 + radius * Math.cos(theta);
     const y = 120 + radius * Math.sin(theta);
     points.push(`${i === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`);
@@ -180,13 +180,13 @@ export function FibonacciVisualizer() {
             <div className="lab-card-heading"><div><span className="lab-kicker">LIVE SEQUENCE</span><h3>Every term builds on two.</h3></div><span className="term-count">{sequence.length} / {MAX_TERMS} TERMS</span></div>
             <div className="bar-chart" role="list" aria-label="Generated Fibonacci terms">
               {sequence.map((value, index) => {
-                const height = 16 + Math.log(Number(value > 0n ? value : 1n) + 1) / maxLog * 170;
+                const height = 16 + logBigInt(value + 1n) / maxLog * 170;
                 return <div className={`bar-column ${index === sequence.length - 1 ? "bar-current" : ""}`} role="listitem" key={index} title={`F${index}: ${value}`}>
                   <span className="bar-value">{format(value)}</span><div className="sequence-bar" style={{ height: `${height}px` }} /><span className="bar-index">F{index}</span>
                 </div>;
               })}
             </div>
-            <div className="sequence-equation"><span>PREVIOUS TWO</span><strong>{format(sequence[sequence.length - 2] ?? 0n)} + {format(previous === (sequence[sequence.length - 2] ?? 0n) ? current : previous)}</strong><span className="equation-arrow">→</span><strong className="equation-result">{format(current)}</strong></div>
+            <div className="sequence-equation"><span>{sequence.length >= 3 ? "LAST STEP" : "NEXT STEP"}</span><strong>{format(sequence[sequence.length >= 3 ? sequence.length - 3 : 0] ?? 0n)} + {format(sequence[sequence.length >= 3 ? sequence.length - 2 : 1] ?? 0n)}</strong><span className="equation-arrow">→</span><strong className="equation-result">{format(sequence.length >= 3 ? current : (sequence[0] ?? 0n) + (sequence[1] ?? 0n))}</strong></div>
             <div className="lab-controls">
               <div className="primary-controls"><button type="button" className="lab-primary-button" onClick={next} disabled={sequence.length >= MAX_TERMS}>＋ Next term</button><button type="button" className="lab-secondary-button" onClick={playing ? stop : start}>{playing ? "Ⅱ Pause" : "▶ Auto play"}</button><button type="button" className="lab-quiet-button" onClick={stop} disabled={!playing}>Stop</button><button type="button" className="lab-quiet-button" onClick={reset}>Reset</button></div>
               <div className="range-control"><label htmlFor="term-limit">Auto-play limit <strong>{limit} terms</strong></label><input id="term-limit" type="range" min="3" max={MAX_TERMS} value={limit} onChange={(event) => setLimit(Number(event.target.value))}/></div>
