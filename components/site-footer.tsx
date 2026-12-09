@@ -10,19 +10,59 @@ function YapMark() {
   );
 }
 
+const toolLinks = [
+  { href: "/tools/fibonacci", label: "Fibonacci calculator" },
+  { href: "/tools/sequences", label: "Sequence explorer" },
+  { href: "/tools/golden-ratio", label: "Golden Ratio" },
+  { href: "/tools/derivative", label: "Derivative calculator" },
+  { href: "/tools/integral", label: "Integral calculator" },
+  { href: "/tools/unit-converter", label: "Unit converter" },
+];
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <Link className="brand" href="/" aria-label="Fibonacci Visualized home">
-        <span className="brand-mark"><FibonacciMark /></span>
-        <span>Fibonacci <span className="brand-light">Visualized</span></span>
-      </Link>
-      <div className="yap-credit">
-        <span className="yap-credit-caption">AN EDUCATIONAL EXPERIENCE BY</span>
-        <a className="yap-credit-lockup" href="https://yap-studios.vercel.app/" target="_blank" rel="noreferrer" aria-label="YAP Studios — visit studio website">
-          <YapMark />
-          <span className="yap-credit-wordmark"><strong>YAP<span>.</span></strong><small>STUDIO</small></span>
-        </a>
+      <div className="footer-main">
+        <div className="footer-identity">
+          <Link className="footer-brand brand" href="/" aria-label="Fibonacci Visualized home">
+            <span className="brand-mark"><FibonacciMark /></span>
+            <span>Fibonacci <span className="brand-light">Visualized</span></span>
+          </Link>
+          <p className="footer-description">
+            A thoughtful space to explore mathematical patterns, test ideas,
+            and discover the structures connecting numbers to the world.
+          </p>
+          <span className="footer-edition">MATHEMATICS · PATTERNS · DISCOVERY</span>
+        </div>
+
+        <nav className="footer-column" aria-label="Explore">
+          <h2>Explore</h2>
+          <Link href="/equations">The equation library</Link>
+          <Link href="/#sequence">The Fibonacci sequence</Link>
+          <Link href="/#nature">Patterns in nature</Link>
+          <Link href="/#discover">A universe of questions</Link>
+        </nav>
+
+        <nav className="footer-column" aria-label="Math tools">
+          <h2>Math tools</h2>
+          {toolLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
+          <Link className="footer-all-tools" href="/tools">Browse all tools <span aria-hidden="true">↗</span></Link>
+        </nav>
+
+        <div className="footer-credit">
+          <span className="yap-credit-caption">AN EDUCATIONAL EXPERIENCE BY</span>
+          <a className="yap-credit-lockup" href="https://yap-studios.vercel.app/" target="_blank" rel="noreferrer" aria-label="YAP Studios — visit studio website">
+            <YapMark />
+            <span className="yap-credit-wordmark"><strong>YAP<span>.</span></strong><small>STUDIO</small></span>
+          </a>
+          <p>Made with curiosity and care.</p>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Fibonacci Visualized</span>
+        <span className="footer-bottom-note">An open invitation to keep asking why.</span>
+        <Link href="/tools">Keep exploring <span aria-hidden="true">→</span></Link>
       </div>
     </footer>
   );
