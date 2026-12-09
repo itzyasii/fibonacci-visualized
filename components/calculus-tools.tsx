@@ -90,8 +90,8 @@ const fmt = (n: number) => Number.isFinite(n) ? Number(n.toPrecision(12)).toLoca
 function safeEval(tree: Node, x: number, y = 0) { try { const v=evaluate(tree,x,y); return Number.isFinite(v) && Math.abs(v)<1e8 ? v : NaN; } catch { return NaN; } }
 function graphPoints(tree: Node, a: number, b: number, count = 100) { const raw=Array.from({length:count+1},(_,i)=>{const x=a+(b-a)*i/count;return {x,y:safeEval(tree,x)};}); const valid=raw.filter(p=>Number.isFinite(p.y)); if(!valid.length)return {path:"",area:"",px:(x:number)=>x,py:(y:number)=>y}; const lo=Math.min(...valid.map(p=>p.y)),hi=Math.max(...valid.map(p=>p.y)),pad=(hi-lo||1)*.14,min=lo-pad,max=hi+pad; const px=(x:number)=>40+(x-a)/(b-a)*520,py=(y:number)=>230-(y-min)/(max-min)*190; const path=raw.map((p,i)=>Number.isFinite(p.y)?(i===0||!Number.isFinite(raw[i-1].y)?"M ":"L ")+px(p.x).toFixed(2)+" "+py(p.y).toFixed(2):"").join(" "); const base=py(Math.max(min,Math.min(max,0))); return {path,area:path+" L 560 "+base+" L 40 "+base+" Z",px,py}; }
 
-export function CalculusTools() {
-  const [mode, setMode] = useState<"derivative" | "integral" | "multi">("derivative");
+export function CalculusTools({ initialMode = "derivative", standalone = false }: { initialMode?: "derivative" | "integral" | "multi"; standalone?: boolean }) {
+  const [mode, setMode] = useState<"derivative" | "integral" | "multi">(initialMode);
   const [expression, setExpression] = useState("x^3 + 2x^2 - 5x + 1");
   const [point, setPoint] = useState("2");
   const [lower, setLower] = useState("0");
@@ -116,12 +116,12 @@ export function CalculusTools() {
   const surface = useMemo(()=>{if(!parsed.tree)return [];const rows:string[]=[];for(let j=0;j<=10;j++){const pts:string[]=[];for(let i=0;i<=10;i++){const x=-2+i*.4,y=-2+j*.4,z=safeEval(parsed.tree,x,y),X=270+(x-y)*43,Y=185+(x+y)*22-(Number.isFinite(z)?z:0)*13;pts.push(X.toFixed(1)+","+Y.toFixed(1));}rows.push(pts.join(" "));}for(let i=0;i<=10;i++){const pts:string[]=[];for(let j=0;j<=10;j++){const x=-2+i*.4,y=-2+j*.4,z=safeEval(parsed.tree,x,y),X=270+(x-y)*43,Y=185+(x+y)*22-(Number.isFinite(z)?z:0)*13;pts.push(X.toFixed(1)+","+Y.toFixed(1));}rows.push(pts.join(" "));}return rows;},[parsed.tree]);
   const vectorField = useMemo(()=>{if(!parsed.tree)return [];const arrows:{x1:number;y1:number;x2:number;y2:number}[]=[];for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++){const h=1e-4,dx=(safeEval(parsed.tree,x+h,y)-safeEval(parsed.tree,x-h,y))/(2*h),dy=(safeEval(parsed.tree,x,y+h)-safeEval(parsed.tree,x,y-h))/(2*h);if(!Number.isFinite(dx)||!Number.isFinite(dy))continue;const mag=Math.hypot(dx,dy)||1,scale=13/Math.max(1,mag),X=220+x*37,Y=120-y*30;arrows.push({x1:X,y1:Y,x2:X+dx*scale,y2:Y-dy*scale});}return arrows;},[parsed.tree]);
   return <section className="calculus-section section-shell" id="calculus-tools">
-    <div className="math-tools-heading"><div><p className="eyebrow">PHASE 04 · CALCULUS LABORATORY</p><h2>Study how things <em>change.</em></h2><p>Move from algebraic expressions to rates of change, accumulated area and functions of several variables.</p></div><span className="math-tools-mark">∂</span></div>
-    <div className="calculus-tabs" role="tablist" aria-label="Calculus calculators">
+    {!standalone && <div className="math-tools-heading"><div><p className="eyebrow">PHASE 04 · CALCULUS LABORATORY</p><h2>Study how things <em>change.</em></h2><p>Move from algebraic expressions to rates of change, accumulated area and functions of several variables.</p></div><span className="math-tools-mark">∂</span></div>}
+    {!standalone && <div className="calculus-tabs" role="tablist" aria-label="Calculus calculators">
       <button className={mode === "derivative" ? "active" : ""} aria-selected={mode === "derivative"} role="tab" onClick={() => setMode("derivative")}>Derivative</button>
       <button className={mode === "integral" ? "active" : ""} aria-selected={mode === "integral"} role="tab" onClick={() => setMode("integral")}>Definite integral</button>
       <button className={mode === "multi" ? "active" : ""} aria-selected={mode === "multi"} role="tab" onClick={() => setMode("multi")}>Multivariable</button>
-    </div>
+    </div>}
     <div className="calculus-panel">
       <label className="calculus-expression">FUNCTION · f(x, y)<input value={expression} onChange={e => { setExpression(e.target.value); }} spellCheck={false} aria-label="Mathematical expression" /><small>Use x and y, parentheses, + − * / ^, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x.</small></label>
       {parsed.error && <p className="tool-error" role="alert">{parsed.error}</p>}
