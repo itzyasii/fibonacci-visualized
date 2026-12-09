@@ -37,9 +37,10 @@ function bigintRatio(numerator: bigint, denominator: bigint) {
 
 function makeSpiralPath() {
   const points: string[] = [];
-  for (let i = 0; i <= 420; i += 1) {
-    const theta = i / 420 * Math.PI * 5.5;
-    const radius = 12 * Math.exp(0.115 * theta);
+  const growth = Math.log((1 + Math.sqrt(5)) / 2) / (Math.PI / 2);
+  for (let i = 0; i <= 480; i += 1) {
+    const theta = i / 480 * Math.PI * 5;
+    const radius = 9 * Math.exp(growth * theta);
     const x = 160 + radius * Math.cos(theta);
     const y = 120 + radius * Math.sin(theta);
     points.push(`${i === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`);
@@ -207,9 +208,40 @@ export function FibonacciVisualizer() {
             </div>
           </section>
           <section className="lab-card spiral-lab">
-            <div className="lab-card-heading"><div><span className="lab-kicker">GEOMETRIC INTERPRETATION</span><h3>A spiral in motion.</h3></div><span className="figure-label">FIG. 02</span></div>
-            <div className="spiral-stage"><svg viewBox="0 0 320 240" role="img" aria-label="Logarithmic spiral illustrating continuous growth"><defs><pattern id="spiral-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth=".7"/></pattern></defs><rect width="320" height="240" fill="url(#spiral-grid)"/><path d={SPIRAL_PATH} fill="none" stroke="var(--lab-accent)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={`${Math.max(10, sequence.length * 7)} 4`}/><circle cx="160" cy="120" r="3.5" fill="var(--lab-accent)"/></svg><div className="spiral-annotation"><span>GROWTH</span><strong>φ ≈ 1.618</strong></div></div>
-            <p className="lab-caption">A logarithmic spiral is a useful visual companion to Fibonacci geometry. The classical Fibonacci tiling uses quarter-circle arcs inside adjoining squares.</p>
+            <div className="lab-card-heading">
+              <div><span className="lab-kicker">GEOMETRIC INTERPRETATION</span><h3>Growth takes a shape.</h3></div>
+              <span className="figure-label">FIG. 02</span>
+            </div>
+            <div className="spiral-stage">
+              <svg viewBox="0 0 320 240" role="img" aria-labelledby="golden-spiral-title golden-spiral-desc">
+                <title id="golden-spiral-title">A logarithmic spiral with golden-ratio growth</title>
+                <desc id="golden-spiral-desc">The radius expands by a factor of the golden ratio for each quarter turn. The line reveals more of its path as the Fibonacci sequence grows.</desc>
+                <defs>
+                  <pattern id="spiral-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth=".7"/></pattern>
+                  <radialGradient id="spiral-glow"><stop offset="0" stopColor="var(--lab-accent)" stopOpacity=".16"/><stop offset="1" stopColor="var(--lab-accent)" stopOpacity="0"/></radialGradient>
+                </defs>
+                <rect width="320" height="240" fill="url(#spiral-grid)"/>
+                <circle cx="160" cy="120" r="108" fill="url(#spiral-glow)"/>
+                <g className="spiral-construction">
+                  <circle cx="160" cy="120" r="30"/><circle cx="160" cy="120" r="58"/><circle cx="160" cy="120" r="88"/>
+                  <path d="M30 120H290M160 12V228" />
+                  <path d="M160 120L260 54M160 120L260 186" strokeDasharray="3 5"/>
+                </g>
+                <path className="spiral-track" d={SPIRAL_PATH}/>
+                <path className="spiral-progress" d={SPIRAL_PATH} pathLength="1" strokeDasharray="1" strokeDashoffset={1 - Math.max(.08, Math.min(1, (sequence.length - 1) / 12))}/>
+                <circle className="spiral-origin" cx="160" cy="120" r="4"/>
+                <circle className="spiral-tip-halo" cx="260" cy="120" r="8"/>
+                <circle className="spiral-tip" cx="260" cy="120" r="3"/>
+                <text className="spiral-svg-label" x="174" y="109">φ</text>
+                <text className="spiral-svg-caption" x="18" y="20">RADIUS × φ / 90°</text>
+              </svg>
+              <div className="spiral-annotation"><span>GOLDEN RATIO</span><strong>φ ≈ 1.618</strong></div>
+            </div>
+            <div className="spiral-reading">
+              <div><span className="lab-kicker">THE RECURSIVE STEP</span><strong>{format(previous)} + {format(sequence.length >= 3 ? sequence[sequence.length - 2] : current)} = {format(current)}</strong></div>
+              <span className="spiral-reading-index">F{sequence.length - 1}</span>
+            </div>
+            <p className="lab-caption">The Fibonacci ratios approach φ. This logarithmic spiral expresses the same growth factor geometrically: its radius multiplies by φ with every quarter-turn. It is a mathematical companion to—not the same construction as—the quarter-circle arcs in a Fibonacci square tiling.</p>
           </section>
         </div>
         <aside className="visualizer-sidebar">
