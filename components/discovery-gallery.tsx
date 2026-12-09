@@ -18,7 +18,57 @@ const topics: { id: Exhibit; category: string; title: string; intro: string; det
 
 function Artwork({ id, value, setValue }: { id: Exhibit; value: number; setValue: (n: number) => void }) {
   const common = { viewBox: "0 0 520 280", role: "img" as const, "aria-label": "Interactive scientific illustration" };
-  if (id === "orbit") return <div className="exhibit-art orbit-art"><svg {...common}><defs><radialGradient id="earthGlow" cx="34%" cy="30%"><stop stopColor="#a7c9bd"/><stop offset=".58" stopColor="#6e9d9d"/><stop offset="1" stopColor="#355968"/></radialGradient><linearGradient id="earthNight" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#101f35" stopOpacity="0"/><stop offset=".35" stopColor="#101f35" stopOpacity=".22"/><stop offset="1" stopColor="#101f35" stopOpacity=".88"/></linearGradient><clipPath id="earthClip"><circle cx="260" cy="140" r="73"/></clipPath><filter id="earthBloom"><feGaussianBlur stdDeviation="8"/></filter></defs><path className="sunlight-beam" d="M18 35L110 72M8 140H158M18 245L110 208" stroke="#d5a34a" strokeWidth="2" strokeOpacity=".18"/><circle cx="260" cy="140" r="84" fill="#d5a34a" opacity=".09" filter="url(#earthBloom)"/><circle cx="260" cy="140" r="73" fill="url(#earthGlow)"/><g clipPath="url(#earthClip)"><g className="earth-rotation"><path d="M205 105l26-20 24 8 7 21-18 12-4 27-28 6-16-24zM277 174l28-22 29 10-9 28-30 20zM260 65l15 8-4 17-15 5-8-15z" fill="#c4d0a7" opacity=".9"/><path d="M187 155q35-18 58 1t54-3q22-10 42 5" fill="none" stroke="#dbe2c2" strokeWidth="5" opacity=".25"/></g><circle cx="260" cy="140" r="73" fill="url(#earthNight)"/></g><circle cx="260" cy="140" r="74.5" fill="none" stroke="#b7d0c5" strokeOpacity=".72" strokeWidth="1.5"/><circle cx="260" cy="140" r="160" fill="none" stroke="currentColor" strokeOpacity=".28" strokeDasharray="3 8"/><circle cx="260" cy="140" r="151" fill="none" stroke="#d5a34a" strokeOpacity=".14" strokeWidth="1"/><g className="orbit-satellite"><g transform="translate(410 140)"><path d="M-7-5L0-3 0 3-7 5z" fill="#e5c47a"/><rect x="-2" y="-5" width="17" height="10" rx="2" fill="#e5c47a" stroke="#fff0c7" strokeWidth=".8"/><path d="M-25-11h16v22h-16zM18-11h16v22H18z" fill="#6f9eaa" stroke="#d5e1df" strokeWidth="1"/><path d="M-21-8h8m-8 5h8m-8 5h8m-8 5h8M22-8h8m-8 5h8m-8 5h8m-8 5h8" stroke="#d8e8e4" strokeWidth=".7" opacity=".8"/><circle cx="7" cy="0" r="2" fill="#fff2c9"/></g></g><circle cx="260" cy="140" r="82" fill="none" stroke="#d5a34a" strokeOpacity=".4" strokeDasharray="2 7"/></svg><div className="art-overlay-label">INTERNATIONAL SPACE STATION <strong>≈ 90 MIN / ORBIT · ≈ 16 SUNRISES / DAY</strong></div><div className="orbit-caption" aria-hidden="true"><span>DAYLIGHT</span><span>EARTH&apos;S SHADOW</span></div></div>;
+  if (id === "orbit") return <div className="exhibit-art orbit-art"><div className="orbit-3d-stage"><svg {...common} className="orbit-3d-svg"><defs>
+    <radialGradient id="earthOcean3d" cx="31%" cy="24%" r="76%"><stop stopColor="#c2d9c8"/><stop offset=".28" stopColor="#6faaa4"/><stop offset=".68" stopColor="#356a78"/><stop offset="1" stopColor="#142e46"/></radialGradient>
+    <radialGradient id="earthAtmosphere3d" cx="50%" cy="50%" r="50%"><stop offset=".78" stopColor="#82b9b8" stopOpacity="0"/><stop offset=".91" stopColor="#9bcac5" stopOpacity=".32"/><stop offset="1" stopColor="#d5a34a" stopOpacity=".55"/></radialGradient>
+    <radialGradient id="earthSpecular3d" cx="27%" cy="20%" r="70%"><stop stopColor="#fff" stopOpacity=".48"/><stop offset=".35" stopColor="#d9eee0" stopOpacity=".12"/><stop offset="1" stopColor="#071c32" stopOpacity=".42"/></radialGradient>
+    <linearGradient id="earthTerminator3d" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#071629" stopOpacity="0"/><stop offset=".42" stopColor="#071629" stopOpacity=".22"/><stop offset=".72" stopColor="#071629" stopOpacity=".78"/><stop offset="1" stopColor="#071629" stopOpacity=".96"/></linearGradient>
+    <linearGradient id="solarPanel3d" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b9d7d8"/><stop offset=".48" stopColor="#477c91"/><stop offset="1" stopColor="#203e5c"/></linearGradient>
+    <linearGradient id="satelliteBody3d" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff0c7"/><stop offset=".48" stopColor="#c9a968"/><stop offset="1" stopColor="#735c42"/></linearGradient>
+    <clipPath id="earthClip3d"><circle cx="260" cy="140" r="73"/></clipPath>
+    <filter id="earthShadow3d" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <ellipse cx="260" cy="224" rx="82" ry="12" fill="#253d4c" opacity=".15" filter="url(#earthShadow3d)"/>
+  <path className="sunlight-beam" d="M18 35L110 72M8 140H158M18 245L110 208" stroke="#d5a34a" strokeWidth="2" strokeOpacity=".2"/>
+  <circle cx="260" cy="140" r="87" fill="url(#earthAtmosphere3d)"/>
+  <ellipse cx="260" cy="140" rx="160" ry="55" transform="rotate(-17 260 140)" fill="none" stroke="#6b8586" strokeOpacity=".16" strokeWidth="1.3"/>
+  <ellipse cx="260" cy="140" rx="160" ry="55" transform="rotate(-17 260 140)" fill="none" stroke="#d5a34a" strokeOpacity=".26" strokeWidth="1" strokeDasharray="3 7"/>
+  <circle cx="260" cy="140" r="73" fill="url(#earthOcean3d)"/>
+  <g clipPath="url(#earthClip3d)">
+    <g className="earth-rotation">
+      <path d="M194 104l18-15 17-3 9 11 18 4 9 16-12 12-4 19-16 10-10-8-16 5-12-14-16-3-5-19z" fill="#c4d1a6" stroke="#e1e4c8" strokeOpacity=".48" strokeWidth="1.2"/>
+      <path d="M260 161l14-8 13 7 7 14 18 5 11 18-9 19-17-3-12-13-15-5-7-16z" fill="#9eaf91" stroke="#d6dec0" strokeOpacity=".45" strokeWidth="1.2"/>
+      <path d="M278 82l12-8 9 7-4 12-13 4-8-7zM217 170l9 3 5 11-8 7-9-9z" fill="#d0d7b4" opacity=".8"/>
+      <path d="M185 132q35-20 65-5t57 0q23-11 45 7M188 157q35-12 57 2t53 3q26-7 48 7" fill="none" stroke="#e1ead0" strokeWidth="3" opacity=".2"/>
+      <g fill="none" stroke="#d7e9d8" strokeWidth="1" opacity=".2"><ellipse cx="260" cy="140" rx="29" ry="73"/><ellipse cx="260" cy="140" rx="57" ry="73"/><path d="M187 140H333M195 112q65 28 130 0M195 168q65-28 130 0"/></g>
+    </g>
+    <path d="M257 61C286 75 300 108 298 141s-16 62-42 78c38-4 77-32 90-67 14-38-4-77-35-91-18-8-37-7-54 0z" fill="#08182b" opacity=".72"/>
+    <path d="M268 68C291 91 301 113 299 142s-12 52-31 70" fill="none" stroke="#e2c18a" strokeWidth="2" opacity=".25"/>
+    <circle cx="260" cy="140" r="73" fill="url(#earthTerminator3d)"/>
+    <circle cx="260" cy="140" r="73" fill="url(#earthSpecular3d)"/>
+  </g>
+  <circle cx="260" cy="140" r="73.5" fill="none" stroke="#d2e5d8" strokeOpacity=".72" strokeWidth="1.2"/>
+  <path d="M205 79a73 73 0 0 1 78-8" fill="none" stroke="#fff" strokeOpacity=".32" strokeWidth="2" strokeLinecap="round"/>
+  <g className="orbit-satellite">
+    <g transform="translate(410 140) rotate(-18)" className="satellite-3d">
+      <path d="M-30-15L-10-18 1-12-20-8z" fill="#d8e7e2" opacity=".9"/>
+      <path d="M-30-15L-20-8-20 9-30 3z" fill="#315a70"/>
+      <path d="M-20-8L1-12 1 5-20 9z" fill="url(#solarPanel3d)" stroke="#d5e5e0" strokeWidth="1"/>
+      <path d="M-16-7L-16 8M-9-9L-9 7M-3-10L-3 6M-20 0L1-3" stroke="#d5e5e0" strokeWidth=".8" opacity=".8"/>
+      <path d="M4-12L27-17 34-11 11-5z" fill="#d8e7e2"/>
+      <path d="M11-5L34-11 34 7 11 13z" fill="url(#solarPanel3d)" stroke="#d5e5e0" strokeWidth="1"/>
+      <path d="M17-7L17 11M25-9L25 9M11 3L34-3" stroke="#d5e5e0" strokeWidth=".8" opacity=".8"/>
+      <path d="M-4-7L-1-13 12-13 16-7 13 7 0 8z" fill="url(#satelliteBody3d)" stroke="#fff0c7" strokeWidth="1"/>
+      <path d="M-1-13L4-18 17-16 12-13z" fill="#fff0c7"/>
+      <path d="M13-7L19-4 17 7 13 7z" fill="#806b4d"/>
+      <rect x="3" y="-4" width="6" height="6" rx="1" fill="#477c82" stroke="#e9f0dd" strokeWidth=".8"/>
+      <path d="M5-18L7-25 10-25 11-17" fill="none" stroke="#d5c18d" strokeWidth="1.5"/>
+      <circle cx="9" cy="-26" r="2" fill="#fff0c7"/>
+    </g>
+  </g>
+  <circle cx="260" cy="140" r="82" fill="none" stroke="#d5a34a" strokeOpacity=".32" strokeDasharray="2 7"/>
+  <path d="M112 96Q260 18 408 96" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="1"/>
+  </svg></div><div className="art-overlay-label">INTERNATIONAL SPACE STATION <strong>≈ 90 MIN / ORBIT · ≈ 16 SUNRISES / DAY</strong></div><div className="orbit-caption" aria-hidden="true"><span>DAYLIGHT</span><span>EARTH&apos;S SHADOW</span></div></div>;
   if (id === "density") return <div className="exhibit-art density-art"><svg {...common}><circle cx="260" cy="140" r="93" fill="none" stroke="currentColor" strokeOpacity=".15" strokeDasharray="3 7"/><circle cx="260" cy="140" r="65" fill="#d5a34a" opacity=".13"/><circle cx="260" cy="140" r="48" fill="#d5a34a" opacity=".25"/><circle cx="260" cy="140" r="27" fill="#f0d69b"/><g fill="none" stroke="#d5a34a" strokeOpacity=".55">{[0,45,90,135].map(a=><ellipse key={a} cx="260" cy="140" rx="104" ry="35" transform={`rotate(${a} 260 140)`}/>)}</g><path d="M260 34v-16m-7 8h14M260 246v16m-7-8h14" stroke="currentColor" opacity=".5"/></svg><div className="art-overlay-label">NEUTRON STAR <strong>CITY-SIZED · EXTREMELY DENSE</strong></div></div>;
   if (id === "blackhole") return <div className="exhibit-art blackhole-art"><svg {...common}><defs><radialGradient id="disk"><stop stopColor="#f3d9a0"/><stop offset=".45" stopColor="#d58a53"/><stop offset="1" stopColor="#8b5a72" stopOpacity="0"/></radialGradient></defs><ellipse cx="260" cy="140" rx="170" ry="48" fill="url(#disk)" transform="rotate(-12 260 140)"/><ellipse cx="260" cy="140" rx="158" ry="37" fill="none" stroke="#e4b36f" strokeWidth="7" opacity=".75" transform="rotate(-12 260 140)"/><circle cx="260" cy="140" r="55" fill="#090d17"/><circle cx="260" cy="140" r="62" fill="none" stroke="#d5a34a" strokeWidth="1.5" strokeDasharray="2 5"/><path d="M72 76q55-34 100 0m176 128q55 34 100 0" fill="none" stroke="#9eb6c1" strokeWidth="2" opacity=".45"/></svg><div className="art-overlay-label">ARTIST&apos;S IMPRESSION <strong>EVENT HORIZON · NOT TO SCALE</strong></div></div>;
   if (id === "uncertainty") return <div className="exhibit-art wave-art"><svg {...common}><path d={Array.from({length:150},(_,i)=>{const x=24+i*3.2;const sigma=18+value*1.05;const y=140-68*Math.exp(-((x-260)**2)/(2*sigma*sigma))*Math.cos((x-260)*.22);return `${i?"L":"M"}${x.toFixed(1)} ${y.toFixed(1)}`}).join(" ")} fill="none" stroke="#477c82" strokeWidth="3"/><path d={Array.from({length:150},(_,i)=>{const x=24+i*3.2;const sigma=18+value*1.05;const y=140+68*Math.exp(-((x-260)**2)/(2*sigma*sigma));return `${i?"L":"M"}${x.toFixed(1)} ${y.toFixed(1)}`}).join(" ")} fill="none" stroke="#d5a34a" strokeDasharray="3 5" strokeWidth="1.5"/><path d="M24 140H496" stroke="currentColor" opacity=".2"/></svg><div className="art-overlay-label">POSITION SPREAD <strong>{value < 35 ? "NARROWER" : "WIDER"} · MOMENTUM SPREAD {value < 35 ? "WIDER" : "NARROWER"}</strong></div><label className="art-control">POSITION SPREAD <input type="range" min="10" max="90" value={value} onChange={e=>setValue(Number(e.target.value))}/></label></div>;
