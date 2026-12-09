@@ -669,3 +669,28 @@ kbd { padding:2px 4px; border:1px solid var(--lab-line); border-radius:2px; font
  .converter-value input,.converter-value output { font-size:clamp(16px,5vw,22px); }
  .converter-value span { padding-left:4px; font-size:9px; }
 }
+
+/* Calculus visuals and worked derivations */
+.calculus-visual { min-width:0; margin-top:14px; padding:18px; border:1px solid var(--line); background:#f3f1e9; }
+.calculus-visual-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.calculus-visual-heading span,.calculus-steps > span { color:var(--accent); font:9px var(--mono); letter-spacing:.11em; }
+.calculus-visual-heading small { color:var(--subtle); font:10px var(--sans); }
+.calculus-visual svg { display:block; width:100%; height:auto; max-height:370px; overflow:visible; }
+.calculus-visual svg text { fill:var(--muted); font:10px var(--mono); }
+.calc-axis { fill:none; stroke:#b9b9ad; stroke-width:1; }
+.calc-curve { fill:none; stroke:#477c82; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.calc-tangent { fill:none; stroke:#c9785b; stroke-width:2; stroke-dasharray:7 5; }
+.calc-point { fill:#c9785b; stroke:#fbfaf6; stroke-width:2; }
+.calc-area { fill:#a9c3b4; fill-opacity:.48; stroke:none; }
+.calc-surface-line { fill:none; stroke:#477c82; stroke-width:1.15; opacity:.76; }
+.calc-vector { stroke:#c9785b; stroke-width:1.8; stroke-linecap:round; }
+.calculus-steps { margin-top:14px; padding:20px; border:1px solid var(--line); background:#fbfaf6; }
+.calculus-steps ol { display:grid; gap:12px; margin:15px 0 12px; padding-left:22px; color:var(--muted); font-size:11px; line-height:1.8; }
+.calculus-steps li b { color:var(--ink); }
+.calculus-steps code { display:inline; padding:2px 5px; background:#e9eee8; color:#29464b; overflow-wrap:anywhere; font:11px var(--mono); }
+.calculus-steps p { margin:0; color:var(--subtle); font-size:10px; line-height:1.8; }
+@media(max-width:620px) {
+ .calculus-visual { padding:12px 8px; }
+ .calculus-steps { padding:15px 13px; }
+ .calculus-visual-heading { padding-inline:4px; }
+}
