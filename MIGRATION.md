@@ -20,7 +20,7 @@
 
 - Phase 0 — baseline audit of indexed URLs, metadata, content, deployment and current behavior.
 - Phase 1 — React/Next.js foundation, editorial design tokens, typed math utilities, and CI.
-- Phase 2 — migrate the existing visualizer, spiral, controls, statistics, export, keyboard shortcuts, facts and quiz. In progress: interactive lab, autoplay, custom seeds, theme toggle, BigInt-safe sequence state, CSV/JSON export, keyboard shortcuts and quiz integrated; final QA and remaining visual parity still required.
+- Phase 2 — interactive sequence lab, autoplay, custom seeds, theme toggle, BigInt-safe sequence state, CSV/JSON export, keyboard shortcuts and quiz integrated. Standardized the visualizer base terms to F₀ = 0 and F₁ = 1. Added the `/equations` educational library with symbol explanations and careful historical attribution; added space, quantum and physics discovery notes; added the official YAP Studio credit lockup; added route metadata and sitemap entry. Remaining: final visual, responsive, accessibility and build QA.
 - Phase 3 — add the interactive math playground and new sequence tools.
 - Phase 4 — responsive, accessibility, motion and performance refinement.
 - Phase 5 — SEO parity and regression validation.
