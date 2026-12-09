@@ -101,8 +101,12 @@ function simplify(n: Node): Node {
     if ((left.kind === "number" && left.value === 0) || (right.kind === "number" && right.value === 0)) return num(0);
     if (left.kind === "number" && left.value === 1) return right;
     if (right.kind === "number" && right.value === 1) return left;
-    if (left.kind === "number" && right.kind !== "number") return right.kind === "unary" ? simplify({ kind: "binary", op: "*", left, right: right.value }) : { kind: "binary", op: "*", left, right };
-    if (right.kind === "number" && left.kind === "binary" && left.op === "*") return simplify({ kind: "binary", op: "*", left: num(left.left.kind === "number" ? left.left.value * right.value : right.value), right: left.left.kind === "number" ? left.right : left });
+    if (left.kind === "number" && right.kind === "binary" && right.op === "*" && right.left.kind === "number") {
+      return simplify({ kind: "binary", op: "*", left: num(left.value * right.left.value), right: right.right });
+    }
+    if (right.kind === "number" && left.kind === "binary" && left.op === "*" && left.right.kind === "number") {
+      return simplify({ kind: "binary", op: "*", left: left.left, right: num(left.right.value * right.value) });
+    }
   }
   if (n.op === "/" && right.kind === "number" && right.value === 1) return left;
   if (n.op === "^") {
@@ -160,7 +164,6 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
   const partialY = useMemo(() => partialYTree && xPoint.trim() && yPoint.trim() ? safeEval(partialYTree, Number(xPoint), Number(yPoint)) : NaN, [partialYTree, xPoint, yPoint]);
   const doubleIntegral = useMemo(() => { if (!parsed.tree) return NaN; const xa = Number(xLower), xb = Number(xUpper), ya = Number(yLower), yb = Number(yUpper), nx = 100, ny = 100; if (![xa, xb, ya, yb].every(Number.isFinite) || ![xLower,xUpper,yLower,yUpper].every(v => v.trim())) return NaN; if (xa === xb || ya === yb) return 0; let sum = 0; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = xa + (i + .5) * (xb - xa) / nx, y = ya + (j + .5) * (yb - ya) / ny; const value = safeEval(parsed.tree!, x, y); if (!Number.isFinite(value)) return NaN; sum += value; } return sum * (xb - xa) * (yb - ya) / (nx * ny); }, [parsed.tree, xLower, xUpper, yLower, yUpper]);
   const validPoint = point.trim() !== "" && Number.isFinite(Number(point));
-  const validMultiPoint = xPoint.trim() !== "" && yPoint.trim() !== "" && Number.isFinite(Number(xPoint)) && Number.isFinite(Number(yPoint));
   const validIntegralBounds = lower.trim() !== "" && upper.trim() !== "" && Number.isFinite(Number(lower)) && Number.isFinite(Number(upper));
   const graph = useMemo(()=>parsed.tree && validPoint ? graphPoints(parsed.tree,Number(point)-4,Number(point)+4) : null,[parsed.tree,point,validPoint]);
   const integralGraph = useMemo(()=>parsed.tree && validIntegralBounds && Number(lower) !== Number(upper) ? graphPoints(parsed.tree,Number(lower),Number(upper)) : null,[parsed.tree,lower,upper,validIntegralBounds]);
@@ -195,7 +198,7 @@ export function CalculusTools({ initialMode = "derivative", standalone = false }
       {mode === "multi" && <div className="calculus-multi">
         <div className="calculus-subhead"><span>01 / PARTIAL DERIVATIVES</span><p>Differentiate with respect to one variable while holding the other constant; evaluate the exact symbolic partials at the selected point.</p></div>
         <div className="calculus-fields"><label className="calculus-field">x<input value={xPoint} onChange={e => setXPoint(e.target.value)} /></label><label className="calculus-field">y<input value={yPoint} onChange={e => setYPoint(e.target.value)} /></label></div>
-        <div className="calculus-result-grid two"><div className="calculus-highlight"><span>∂f / ∂x</span><small>{parsed.tree ? print(derivative(parsed.tree, "x")) : "—"}</small><strong>{fmt(partialX)}</strong>{!Number.isFinite(partialX) && <small>Enter valid coordinates where the partial derivative exists.</small>}</div><div className="calculus-highlight"><span>∂f / ∂y</span><small>{parsed.tree ? print(derivative(parsed.tree, "y")) : "—"}</small><strong>{fmt(partialY)}</strong>{!Number.isFinite(partialY) && <small>Enter valid coordinates where the partial derivative exists.</small>}</div></div>
+        <div className="calculus-result-grid two"><div className="calculus-highlight"><span>∂f / ∂x</span><small>{partialXTree ? print(partialXTree) : "—"}</small><strong>{fmt(partialX)}</strong>{!Number.isFinite(partialX) && <small>Enter valid coordinates where the partial derivative exists.</small>}</div><div className="calculus-highlight"><span>∂f / ∂y</span><small>{partialYTree ? print(partialYTree) : "—"}</small><strong>{fmt(partialY)}</strong>{!Number.isFinite(partialY) && <small>Enter valid coordinates where the partial derivative exists.</small>}</div></div>
         <div className="calculus-subhead"><span>02 / DOUBLE INTEGRAL</span><p>Approximate the signed volume over your rectangular region with a 100 × 100 midpoint Riemann sum.</p></div>
         <div className="calculus-fields four">{[[xLower,setXLower,"x minimum"],[xUpper,setXUpper,"x maximum"],[yLower,setYLower,"y minimum"],[yUpper,setYUpper,"y maximum"]].map(([value,setter,label]) => <label className="calculus-field" key={label as string}>{label as string}<input value={value as string} onChange={e => (setter as (v:string)=>void)(e.target.value)} /></label>)}</div>
         <div className="calculus-highlight"><span>∬ f(x, y) dA · RECTANGULAR REGION</span><strong>{fmt(doubleIntegral)}</strong>{!Number.isFinite(doubleIntegral) && <small>Check the expression and rectangular bounds.</small>}</div>
