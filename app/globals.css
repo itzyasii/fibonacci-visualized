@@ -816,3 +816,81 @@ kbd { padding:2px 4px; border:1px solid var(--lab-line); border-radius:2px; font
  .nav-tool-dropdown { animation:none; }
  .nav-tool-menu summary::after { transition:none; }
 }
+
+
+/* Phase 6 — responsive, accessible interaction polish */
+:root {
+  --focus-ring: 0 0 0 3px rgba(71,124,130,.24);
+  --motion-fast: 160ms;
+  --motion-base: 220ms;
+}
+html { text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+body { overflow-x:clip; }
+main, section, article, aside, form { min-width:0; }
+button, input, select, textarea { font:inherit; }
+button, [role="button"], summary, select, input[type="range"] { touch-action:manipulation; }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+:where(button,summary,select) { -webkit-tap-highlight-color:transparent; }
+:where(button:not([class*="icon"]), .tool-action, .converter-bottom button, .discovery-pagination button) { min-height:42px; }
+input,select,textarea { max-width:100%; }
+svg { max-width:100%; }
+.site-header { position:relative; z-index:40; overflow:visible; }
+.header-nav { min-width:0; }
+.nav-tool-menu { z-index:41; }
+.nav-tool-menu summary { min-height:44px; padding:8px 0; }
+.nav-tool-dropdown { max-height:min(72vh,560px); overflow-y:auto; overscroll-behavior:contain; }
+.nav-tool-links a { min-height:40px; }
+.tool-directory-card:focus-visible { outline-offset:-4px; background:var(--surface); }
+.tool-directory-select select:focus-visible,
+.converter-category select:focus-visible,
+.converter-side select:focus-visible,
+.tool-field input:focus-visible,
+.recurrence-fields input:focus-visible,
+.recurrence-equation input:focus-visible,
+.calculus-expression input:focus-visible,
+.calculus-field input:focus-visible,
+.converter-value input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.math-tool-tabs button:focus-visible,
+.calculus-tabs button:focus-visible,
+.preset-picker button:focus-visible,
+.discovery-index-group button:focus-visible,
+.discovery-pagination button:focus-visible,
+.art-toggle:focus-visible,
+.converter-swap:focus-visible,
+.converter-bottom button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.math-tool-tabs button[aria-selected="true"],
+.calculus-tabs button[aria-selected="true"] { color:var(--ink); }
+.tool-result, .calculus-result-grid, .converter-answer { min-width:0; }
+.calculus-visual { overflow:hidden; }
+.calculus-visual svg { max-width:100%; }
+@media(max-width:760px) {
+  .section-heading, .visualizer-heading, .converter-topline { flex-wrap:wrap; }
+  .visualizer-heading { align-items:flex-start; }
+  .tool-directory-card { min-width:0; }
+}
+@media(max-width:680px) {
+  .site-header { width:calc(100% - 36px); min-height:68px; gap:10px; }
+  .brand { min-width:0; gap:8px; font-size:clamp(13px,3.6vw,16px); }
+  .brand-mark { width:34px; height:34px; }
+  .header-nav { flex:0 0 auto; }
+  .nav-tool-menu summary { white-space:nowrap; }
+  .nav-tool-dropdown { top:74px; }
+  .converter-flow { grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr); }
+}
+@media(max-width:380px) {
+  .site-header { width:calc(100% - 28px); }
+  .brand { font-size:13px; }
+  .brand-mark { width:30px; height:30px; }
+  .nav-tool-dropdown { right:14px; width:calc(100vw - 28px); }
+  .converter-flow { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .converter-swap { justify-self:center; transform:rotate(90deg); }
+  .converter-swap:hover { transform:rotate(270deg); }
+  .converter-side select { font-size:12px; padding-inline:10px; }
+  .converter-value { min-height:58px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
