@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { ToolSelect } from "@/components/tool-select";
+
+export const metadata: Metadata = {
+  title: "Interactive Math Tools & Calculators",
+  description: "Explore free interactive mathematics tools: Fibonacci and sequence calculators, Golden Ratio explorer, recurrence builder, number theory, calculus visualizations, and metric–imperial unit conversion.",
+  alternates: { canonical: "/tools" },
+  openGraph: { type: "website", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion.", url: "/tools" },
+  twitter: { card: "summary_large_image", title: "Interactive Math Tools & Calculators | Fibonacci Visualized", description: "Explore focused interactive tools for sequences, the Golden Ratio, number theory, calculus, and unit conversion." },
+};
+
+const tools = [
+  { number:"01", title:"Fibonacci calculator", category:"SEQUENCES", description:"Find exact Fibonacci terms by index, inspect neighboring values and understand the recurrence.", href:"/tools/fibonacci", symbol:"Fₙ" },
+  { number:"02", title:"Sequence explorer", category:"SEQUENCES", description:"Compare Fibonacci, Lucas, Tribonacci, triangular, square and power sequences.", href:"/tools/sequences", symbol:"aₙ" },
+  { number:"03", title:"Golden Ratio explorer", category:"PROPORTION & LIMITS", description:"Watch ratios of consecutive Fibonacci numbers approach φ.", href:"/tools/golden-ratio", symbol:"φ" },
+  { number:"04", title:"Custom recurrence builder", category:"SEQUENCES", description:"Set your own initial values and coefficients to generate a second-order recurrence.", href:"/tools/recurrence", symbol:"aₙ" },
+  { number:"05", title:"Number theory", category:"NUMBER SYSTEMS", description:"Explore prime factorization, greatest common divisors and least common multiples.", href:"/tools/number-theory", symbol:"ℤ" },
+  { number:"06", title:"Derivative & tangent", category:"CALCULUS", description:"Differentiate supported functions, evaluate slopes and inspect an interactive tangent visualization.", href:"/tools/derivative", symbol:"dy/dx" },
+  { number:"07", title:"Definite integral", category:"CALCULUS", description:"Approximate accumulated signed area and see the region shaded beneath a curve.", href:"/tools/integral", symbol:"∫" },
+  { number:"08", title:"Multivariable calculus", category:"CALCULUS", description:"Explore partial derivatives, gradient vectors, 3D surfaces and double integrals.", href:"/tools/multivariable", symbol:"∇" },
+  { number:"09", title:"Unit converter", category:"MEASUREMENTS", description:"Convert between metric, imperial and scientific units across eleven measurement categories.", href:"/tools/unit-converter", symbol:"↔" },
+];
+
+export default function ToolsPage() {
+  return <>
+    <SiteHeader />
+    <main className="tools-page">
+      <section className="tools-hero section-shell"><p className="eyebrow"><span className="eyebrow-line"/> THE EXPERIMENTAL MATHEMATICS STUDIO</p><h1>One question at a time.<br/><em>One tool at a time.</em></h1><p>A focused collection of interactive mathematical instruments. Choose an experiment and give the idea room to unfold.</p><div className="tools-hero-meta"><span>09 DEDICATED TOOLS</span><span>SEQUENCES · CALCULUS · MEASUREMENTS</span><span>BUILT FOR CURIOSITY</span></div></section>
+      <section className="tool-directory section-shell" aria-labelledby="tool-directory-title">
+        <div className="tool-directory-head"><div><p className="eyebrow">THE TOOL INDEX</p><h2 id="tool-directory-title">Choose your <em>starting point.</em></h2><p>Every instrument opens on its own page, with only the controls and visual explanations relevant to that subject.</p></div><ToolSelect label="JUMP TO A TOOL" placeholder="Browse all tools…" options={tools.map(tool=>({ value: tool.href, label: tool.number + " · " + tool.title }))} /></div>
+        <div className="tool-directory-grid">{tools.map(tool=><Link className="tool-directory-card" href={tool.href} key={tool.href}><span className="tool-directory-number">{tool.number} / {tool.category}</span><span className="tool-directory-symbol" aria-hidden="true">{tool.symbol}</span><h3>{tool.title}</h3><p>{tool.description}</p><span className="tool-directory-link">Open tool <b aria-hidden="true">↗</b></span></Link>)}</div>
+      </section>
+    </main>
+    <SiteFooter />
+  </>;
+}

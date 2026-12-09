@@ -1,144 +1,85 @@
-# Fibonacci Sequence Visualizer
+# Fibonacci Visualized
 
-![Fibonacci Visualizer](https://media.istockphoto.com/id/951686588/photo/the-golden-spiral.jpg)
+An interactive mathematics publication built with **Next.js, React and TypeScript**. Explore the Fibonacci sequence, the Golden Ratio, mathematical equations, scientific exhibits and a collection of browser-based math tools.
 
-## 🌐 Live Demo
+**Live site:** [fibonacci-visualized.netlify.app](https://fibonacci-visualized.netlify.app/)
 
-**[https://fibonacci-visualized.netlify.app/](https://fibonacci-visualized.netlify.app/)**
+## Explore
 
----
+- **Fibonacci visualizer** — generate terms, adjust starting values, follow the sequence, explore the logarithmic spiral, and export data.
+- **Equations library** — read accessible explanations of landmark equations, their symbols and mathematical history.
+- **Scientific discoveries** — interactive exhibits covering space, quantum physics and physical phenomena.
+- **Math workspace** — nine dedicated tools:
+  - Fibonacci calculator (exact BigInt terms, F₀–F₅₀₀₀)
+  - Sequence explorer (Fibonacci, Lucas, Tribonacci, triangular, square and powers of two)
+  - Golden Ratio explorer
+  - Custom second-order recurrence builder
+  - Number theory (prime factorization, GCD and LCM)
+  - Derivative and tangent explorer
+  - Definite integral approximation
+  - Multivariable calculus (partial derivatives, gradient field, surface and double integral)
+  - Metric, imperial and scientific unit converter
 
-## 📖 Overview
+## Technology
 
-The **Fibonacci Sequence Visualizer** is an interactive educational tool that demonstrates the mathematical beauty of the Fibonacci sequence. This web application visually shows how each number in the sequence is formed by adding the two preceding numbers, while also illustrating the relationship to the Golden Ratio and Fibonacci spiral.
+- Next.js App Router, React 19 and TypeScript
+- Server-rendered/static route content with isolated client-side interactive components
+- BigInt for exact integer sequence calculations
+- CSS and SVG for responsive mathematical/scientific visualizations
+- Vitest, ESLint and TypeScript checks in GitHub Actions
 
----
+## Local development
 
-## ✨ Features
-
-* 🎨 **Interactive Visualization** – Dynamic bar chart showing Fibonacci numbers
-* ⏱️ **Real-time Sequence Generation** – Generate next numbers with animation
-* 🔀 **Auto Mode** – Automatically generate sequence numbers
-* 📀 **Golden Ratio Calculation** – Shows ratio between consecutive numbers
-* 🖀 **Fibonacci Spiral** – Visual representation of the sequence
-* 🎛️ **Custom Controls** – Adjust animation speed and starting values
-* 📱 **Responsive Design** – Works on all device sizes
-* ⌨️ **Keyboard Shortcuts** – Space, R, A keys for quick interaction
-* 📘 **Educational Content** – Detailed explanations and mathematical insights
-* 🔗 **Documentation Links** – Curated resources for further learning
-
----
-
-## 🧪 How It Works
-
-The Fibonacci sequence is defined by the recurrence relation:
-
-```
-F(n) = F(n-1) + F(n-2)
-```
-
-With seed values:
-
-* F(0) = 0
-* F(1) = 1
-
-Sequence example:
-`1, 1, 2, 3, 5, 8, 13, 21...`
-
-As the sequence progresses, the ratio between consecutive numbers approaches the **Golden Ratio (ϕ ≈ 1.61803)**:
-
-```
-lim(n→∞) F(n+1)/F(n) = ϕ = (1 + √5) / 2
-```
-
----
-
-## 🖥️ Usage
-
-1. Click **"Next Fibonacci Number"** to generate the next number
-2. Use **"Auto Generate"** to automatically generate numbers
-3. Adjust animation speed with the slider
-4. Change starting values for custom sequences
-5. Explore the Golden Ratio approximation
-6. Watch the Fibonacci spiral develop
-
-### ⌨️ Keyboard Shortcuts
-
-* **Space** – Generate next number
-* **R** – Reset sequence
-* **A** – Toggle auto mode
-
----
-
-## 🛠️ Technology Stack
-
-* **Frontend**: HTML5, CSS3, JavaScript
-* **Visualization**: Canvas API
-* **Icons**: Font Awesome
-* **Design**: CSS Gradients, Animations, Responsive Layout
-* **Hosting**: Netlify
-
----
-
-## 📚 Documentation
-
-* [📘 Fibonacci Sequence – Wikipedia](https://en.wikipedia.org/wiki/Fibonacci_sequence)
-* [📀 Golden Ratio – MathWorld](https://mathworld.wolfram.com/GoldenRatio.html)
-* [🎓 Number Sequences – Khan Academy](https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:sequences)
-* [📊 Fibonacci Applications – Britannica](https://www.britannica.com/science/Fibonacci-number)
-
----
-
-## 🚀 Installation
-
-To run locally:
+Use Node.js 22 (see `.nvmrc`).
 
 ```bash
-git clone https://github.com/itzyasii/fibonacci-visualizer.git
-cd fibonacci-visualizer
-# Open index.html in your browser
+git clone https://github.com/itzyasii/fibonacci-visualized.git
+cd fibonacci-visualized
+npm ci
+npm run dev
 ```
 
----
+Open [http://localhost:3000](http://localhost:3000).
 
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
+## Validation
 
 ```bash
-# Fork the repository
-# Create your feature branch
-git checkout -b feature/your-feature
-
-# Commit your changes
-git commit -am 'Add some feature'
-
-# Push to the branch
-git push origin feature/your-feature
-
-# Open a pull request
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
 
----
+GitHub Actions runs these checks for pushes and pull requests.
 
-## 📜 License
+## Routes
 
-This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.
+| Route | Purpose |
+| --- | --- |
+| `/` | Fibonacci visualizer and discovery |
+| `/equations` | Equations explained |
+| `/tools` | Math tools directory |
+| `/tools/fibonacci` | Fibonacci calculator |
+| `/tools/sequences` | Sequence explorer |
+| `/tools/golden-ratio` | Golden Ratio explorer |
+| `/tools/recurrence` | Recurrence builder |
+| `/tools/number-theory` | Number theory |
+| `/tools/derivative` | Derivatives and tangents |
+| `/tools/integral` | Definite integrals |
+| `/tools/multivariable` | Multivariable calculus |
+| `/tools/unit-converter` | Unit conversion |
 
----
+## Project notes
 
-## 👤 Author
+- The Fibonacci convention is **F₀ = 0, F₁ = 1**.
+- Calculus expressions are parsed by a restricted mathematical parser; arbitrary JavaScript is not evaluated.
+- Numerical integration and visual sampling are approximations, and the relevant pages explain their methods.
+- The root-level `index.html`, `script.js`, `style.css` and `style_nature.css` are retained as legacy implementation references during the migration. The current Next.js application is started with `npm run dev` and built with `npm run build`; do not open the legacy HTML file as the current application.
 
-**Yasir Ali**
+## License
 
-[![GitHub](https://img.shields.io/badge/GitHub-itzyasii-blue?style=flat\&logo=github)](https://github.com/itzyasii)
-[![Twitter](https://img.shields.io/badge/Twitter-@itzyasiii-blue?style=flat\&logo=twitter)](https://twitter.com/itzyasiii)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-yasirali-blue?style=flat\&logo=linkedin)](https://linkedin.com/in/itzyasiii)
-[![Portfolio](https://img.shields.io/badge/Portfolio-yasirali-green?style=flat)](https://yasiralipechuho-portfolio.netlify.app)
+MIT — see [LICENSE](LICENSE).
 
+## Author
 
----
-
-> “Mathematics is the poetry of logical ideas.” – *Albert Einstein*
-> 
-> Explore the beauty of mathematics through this interactive visualization!
+**Yasir Ali** · [GitHub](https://github.com/itzyasii)
