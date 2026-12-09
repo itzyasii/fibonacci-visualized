@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const openingSequence = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
 
 const natureExamples = [
@@ -31,7 +33,7 @@ export default function HomePage() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="/" aria-label="Fibonacci Visualized home">
+        <Link className="brand" href="/" aria-label="Fibonacci Visualized home">
           <span className="brand-mark" aria-hidden="true">∞</span>
           <span>Fibonacci <span className="brand-light">Visualized</span></span>
         </a>
@@ -155,7 +157,7 @@ export default function HomePage() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand" href="/"><span className="brand-mark" aria-hidden="true">∞</span><span>Fibonacci <span className="brand-light">Visualized</span></span></a>
+        <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true">∞</span><span>Fibonacci <span className="brand-light">Visualized</span></span></Link>
         <p>Designed by <a href="https://github.com/itzyasii" target="_blank" rel="noreferrer">Yasir Ali</a> with mathematics in mind.</p>
       </footer>
     </>
