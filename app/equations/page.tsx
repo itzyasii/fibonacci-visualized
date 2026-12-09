@@ -13,6 +13,12 @@ export const metadata: Metadata = {
     url: "/equations",
     type: "article",
   },
+  twitter: {
+    card: "summary",
+    title: "Equations Explained | Fibonacci Visualized",
+    description: "Explore landmark equations in mathematics and physics, with clear explanations of their symbols, history and meaning.",
+  },
+  robots: { index: true, follow: true },
 };
 
 const equations = [
@@ -188,6 +194,29 @@ export default function EquationsPage() {
       </header>
 
       <main className="equations-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Equations Explained — The Ideas and Thinkers Behind Them",
+          description: "Explore landmark equations in mathematics and physics, understand their symbols, and learn about the people and history behind them.",
+          author: { "@type": "Person", name: "Yasir Ali" },
+          publisher: { "@type": "Organization", name: "Fibonacci Visualized" },
+          mainEntityOfPage: "https://fibonacci-visualized.netlify.app/equations",
+        }).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://fibonacci-visualized.netlify.app/" },
+            { "@type": "ListItem", position: 2, name: "Equations", item: "https://fibonacci-visualized.netlify.app/equations" },
+          ],
+        }).replace(/</g, "\\u003c") }}
+      />
         <section className="equations-hero section-shell">
           <p className="eyebrow"><span className="eyebrow-line" /> THE LANGUAGE OF NATURE</p>
           <h1>Every equation has a <em>story.</em></h1>
