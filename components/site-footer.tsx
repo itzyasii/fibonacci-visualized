@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FibonacciMark } from "@/components/fibonacci-mark";
 
 function YapMark() {
   return (
@@ -13,7 +14,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <Link className="brand" href="/" aria-label="Fibonacci Visualized home">
-        <span className="brand-mark"><span className="brand-mark-inner" /></span>
+        <span className="brand-mark"><FibonacciMark /></span>
         <span>Fibonacci <span className="brand-light">Visualized</span></span>
       </Link>
       <div className="yap-credit">
