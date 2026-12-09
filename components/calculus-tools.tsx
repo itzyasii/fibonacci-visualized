@@ -1,0 +1,145 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+type Node =
+  | { kind: "number"; value: number }
+  | { kind: "variable"; name: string }
+  | { kind: "unary"; op: "+" | "-"; value: Node }
+  | { kind: "binary"; op: "+" | "-" | "*" | "/" | "^"; left: Node; right: Node }
+  | { kind: "call"; name: string; value: Node };
+
+const FUNCTIONS = ["sin", "cos", "tan", "exp", "ln", "log", "sqrt"];
+function tokenize(source: string): string[] {
+  const tokens = source.match(/(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?|[a-zA-Z]+|[()+\-*/^]/gi);
+  if (!tokens || tokens.join("").replace(/\s/g, "") !== source.replace(/\s/g, "")) throw new Error("Use numbers, x, y, + − × ÷, powers and supported functions.");
+  return tokens;
+}
+function parse(source: string): Node {
+  const tokens = tokenize(source); let i = 0;
+  const peek = () => tokens[i];
+  const take = () => tokens[i++];
+  function primary(): Node {
+    const t = take(); if (!t) throw new Error("Expression is incomplete.");
+    if (t === "+" || t === "-") return { kind: "unary", op: t, value: primary() };
+    if (t === "(") { const n = expression(); if (take() !== ")") throw new Error("Missing closing parenthesis."); return n; }
+    if (/^\d/.test(t)) return { kind: "number", value: Number(t) };
+    if (/^[a-z]+$/i.test(t)) {
+      const name = t.toLowerCase();
+      if (peek() === "(" && FUNCTIONS.includes(name)) { take(); const value = expression(); if (take() !== ")") throw new Error("Missing closing parenthesis."); return { kind: "call", name, value }; }
+      if (name === "x" || name === "y") return { kind: "variable", name };
+      if (name === "pi") return { kind: "number", value: Math.PI };
+      if (name === "e") return { kind: "number", value: Math.E };
+    }
+    throw new Error(`Unexpected token: ${t}`);
+  }
+  function power(): Node { let n = primary(); if (peek() === "^") { take(); n = { kind: "binary", op: "^", left: n, right: unary() }; } return n; }
+  function unary(): Node { if (peek() === "+" || peek() === "-") { const op = take() as "+" | "-"; return { kind: "unary", op, value: unary() }; } return power(); }
+  function product(): Node { let n = unary(); while (peek() === "*" || peek() === "/") { const op = take() as "*" | "/"; n = { kind: "binary", op, left: n, right: unary() }; } return n; }
+  function expression(): Node { let n = product(); while (peek() === "+" || peek() === "-") { const op = take() as "+" | "-"; n = { kind: "binary", op, left: n, right: product() }; } return n; }
+  const result = expression(); if (i !== tokens.length) throw new Error(`Unexpected token: ${peek()}`); return result;
+}
+const num = (value: number): Node => ({ kind: "number", value });
+const variable = (name: string): Node => ({ kind: "variable", name });
+const bin = (op: "+" | "-" | "*" | "/" | "^", left: Node, right: Node): Node => ({ kind: "binary", op, left, right });
+const call = (name: string, value: Node): Node => ({ kind: "call", name, value });
+function derivative(n: Node, v: "x" | "y"): Node {
+  if (n.kind === "number") return num(0);
+  if (n.kind === "variable") return num(n.name === v ? 1 : 0);
+  if (n.kind === "unary") return { kind: "unary", op: n.op, value: derivative(n.value, v) };
+  if (n.kind === "call") {
+    const d = derivative(n.value, v), u = n.value;
+    const outer: Record<string, Node> = {
+      sin: call("cos", u), cos: { kind: "unary", op: "-", value: call("sin", u) },
+      tan: bin("/", num(1), bin("^", call("cos", u), num(2))),
+      exp: call("exp", u), ln: bin("/", num(1), u), log: bin("/", num(1), bin("*", u, num(Math.LN10))),
+      sqrt: bin("/", num(1), bin("*", num(2), call("sqrt", u))),
+    };
+    return bin("*", outer[n.name], d);
+  }
+  const { left: a, right: b, op } = n, da = derivative(a, v), db = derivative(b, v);
+  if (op === "+") return bin("+", da, db);
+  if (op === "-") return bin("-", da, db);
+  if (op === "*") return bin("+", bin("*", da, b), bin("*", a, db));
+  if (op === "/") return bin("/", bin("-", bin("*", da, b), bin("*", a, db)), bin("^", b, num(2)));
+  if (b.kind === "number") return bin("*", bin("*", b, bin("^", a, num(b.value - 1))), da);
+  return bin("*", bin("^", a, b), bin("+", bin("*", db, call("ln", a)), bin("*", b, bin("/", da, a))));
+}
+function evaluate(n: Node, x: number, y: number): number {
+  if (n.kind === "number") return n.value;
+  if (n.kind === "variable") return n.name === "x" ? x : y;
+  if (n.kind === "unary") return n.op === "-" ? -evaluate(n.value, x, y) : evaluate(n.value, x, y);
+  if (n.kind === "call") { const a = evaluate(n.value, x, y); const f: Record<string, (v: number) => number> = { sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, ln: Math.log, log: Math.log10, sqrt: Math.sqrt }; return f[n.name](a); }
+  const a = evaluate(n.left, x, y), b = evaluate(n.right, x, y);
+  return n.op === "+" ? a + b : n.op === "-" ? a - b : n.op === "*" ? a * b : n.op === "/" ? a / b : a ** b;
+}
+function print(n: Node, parent = 0): string {
+  if (n.kind === "number") return Number.isInteger(n.value) ? String(n.value) : Number(n.value.toPrecision(6)).toString();
+  if (n.kind === "variable") return n.name;
+  if (n.kind === "call") return `${n.name}(${print(n.value)})`;
+  if (n.kind === "unary") return n.op + print(n.value, 4);
+  const p = n.op === "+" || n.op === "-" ? 1 : n.op === "*" || n.op === "/" ? 2 : 3;
+  const s = `${print(n.left, p)} ${n.op} ${print(n.right, p + (n.op === "-" || n.op === "/" ? 1 : 0))}`;
+  return p < parent ? `(${s})` : s;
+}
+function integrateSimpson(f: (v: number) => number, a: number, b: number, steps: number) {
+  const n = steps % 2 ? steps + 1 : steps, h = (b - a) / n; let sum = f(a) + f(b);
+  for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * f(a + i * h);
+  return sum * h / 3;
+}
+const fmt = (n: number) => Number.isFinite(n) ? Number(n.toPrecision(12)).toLocaleString(undefined, { maximumFractionDigits: 10 }) : "undefined";
+export function CalculusTools() {
+  const [mode, setMode] = useState<"derivative" | "integral" | "multi">("derivative");
+  const [expression, setExpression] = useState("x^3 + 2x^2 - 5x + 1");
+  const [point, setPoint] = useState("2");
+  const [lower, setLower] = useState("0");
+  const [upper, setUpper] = useState("3");
+  const [variableName, setVariableName] = useState<"x" | "y">("x");
+  const [xPoint, setXPoint] = useState("2");
+  const [yPoint, setYPoint] = useState("1");
+  const [xLower, setXLower] = useState("0");
+  const [xUpper, setXUpper] = useState("2");
+  const [yLower, setYLower] = useState("0");
+  const [yUpper, setYUpper] = useState("1");
+  const [error, setError] = useState("");
+  const parsed = useMemo(() => { try { return { tree: parse(expression), error: "" }; } catch (e) { return { tree: null, error: e instanceof Error ? e.message : "Invalid expression." }; } }, [expression]);
+  const derivativeTree = useMemo(() => parsed.tree ? derivative(parsed.tree, variableName) : null, [parsed.tree, variableName]);
+  const derivativeValue = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(point); try { return evaluate(derivative(parsed.tree, "x"), x, 0); } catch { return NaN; } }, [parsed.tree, point]);
+  const integral = useMemo(() => { if (!parsed.tree) return NaN; try { return integrateSimpson(x => evaluate(parsed.tree!, x, 0), Number(lower), Number(upper), 1000); } catch { return NaN; } }, [parsed.tree, lower, upper]);
+  const partialX = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(xPoint), y = Number(yPoint), h = 1e-5 * Math.max(1, Math.abs(x)); try { return (evaluate(parsed.tree!, x + h, y) - evaluate(parsed.tree!, x - h, y)) / (2 * h); } catch { return NaN; } }, [parsed.tree, xPoint, yPoint]);
+  const partialY = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(xPoint), y = Number(yPoint), h = 1e-5 * Math.max(1, Math.abs(y)); try { return (evaluate(parsed.tree!, x, y + h) - evaluate(parsed.tree!, x, y - h)) / (2 * h); } catch { return NaN; } }, [parsed.tree, xPoint, yPoint]);
+  const doubleIntegral = useMemo(() => { if (!parsed.tree) return NaN; const xa = Number(xLower), xb = Number(xUpper), ya = Number(yLower), yb = Number(yUpper), nx = 100, ny = 100; if (![xa, xb, ya, yb].every(Number.isFinite)) return NaN; let sum = 0; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = xa + (i + .5) * (xb - xa) / nx, y = ya + (j + .5) * (yb - ya) / ny; sum += evaluate(parsed.tree!, x, y); } return sum * (xb - xa) * (yb - ya) / (nx * ny); }, [parsed.tree, xLower, xUpper, yLower, yUpper]);
+  const validPoint = Number.isFinite(Number(point));
+  return <section className="calculus-section section-shell" id="calculus-tools">
+    <div className="math-tools-heading"><div><p className="eyebrow">PHASE 04 · CALCULUS LABORATORY</p><h2>Study how things <em>change.</em></h2><p>Move from algebraic expressions to rates of change, accumulated area and functions of several variables.</p></div><span className="math-tools-mark">∂</span></div>
+    <div className="calculus-tabs" role="tablist" aria-label="Calculus calculators">
+      <button className={mode === "derivative" ? "active" : ""} aria-selected={mode === "derivative"} role="tab" onClick={() => setMode("derivative")}>Derivative</button>
+      <button className={mode === "integral" ? "active" : ""} aria-selected={mode === "integral"} role="tab" onClick={() => setMode("integral")}>Definite integral</button>
+      <button className={mode === "multi" ? "active" : ""} aria-selected={mode === "multi"} role="tab" onClick={() => setMode("multi")}>Multivariable</button>
+    </div>
+    <div className="calculus-panel">
+      <label className="calculus-expression">FUNCTION · f(x, y)<input value={expression} onChange={e => { setExpression(e.target.value); setError(""); }} spellCheck={false} aria-label="Mathematical expression" /><small>Use x and y, parentheses, + − * / ^, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x.</small></label>
+      {parsed.error && <p className="tool-error" role="alert">{parsed.error}</p>}
+      {mode === "derivative" && <div className="calculus-result-grid">
+        <div><span>SYMBOLIC DERIVATIVE · df / dx</span><strong>{derivativeTree ? print(derivativeTree) : "—"}</strong></div>
+        <label className="calculus-field">Evaluate at x<input value={point} onChange={e => setPoint(e.target.value)} inputMode="decimal" /></label>
+        <div className="calculus-highlight"><span>INSTANTANEOUS RATE OF CHANGE</span><strong>{validPoint ? fmt(derivativeValue) : "Enter a valid point"}</strong></div>
+      </div>}
+      {mode === "integral" && <div className="calculus-result-grid">
+        <div><span>DEFINITE INTEGRAL</span><strong>∫ f(x) dx</strong><small>Numerically approximated using composite Simpson&apos;s rule (1,000 subintervals).</small></div>
+        <label className="calculus-field">Lower bound · a<input value={lower} onChange={e => setLower(e.target.value)} inputMode="decimal" /></label>
+        <label className="calculus-field">Upper bound · b<input value={upper} onChange={e => setUpper(e.target.value)} inputMode="decimal" /></label>
+        <div className="calculus-highlight"><span>ACCUMULATED SIGNED AREA · a → b</span><strong>{fmt(integral)}</strong></div>
+      </div>}
+      {mode === "multi" && <div className="calculus-multi">
+        <div className="calculus-subhead"><span>01 / PARTIAL DERIVATIVES</span><p>Estimate the gradient at a point with central finite differences.</p></div>
+        <div className="calculus-fields"><label className="calculus-field">x<input value={xPoint} onChange={e => setXPoint(e.target.value)} /></label><label className="calculus-field">y<input value={yPoint} onChange={e => setYPoint(e.target.value)} /></label></div>
+        <div className="calculus-result-grid two"><div className="calculus-highlight"><span>∂f / ∂x</span><strong>{fmt(partialX)}</strong></div><div className="calculus-highlight"><span>∂f / ∂y</span><strong>{fmt(partialY)}</strong></div></div>
+        <div className="calculus-subhead"><span>02 / DOUBLE INTEGRAL</span><p>Approximate the volume under z = f(x, y) over a rectangular region using a 100 × 100 midpoint grid.</p></div>
+        <div className="calculus-fields four">{[[xLower,setXLower,"x minimum"],[xUpper,setXUpper,"x maximum"],[yLower,setYLower,"y minimum"],[yUpper,setYUpper,"y maximum"]].map(([value,setter,label]) => <label className="calculus-field" key={label as string}>{label as string}<input value={value as string} onChange={e => (setter as (v:string)=>void)(e.target.value)} /></label>)}</div>
+        <div className="calculus-highlight"><span>∬ f(x, y) dA · RECTANGULAR REGION</span><strong>{fmt(doubleIntegral)}</strong></div>
+      </div>}
+      <p className="calculus-footnote">Calculations run in your browser. Numerical results are approximations; expressions outside the supported syntax are rejected rather than evaluated as code.</p>
+    </div>
+  </section>;
+}
