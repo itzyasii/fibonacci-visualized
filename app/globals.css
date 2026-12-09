@@ -2011,3 +2011,10 @@ svg { max-width:100%; }
   .orbit-art .earth-rotation,
   .orbit-art .sunlight-beam { animation:none; }
 }
+
+/* Give the orbital model room for its control deck without covering the planet. */
+.orbit-art { min-height:450px; }
+.orbit-art .orbit-caption { top:12px; bottom:auto; }
+@media(max-width:560px) {
+  .orbit-art { min-height:470px; }
+}
