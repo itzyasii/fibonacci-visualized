@@ -50,6 +50,7 @@ export default function HomePage() {
           <a href="#about">About</a>
           <a href="#nature">In nature</a>
           <Link href="/equations">Equations</Link>
+          <Link href="/tools">Math tools</Link>
           <a href="#discoveries">Discoveries</a>
           <a href="#learn">Learn</a>
         </nav>
@@ -72,7 +73,7 @@ export default function HomePage() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#sequence">Explore the sequence <span aria-hidden="true">↗</span></a>
-              <Link className="text-link" href="/equations">Explore the equations <span aria-hidden="true">→</span></Link>
+              <Link className="text-link" href="/tools">Open the math workspace <span aria-hidden="true">→</span></Link>
             </div>
             <div className="hero-note">
               <span className="note-dot" />
