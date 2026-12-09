@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FibonacciMark } from "@/components/fibonacci-mark";
+import { SiteHeader } from "@/components/site-header";
 import { FibonacciVisualizer } from "@/components/visualizer";
 import { SiteFooter } from "@/components/site-footer";
 import { DiscoveryGallery } from "@/components/discovery-gallery";
@@ -36,25 +36,7 @@ const natureExamples = [
 export default function HomePage() {
   return (
     <>
-      <header className="site-header">
-        <Link className="brand" href="/" aria-label="Fibonacci Visualized home">
-          <span className="brand-mark">
-            <FibonacciMark />
-          </span>
-          <span>
-            Fibonacci <span className="brand-light">Visualized</span>
-          </span>
-        </Link>
-        <nav className="header-nav" aria-label="Main navigation">
-          <a href="#sequence">The sequence</a>
-          <a href="#about">About</a>
-          <a href="#nature">In nature</a>
-          <Link href="/equations">Equations</Link>
-          <Link href="/tools">Math tools</Link>
-          <a href="#discoveries">Discoveries</a>
-          <a href="#learn">Learn</a>
-        </nav>
-      </header>
+      <SiteHeader home />
 
       <main>
         <section className="hero section-shell">
