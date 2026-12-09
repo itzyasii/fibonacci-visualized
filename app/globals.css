@@ -1878,3 +1878,58 @@ svg { max-width:100%; }
   .welcome-overlay,.welcome-dialog { animation:none; }
   .welcome-close,.welcome-continue { transition:none; }
 }
+
+
+/* Dimensional Earth and ISS model */
+.orbit-art {
+  perspective:1100px;
+  perspective-origin:50% 44%;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(71,124,130,.18),transparent 48%),
+    radial-gradient(ellipse at 50% 110%,rgba(213,163,74,.12),transparent 58%),
+    linear-gradient(145deg,#e8ece5 0%,#dce6e0 52%,#d0dcd9 100%);
+}
+.orbit-3d-stage {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  perspective:900px;
+  transform-style:preserve-3d;
+}
+.orbit-3d-svg {
+  width:100%;
+  height:auto;
+  max-height:300px;
+  overflow:visible;
+  transform:rotateX(5deg) rotateY(-5deg);
+  transform-style:preserve-3d;
+}
+.orbit-art .earth-rotation {
+  transform-box:view-box;
+  transform-origin:260px 140px;
+  transform-style:preserve-3d;
+  animation:earth-day-cycle 160s linear infinite;
+}
+.orbit-art .orbit-satellite {
+  transform-box:view-box;
+  transform-origin:260px 140px;
+  transform-style:preserve-3d;
+  animation:orbit-turn-3d 10s linear infinite;
+}
+.orbit-art .satellite-3d {
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 4px 3px rgba(18,38,54,.32));
+}
+@keyframes orbit-turn-3d {
+  from { transform:rotateX(64deg) rotateZ(0deg); }
+  to { transform:rotateX(64deg) rotateZ(360deg); }
+}
+@media(max-width:560px) {
+  .orbit-3d-svg { max-height:260px; transform:rotateX(4deg) rotateY(-3deg) scale(1.02); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orbit-art .orbit-satellite,
+  .orbit-art .earth-rotation,
+  .orbit-art .sunlight-beam { animation:none; }
+}
