@@ -52,9 +52,8 @@ button, input { font: inherit; }
 }
 .brand-mark { display: block; width: 38px; height: 38px; flex: 0 0 auto; color: var(--gold); }
 .brand-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.brand-mark .mark-frame { fill: none; stroke: currentColor; stroke-width: 1.35; }
-.brand-mark .mark-arc { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.brand-mark .mark-core { fill: var(--terracotta); }
+.brand-mark .mark-form { fill: currentColor; }
+.brand-mark .mark-accent { fill: var(--terracotta); }
 :root { --terracotta: #c9785b; }
 .brand-light { font-weight: 400; }
 .header-nav { display: flex; align-items: center; gap: 30px; }
