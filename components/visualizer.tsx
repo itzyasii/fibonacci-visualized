@@ -62,6 +62,7 @@ export function FibonacciVisualizer() {
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const chartRef = useRef<HTMLDivElement | null>(null);
 
   const stop = useCallback(() => {
     if (timer.current) clearInterval(timer.current);
@@ -137,6 +138,16 @@ export function FibonacciVisualizer() {
     if (playing && sequence.length >= Math.min(limit, MAX_TERMS)) stop();
   }, [playing, sequence.length, limit, stop]);
 
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!chart) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    chart.scrollTo({
+      left: chart.scrollWidth,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [sequence.length]);
+
   const current = sequence[sequence.length - 1] ?? 0n;
   const previous = sequence[sequence.length - 2] ?? 0n;
   const sum = useMemo(() => sequence.reduce((total, value) => total + value, 0n), [sequence]);
@@ -192,14 +203,15 @@ export function FibonacciVisualizer() {
         <div className="visualizer-main">
           <section className="lab-card sequence-lab" aria-label="Sequence visualization">
             <div className="lab-card-heading"><div><span className="lab-kicker">LIVE SEQUENCE</span><h3>Every term builds on two.</h3></div><span className="term-count">{sequence.length} / {MAX_TERMS} TERMS</span></div>
-            <div className="bar-chart" role="list" aria-label="Generated Fibonacci terms">
+            <div ref={chartRef} className="bar-chart" role="region" tabIndex={0} aria-label="Generated Fibonacci bars. Scroll horizontally to explore earlier terms; the latest term is kept in view."><div className="bar-chart-list" role="list" aria-label="Generated Fibonacci terms">
               {sequence.map((value, index) => {
                 const height = 16 + logBigInt(value + 1n) / maxLog * 170;
                 return <div className={`bar-column ${index === sequence.length - 1 ? "bar-current" : ""}`} role="listitem" key={index} title={`F${index}: ${value}`}>
                   <span className="bar-value">{format(value)}</span><div className="sequence-bar" style={{ height: `${height}px` }} /><span className="bar-index">F{index}</span>
                 </div>;
               })}
-            </div>
+            </div></div>
+            <p className="bar-chart-hint">Swipe or scroll horizontally to explore · latest term stays in view</p>
             <div className="sequence-equation"><span>{sequence.length >= 3 ? "LAST STEP" : "NEXT STEP"}</span><strong>{format(sequence[sequence.length >= 3 ? sequence.length - 3 : 0] ?? 0n)} + {format(sequence[sequence.length >= 3 ? sequence.length - 2 : 1] ?? 0n)}</strong><span className="equation-arrow">→</span><strong className="equation-result">{format(sequence.length >= 3 ? current : (sequence[0] ?? 0n) + (sequence[1] ?? 0n))}</strong></div>
             <div className="lab-controls">
               <div className="primary-controls"><button type="button" className="lab-primary-button" onClick={next} disabled={sequence.length >= MAX_TERMS}>＋ Next term</button><button type="button" className="lab-secondary-button" onClick={playing ? stop : start}>{playing ? "Ⅱ Pause" : "▶ Auto play"}</button><button type="button" className="lab-quiet-button" onClick={stop} disabled={!playing}>Stop</button><button type="button" className="lab-quiet-button" onClick={reset}>Reset</button></div>
