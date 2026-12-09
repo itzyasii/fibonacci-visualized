@@ -694,3 +694,39 @@ kbd { padding:2px 4px; border:1px solid var(--lab-line); border-radius:2px; font
  .calculus-steps { padding:15px 13px; }
  .calculus-visual-heading { padding-inline:4px; }
 }
+
+
+/* Dedicated mathematics tool directory and focused tool pages */
+.tool-directory { padding-top:12px; padding-bottom:88px; }
+.tool-directory-head { display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin-bottom:28px; }
+.tool-directory-head h2 { margin:0 0 10px; font:500 clamp(30px,4vw,46px)/1.1 var(--serif); letter-spacing:-.04em; }
+.tool-directory-head h2 em { color:var(--gold); }
+.tool-directory-head p:not(.eyebrow) { max-width:570px; margin:0; color:var(--muted); font-size:12px; line-height:1.8; }
+.tool-directory-select { display:grid; flex:0 0 min(300px,100%); gap:8px; color:var(--accent); font:9px var(--mono); letter-spacing:.1em; }
+.tool-directory-select select { width:100%; min-height:44px; padding:10px 34px 10px 12px; border:1px solid var(--line); border-radius:0; background:var(--surface); color:var(--ink); font:12px var(--sans); }
+.tool-directory-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+.tool-directory-card { position:relative; display:flex; min-width:0; min-height:250px; flex-direction:column; padding:22px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); color:inherit; text-decoration:none; background:transparent; transition:background .2s ease,transform .2s ease; }
+.tool-directory-card:hover { background:#f0eee6; }
+.tool-directory-number { color:var(--subtle); font:9px var(--mono); letter-spacing:.1em; }
+.tool-directory-symbol { display:block; margin:24px 0 13px; color:var(--accent); font:36px/1 var(--serif); }
+.tool-directory-card h3 { margin:0 0 9px; font:500 21px/1.2 var(--serif); }
+.tool-directory-card p { margin:0 0 22px; color:var(--muted); font-size:11px; line-height:1.8; }
+.tool-directory-link { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:12px; border-top:1px solid var(--line); color:var(--accent); font:10px var(--mono); }
+.tool-detail-hero { padding-top:42px; padding-bottom:32px; }
+.tool-back-link { display:inline-block; margin-bottom:34px; color:var(--accent); font-size:11px; text-decoration:none; }
+.tool-detail-hero h1 { margin:0 0 14px; font:500 clamp(38px,6vw,66px)/1.05 var(--serif); letter-spacing:-.05em; }
+.tool-detail-hero h1 em { color:var(--gold); }
+.tool-detail-hero > p:not(.eyebrow) { max-width:640px; margin:0 0 22px; color:var(--muted); font-size:13px; line-height:1.8; }
+.tool-detail-hero .tool-directory-select { max-width:330px; }
+.math-tools.section-shell,.calculus-section.section-shell,.converter-section.section-shell { padding-top:18px; border-top:0; }
+.math-tools.section-shell { padding-bottom:76px; }
+.calculus-section.section-shell,.converter-section.section-shell { padding-bottom:76px; }
+@media(max-width:850px) { .tool-directory-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) {
+ .tool-directory-head { align-items:stretch; flex-direction:column; }
+ .tool-directory-select { flex-basis:auto; }
+ .tool-directory-grid { grid-template-columns:1fr; }
+ .tool-directory-card { min-height:210px; }
+ .tool-detail-hero { padding-top:28px; }
+ .tool-back-link { margin-bottom:24px; }
+}
