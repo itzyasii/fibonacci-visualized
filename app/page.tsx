@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link";\nimport { FibonacciMark } from "@/components/fibonacci-mark";
 
 const openingSequence = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
 
@@ -34,7 +34,7 @@ export default function HomePage() {
     <>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Fibonacci Visualized home">
-          <span className="brand-mark" aria-hidden="true">∞</span>
+          <span className="brand-mark"><FibonacciMark /></span>
           <span>Fibonacci <span className="brand-light">Visualized</span></span>
         </Link>
         <nav className="header-nav" aria-label="Main navigation">
