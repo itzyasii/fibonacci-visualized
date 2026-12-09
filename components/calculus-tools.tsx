@@ -35,7 +35,7 @@ function parse(source: string): Node {
   }
   function power(): Node { let n = primary(); if (peek() === "^") { take(); n = { kind: "binary", op: "^", left: n, right: unary() }; } return n; }
   function unary(): Node { if (peek() === "+" || peek() === "-") { const op = take() as "+" | "-"; return { kind: "unary", op, value: unary() }; } return power(); }
-  function product(): Node { let n = unary(); while (peek() === "*" || peek() === "/" || (peek() !== undefined && (peek() === "(" || /^[a-z]|^\\d/i.test(peek())))) { const explicit = peek() === "*" || peek() === "/"; const op = explicit ? take() as "*" | "/" : "*"; n = { kind: "binary", op, left: n, right: unary() }; } return n; }
+  function product(): Node { let n = unary(); while (peek() === "*" || peek() === "/" || (peek() !== undefined && (peek() === "(" || /^[a-z]|^\d/i.test(peek())))) { const explicit = peek() === "*" || peek() === "/"; const op = explicit ? take() as "*" | "/" : "*"; n = { kind: "binary", op, left: n, right: unary() }; } return n; }
   function expression(): Node { let n = product(); while (peek() === "+" || peek() === "-") { const op = take() as "+" | "-"; n = { kind: "binary", op, left: n, right: product() }; } return n; }
   const result = expression(); if (i !== tokens.length) throw new Error(`Unexpected token: ${peek()}`); return result;
 }
