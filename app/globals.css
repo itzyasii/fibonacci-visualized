@@ -342,8 +342,45 @@ button, input { font: inherit; }
 .lab-card h3,.learning-panel h3 { margin:7px 0 0; color:var(--lab-ink); font:500 23px/1.2 var(--serif); letter-spacing:-.025em; }
 .lab-kicker,.term-count,.figure-label { color:var(--lab-muted); font:10px var(--mono); letter-spacing:.12em; }
 .term-count,.figure-label { white-space:nowrap; font-size:9px; }
-.bar-chart { display:flex; align-items:end; gap:7px; min-height:240px; margin:26px 0 18px; padding:12px 4px 0; overflow-x:auto; overscroll-behavior-x:contain; border-bottom:1px solid var(--lab-line); }
-.bar-column { display:flex; flex:1 0 36px; min-width:36px; max-width:66px; flex-direction:column; align-items:center; justify-content:end; gap:7px; min-height:220px; }
+.bar-chart {
+  width:100%;
+  min-width:0;
+  min-height:240px;
+  margin:26px 0 0;
+  padding:12px 4px 0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--lab-muted) var(--lab-panel);
+  scroll-behavior:smooth;
+  border-bottom:1px solid var(--lab-line);
+}
+.bar-chart:focus-visible { outline:2px solid var(--lab-accent); outline-offset:3px; }
+.bar-chart-list {
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  width:max-content;
+  min-width:100%;
+  min-height:220px;
+}
+.bar-column {
+  display:flex;
+  flex:1 0 clamp(42px,5vw,56px);
+  min-width:0;
+  max-width:64px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+  min-height:220px;
+  scroll-snap-align:end;
+}
+.bar-chart-hint { margin:7px 0 18px; color:var(--lab-muted); font-size:10px; line-height:1.5; }
+.bar-current { scroll-snap-align:end; }
+.bar-current .sequence-bar { box-shadow:0 0 0 3px var(--lab-accent-soft); }
 .bar-value { max-width:100%; overflow:hidden; color:var(--lab-muted); font:9px var(--mono); text-overflow:ellipsis; white-space:nowrap; }
 .sequence-bar { width:min(100%,36px); min-height:3px; background:#c9d4cd; border-radius:2px 2px 0 0; transition:height 280ms ease,background 180ms ease; }
 .bar-current .sequence-bar { background:var(--lab-accent); }
@@ -399,8 +436,8 @@ kbd { padding:2px 4px; border:1px solid var(--lab-line); border-radius:2px; font
 .quiz-explanation { color:var(--lab-muted); }
 .quiz-score { font-weight:700; }
 @media(max-width:900px) { .visualizer-layout { grid-template-columns:1fr; } .visualizer-sidebar { grid-template-columns:repeat(2,minmax(0,1fr)); } .export-lab { grid-column:1/-1; } }
-@media(max-width:680px) { .visualizer-section { padding-top:58px; padding-bottom:64px; } .visualizer-heading { align-items:flex-start; flex-direction:column; } .visualizer-sidebar,.learning-grid { grid-template-columns:1fr; } .export-lab { grid-column:auto; } .bar-column { flex-basis:42px; } .sequence-equation { gap:7px; } .lab-card,.learning-panel { padding:18px; } .spiral-stage { min-height:200px; } }
-@media(prefers-reduced-motion:reduce) { .sequence-bar,.lab-primary-button,.lab-secondary-button,.lab-quiet-button { transition:none; } }
+@media(max-width:680px) { .visualizer-section { padding-top:58px; padding-bottom:64px; } .visualizer-heading { align-items:flex-start; flex-direction:column; } .visualizer-sidebar,.learning-grid { grid-template-columns:1fr; } .export-lab { grid-column:auto; } .bar-chart { min-height:226px; margin-top:20px; } .bar-chart-list,.bar-column { min-height:206px; } .bar-column { flex-basis:clamp(42px,12vw,50px); } .bar-value,.bar-index { font-size:8px; } .sequence-equation { gap:7px; } .lab-card,.learning-panel { padding:18px; } .spiral-stage { min-height:200px; } }
+@media(prefers-reduced-motion:reduce) { .bar-chart { scroll-behavior:auto; } .sequence-bar,.lab-primary-button,.lab-secondary-button,.lab-quiet-button { transition:none; } }
 
 
 /* Equation library — mathematical ideas with their history */
