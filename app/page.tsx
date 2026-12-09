@@ -88,6 +88,7 @@ export default function HomePage() {
               className="spiral-art"
               viewBox="0 0 520 440"
               role="img"
+              focusable="false"
               aria-labelledby="spiral-title spiral-desc"
             >
               <title id="spiral-title">The Golden Spiral in motion</title>
