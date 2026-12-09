@@ -82,12 +82,7 @@ export function FibonacciVisualizer() {
     if (!playing) return;
     timer.current = setInterval(() => {
       setSequence((current) => {
-        if (current.length >= Math.min(limit, MAX_TERMS)) {
-          if (timer.current) clearInterval(timer.current);
-          timer.current = null;
-          setPlaying(false);
-          return current;
-        }
+        if (current.length >= Math.min(limit, MAX_TERMS)) return current;
         const length = current.length;
         return [...current, current[length - 1] + current[length - 2]];
       });
@@ -122,6 +117,10 @@ export function FibonacciVisualizer() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [next, reset, stop]);
+
+  useEffect(() => {
+    if (playing && sequence.length >= Math.min(limit, MAX_TERMS)) stop();
+  }, [playing, sequence.length, limit, stop]);
 
   const current = sequence[sequence.length - 1] ?? 0n;
   const previous = sequence[sequence.length - 2] ?? 0n;
