@@ -1625,3 +1625,48 @@ svg { max-width:100%; }
   .tool-sequence-grid > div,.preset-picker button,.tool-action,.converter-bottom button,
   .calculus-field input,.tool-field input,.converter-value { transition:none!important; }
 }
+
+
+/* Calculus instruments — resilient input and visualization layouts */
+.calculus-section,
+.calculus-panel,
+.calculus-result-grid,
+.calculus-multi,
+.calculus-visual,
+.calculus-steps { min-width:0; }
+.calculus-expression input {
+  min-width:0;
+  max-width:100%;
+  font-size:clamp(14px,2.2vw,18px);
+  overflow-x:auto;
+}
+.calculus-result-grid > div,
+.calculus-highlight { min-width:0; }
+.calculus-result-grid strong,
+.calculus-highlight strong,
+.calculus-result-grid small,
+.calculus-steps code { overflow-wrap:anywhere; }
+.calculus-visual { overflow:hidden; }
+.calculus-visual svg {
+  max-width:100%;
+  max-height:420px;
+  overflow:hidden;
+}
+.calculus-fields input,
+.calculus-field input { min-width:0; max-width:100%; }
+.calculus-steps ol { padding-inline-start:0; }
+.calculus-steps li { min-width:0; }
+@media(max-width:620px) {
+  .calculus-section { width:calc(100% - 32px); }
+  .calculus-panel { padding:16px 12px; }
+  .calculus-visual { padding:12px 8px; }
+  .calculus-visual svg { max-height:none; }
+  .calculus-result-grid.two { grid-template-columns:minmax(0,1fr); }
+  .calculus-fields.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .calculus-steps { padding:15px 12px; }
+}
+@media(max-width:360px) {
+  .calculus-fields,
+  .calculus-fields.four { grid-template-columns:minmax(0,1fr); }
+  .calculus-visual-heading { align-items:flex-start; flex-direction:column; }
+}
