@@ -153,7 +153,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow">A CLOSER LOOK</p>
               <h2>Mathematics is better when you can <em>experiment.</em></h2>
-              <p>The interactive sequence visualizer and learning activities are being brought into this new experience in stages.</p>
+              <p>The sequence is a starting point. Keep exploring the relationships, structures and surprising ideas that mathematics makes visible.</p>
             </div>
             <div className="playground-symbol" aria-hidden="true">φ</div>
           </div>
