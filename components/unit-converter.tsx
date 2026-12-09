@@ -28,7 +28,7 @@ const fmt = (n: number) => {
   if (n !== 0 && (Math.abs(n) >= 1e12 || Math.abs(n) < 1e-7)) return n.toExponential(7);
   return new Intl.NumberFormat(undefined,{maximumFractionDigits:10}).format(Number(n.toPrecision(12)));
 };
-export function UnitConverter() {
+export function UnitConverter({ standalone = false }: { standalone?: boolean }) {
   const [categoryId,setCategoryId] = useState("length");
   const category = categories.find(c=>c.id===categoryId) ?? categories[0];
   const [fromId,setFromId] = useState("m");
@@ -41,7 +41,7 @@ export function UnitConverter() {
   function changeCategory(id:string) { const next=categories.find(c=>c.id===id) ?? categories[0]; setCategoryId(id); setFromId(next.units[0].id); setToId(next.units[1].id); }
   function swap() { setFromId(to.id); setToId(from.id); }
   return <section className="converter-section section-shell" id="unit-converter">
-    <div className="math-tools-heading"><div><p className="eyebrow">PHASE 05 · EVERYDAY MEASUREMENTS</p><h2>One measure. <em>Another language.</em></h2><p>Convert everyday quantities between metric, imperial and other widely used measurement systems — instantly, in either direction.</p></div><span className="math-tools-mark">↔</span></div>
+    {!standalone && <div className="math-tools-heading"><div><p className="eyebrow">PHASE 05 · EVERYDAY MEASUREMENTS</p><h2>One measure. <em>Another language.</em></h2><p>Convert everyday quantities between metric, imperial and other widely used measurement systems — instantly, in either direction.</p></div><span className="math-tools-mark">↔</span></div>}
     <div className="converter-panel">
       <div className="converter-topline"><label className="converter-category">MEASUREMENT TYPE<select value={categoryId} onChange={e=>changeCategory(e.target.value)}>{categories.map(c=><option value={c.id} key={c.id}>{c.label}</option>)}</select></label><span>LIVE CONVERSION</span></div>
       <div className="converter-flow">
