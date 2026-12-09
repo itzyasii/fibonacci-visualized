@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type Exhibit = "orbit" | "density" | "blackhole" | "uncertainty" | "superposition" | "tunnel" | "light" | "relativity" | "sound";
 
@@ -28,7 +28,7 @@ function Artwork({ id, value, setValue }: { id: Exhibit; value: number; setValue
     "--orbit-play-state": orbitPlaying ? "running" : "paused",
     "--earth-delay": `${-(earthPosition / 100) * 160}s`,
     "--earth-play-state": earthPlaying ? "running" : "paused",
-  } as React.CSSProperties;
+  } as CSSProperties;
   const common = { viewBox: "0 0 520 280", role: "img" as const, "aria-label": "Interactive scientific illustration" };
   if (id === "orbit") return <div className="exhibit-art orbit-art" style={orbitStyle}><div className="orbit-3d-stage"><svg {...common} className="orbit-3d-svg"><defs>
     <radialGradient id="earthOcean3d" cx="31%" cy="24%" r="76%"><stop stopColor="#c2d9c8"/><stop offset=".28" stopColor="#6faaa4"/><stop offset=".68" stopColor="#356a78"/><stop offset="1" stopColor="#142e46"/></radialGradient>
