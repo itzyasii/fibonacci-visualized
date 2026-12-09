@@ -35,7 +35,7 @@ function parse(source: string): Node {
   }
   function power(): Node { let n = primary(); if (peek() === "^") { take(); n = { kind: "binary", op: "^", left: n, right: unary() }; } return n; }
   function unary(): Node { if (peek() === "+" || peek() === "-") { const op = take() as "+" | "-"; return { kind: "unary", op, value: unary() }; } return power(); }
-  function product(): Node { let n = unary(); while (peek() === "*" || peek() === "/") { const op = take() as "*" | "/"; n = { kind: "binary", op, left: n, right: unary() }; } return n; }
+  function product(): Node { let n = unary(); while (peek() === "*" || peek() === "/" || (peek() !== undefined && (peek() === "(" || /^[a-z]|^\\d/i.test(peek())))) { const explicit = peek() === "*" || peek() === "/"; const op = explicit ? take() as "*" | "/" : "*"; n = { kind: "binary", op, left: n, right: unary() }; } return n; }
   function expression(): Node { let n = product(); while (peek() === "+" || peek() === "-") { const op = take() as "+" | "-"; n = { kind: "binary", op, left: n, right: product() }; } return n; }
   const result = expression(); if (i !== tokens.length) throw new Error(`Unexpected token: ${peek()}`); return result;
 }
@@ -94,16 +94,14 @@ export function CalculusTools() {
   const [point, setPoint] = useState("2");
   const [lower, setLower] = useState("0");
   const [upper, setUpper] = useState("3");
-  const [variableName, setVariableName] = useState<"x" | "y">("x");
   const [xPoint, setXPoint] = useState("2");
   const [yPoint, setYPoint] = useState("1");
   const [xLower, setXLower] = useState("0");
   const [xUpper, setXUpper] = useState("2");
   const [yLower, setYLower] = useState("0");
   const [yUpper, setYUpper] = useState("1");
-  const [error, setError] = useState("");
   const parsed = useMemo(() => { try { return { tree: parse(expression), error: "" }; } catch (e) { return { tree: null, error: e instanceof Error ? e.message : "Invalid expression." }; } }, [expression]);
-  const derivativeTree = useMemo(() => parsed.tree ? derivative(parsed.tree, variableName) : null, [parsed.tree, variableName]);
+  const derivativeTree = useMemo(() => parsed.tree ? derivative(parsed.tree, "x") : null, [parsed.tree]);
   const derivativeValue = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(point); try { return evaluate(derivative(parsed.tree, "x"), x, 0); } catch { return NaN; } }, [parsed.tree, point]);
   const integral = useMemo(() => { if (!parsed.tree) return NaN; try { return integrateSimpson(x => evaluate(parsed.tree!, x, 0), Number(lower), Number(upper), 1000); } catch { return NaN; } }, [parsed.tree, lower, upper]);
   const partialX = useMemo(() => { if (!parsed.tree) return NaN; const x = Number(xPoint), y = Number(yPoint), h = 1e-5 * Math.max(1, Math.abs(x)); try { return (evaluate(parsed.tree!, x + h, y) - evaluate(parsed.tree!, x - h, y)) / (2 * h); } catch { return NaN; } }, [parsed.tree, xPoint, yPoint]);
@@ -118,7 +116,7 @@ export function CalculusTools() {
       <button className={mode === "multi" ? "active" : ""} aria-selected={mode === "multi"} role="tab" onClick={() => setMode("multi")}>Multivariable</button>
     </div>
     <div className="calculus-panel">
-      <label className="calculus-expression">FUNCTION · f(x, y)<input value={expression} onChange={e => { setExpression(e.target.value); setError(""); }} spellCheck={false} aria-label="Mathematical expression" /><small>Use x and y, parentheses, + − * / ^, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x.</small></label>
+      <label className="calculus-expression">FUNCTION · f(x, y)<input value={expression} onChange={e => { setExpression(e.target.value); }} spellCheck={false} aria-label="Mathematical expression" /><small>Use x and y, parentheses, + − * / ^, sin(), cos(), tan(), exp(), ln(), log(), sqrt(). Implicit multiplication is supported: 2x.</small></label>
       {parsed.error && <p className="tool-error" role="alert">{parsed.error}</p>}
       {mode === "derivative" && <div className="calculus-result-grid">
         <div><span>SYMBOLIC DERIVATIVE · df / dx</span><strong>{derivativeTree ? print(derivativeTree) : "—"}</strong></div>
