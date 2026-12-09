@@ -31,7 +31,7 @@
 Use Node.js 22.
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
