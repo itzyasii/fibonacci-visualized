@@ -140,14 +140,14 @@ function integrateSimpson(f: (v: number) => number, a: number, b: number, steps:
 }
 const fmt = (n: number) => Number.isFinite(n) ? Number(n.toPrecision(12)).toLocaleString(undefined, { maximumFractionDigits: 10 }) : "undefined";
 function safeEval(tree: Node, x: number, y = 0) { try { const v=evaluate(tree,x,y); return Number.isFinite(v) && Math.abs(v)<1e8 ? v : NaN; } catch { return NaN; } }
-function graphPoints(tree: Node, a: number, b: number, count = 100) { const raw=Array.from({length:count+1},(_,i)=>{const x=a+(b-a)*i/count;return {x,y:safeEval(tree,x)};}); const valid=raw.filter(p=>Number.isFinite(p.y)); if(!valid.length)return {path:"",area:"",px:(x:number)=>x,py:(y:number)=>y}; const lo=Math.min(...valid.map(p=>p.y)),hi=Math.max(...valid.map(p=>p.y)),pad=(hi-lo||1)*.14,min=lo-pad,max=hi+pad; const px=(x:number)=>40+(x-a)/(b-a)*520,py=(y:number)=>230-(y-min)/(max-min)*190; const path=raw.map((p,i)=>Number.isFinite(p.y)?(i===0||!Number.isFinite(raw[i-1].y)?"M ":"L ")+px(p.x).toFixed(2)+" "+py(p.y).toFixed(2):"").join(" "); const base=py(Math.max(min,Math.min(max,0))); return {path,area:path+" L 560 "+base+" L 40 "+base+" Z",px,py}; }
+function graphPoints(tree: Node, a: number, b: number, count = 100) { const raw=Array.from({length:count+1},(_,i)=>{const x=a+(b-a)*i/count;return {x,y:safeEval(tree,x)};}); const valid=raw.filter(p=>Number.isFinite(p.y)); if(!valid.length)return {path:"",area:"",px:(x:number)=>x,py:(y:number)=>y}; const lo=Math.min(...valid.map(p=>p.y)),hi=Math.max(...valid.map(p=>p.y)),pad=(hi-lo||1)*.14,min=Math.min(0,lo-pad),max=Math.max(0,hi+pad); const px=(x:number)=>40+(x-a)/(b-a)*520,py=(y:number)=>230-(y-min)/(max-min)*190; const path=raw.map((p,i)=>Number.isFinite(p.y)?(i===0||!Number.isFinite(raw[i-1].y)?"M ":"L ")+px(p.x).toFixed(2)+" "+py(p.y).toFixed(2):"").join(" "); const base=py(Math.max(min,Math.min(max,0))); return {path,area:path+" L 560 "+base+" L 40 "+base+" Z",px,py}; }
 
 export function CalculusTools({ initialMode = "derivative", standalone = false }: { initialMode?: "derivative" | "integral" | "multi"; standalone?: boolean }) {
   const [mode, setMode] = useState<"derivative" | "integral" | "multi">(initialMode);
   const [expression, setExpression] = useState(initialMode === "multi" ? "x^2 + x*y + y^2" : initialMode === "integral" ? "sin(x)" : "x^3 + 2x^2 - 5x + 1");
   const [point, setPoint] = useState("2");
   const [lower, setLower] = useState("0");
-  const [upper, setUpper] = useState("3");
+  const [upper, setUpper] = useState(initialMode === "integral" ? String(Math.PI) : "3");
   const [xPoint, setXPoint] = useState("2");
   const [yPoint, setYPoint] = useState("1");
   const [xLower, setXLower] = useState("0");
