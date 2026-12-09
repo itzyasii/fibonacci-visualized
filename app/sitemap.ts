@@ -19,5 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...["fibonacci","sequences","golden-ratio","recurrence","number-theory","derivative","integral","multivariable","unit-converter"].map(tool => ({ url: `${siteUrl}/tools/${tool}`, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }
