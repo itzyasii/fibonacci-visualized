@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "fibonacci chart",
     "fibonacci series app",
     "fibonacci visualization online",
-    "fibonacci spiral canvas",
+    "fibonacci spiral canvas",\n    "equations explained",\n    "mathematical equations explained",\n    "physics equations",\n    "quantum mechanics equations",\n    "space science facts",\n    "quantum physics facts",\n    "physics fun facts",
   ],
   authors: [{ name: "Yasir Ali - Mathematics Educator & Full Stack Developer" }],
   creator: "Yasir Ali",
