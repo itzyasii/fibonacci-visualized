@@ -8,81 +8,272 @@ import { UnitConverter } from "@/components/unit-converter";
 import { SiteFooter } from "@/components/site-footer";
 import { ToolSelect } from "@/components/tool-select";
 
+const siteUrl = "https://fibonacci-visualized.netlify.app";
+
 const toolPages = {
-  fibonacci: { title:"Fibonacci calculator", description:"Calculate exact Fibonacci numbers by index with a free online Fibonacci calculator. Explore Fₙ, neighboring terms, exact values and digit counts.", intro:"Find the exact value of a Fibonacci term and inspect its neighboring terms.", group:"SEQUENCES", component:"math", tab:"calculator" },
-  sequences: { title:"Sequence explorer", description:"Compare Fibonacci, Lucas, Tribonacci, triangular, square and powers-of-two sequences in an interactive sequence explorer.", intro:"Change the sequence family and watch its structure and growth unfold.", group:"SEQUENCES", component:"math", tab:"sequence" },
-  "golden-ratio": { title:"Golden Ratio explorer", description:"Explore the Golden Ratio φ ≈ 1.618 and watch ratios of consecutive Fibonacci numbers converge toward it.", intro:"Follow consecutive Fibonacci ratios as they approach the mathematical constant φ.", group:"PROPORTION & LIMITS", component:"math", tab:"golden" },
-  recurrence: { title:"Custom recurrence builder", description:"Build a custom second-order recurrence by choosing starting values and coefficients, then inspect its generated terms.", intro:"Choose initial values and coefficients, then generate a sequence from your own rule.", group:"SEQUENCES", component:"math", tab:"recurrence" },
-  "number-theory": { title:"Number theory", description:"Use free number theory tools to calculate prime factorization, greatest common divisors (GCD) and least common multiples (LCM).", intro:"Investigate the multiplicative building blocks and shared divisors of integers.", group:"NUMBER SYSTEMS", component:"math", tab:"number" },
-  derivative: { title:"Derivative & tangent", description:"Differentiate mathematical functions, evaluate derivatives and explore tangent lines and instantaneous rates of change.", intro:"Move from a function to its derivative, then see the tangent slope at a chosen point.", group:"CALCULUS", component:"calculus", tab:"derivative" },
-  integral: { title:"Definite integral", description:"Calculate definite integrals numerically and visualize signed area under a curve with an interactive calculus tool.", intro:"Set an interval, approximate the integral and inspect the shaded area under the curve.", group:"CALCULUS", component:"calculus", tab:"integral" },
-  multivariable: { title:"Multivariable calculus", description:"Explore partial derivatives, numerical gradients, gradient-vector fields, 3D function surfaces and double integrals.", intro:"Study how a function of two variables changes across a surface and a region.", group:"CALCULUS", component:"calculus", tab:"multi" },
-  "unit-converter": { title:"Unit converter", description:"Convert length, mass, temperature, area, volume, speed, pressure, energy, power, time and digital storage across metric and imperial units.", intro:"Translate measurements between units in either direction, across eleven categories.", group:"MEASUREMENTS", component:"unit", tab:"" },
+  fibonacci: {
+    title: "Fibonacci calculator",
+    description: "Calculate exact Fibonacci numbers by index with a free online calculator. Explore Fₙ, neighboring terms, large integer values and digit counts using zero-based indexing.",
+    intro: "Find the exact value of a Fibonacci term and inspect its neighboring terms.",
+    group: "SEQUENCES", component: "math", tab: "calculator",
+    keywords: ["Fibonacci calculator", "Fibonacci sequence calculator", "Fibonacci number generator", "calculate Fibonacci numbers", "nth Fibonacci number", "Fibonacci sequence by index", "exact Fibonacci numbers", "Fibonacci term calculator"],
+    overview: "The Fibonacci sequence begins with F₀ = 0 and F₁ = 1. Every later term is the sum of the two terms before it. Enter an index to calculate the exact integer, inspect nearby terms and see how many digits the result contains.",
+    faqs: [
+      { question: "How do I calculate an nth Fibonacci number?", answer: "Enter the zero-based index n. The calculator uses F₀ = 0, F₁ = 1 and the recurrence Fₙ = Fₙ₋₁ + Fₙ₋₂ to return the exact integer value." },
+      { question: "Does the Fibonacci calculator use zero-based indexing?", answer: "Yes. The first term is F₀ = 0, the second is F₁ = 1, and the third is F₂ = 1. The displayed index follows this convention." },
+      { question: "Are large Fibonacci results rounded?", answer: "The calculator computes Fibonacci terms with arbitrary-precision integers, so the underlying result is exact rather than a floating-point approximation." },
+    ],
+  },
+  sequences: {
+    title: "Sequence explorer",
+    description: "Explore and compare Fibonacci, Lucas, Tribonacci, triangular, square and powers-of-two sequences. Generate terms, inspect their rules and compare mathematical growth patterns.",
+    intro: "Change the sequence family and watch its structure and growth unfold.",
+    group: "SEQUENCES", component: "math", tab: "sequence",
+    keywords: ["sequence explorer", "number sequence calculator", "Fibonacci sequence generator", "Lucas numbers", "Tribonacci sequence", "triangular numbers", "square number sequence", "powers of two sequence", "compare number sequences"],
+    overview: "A number sequence is an ordered list generated by a rule. Compare recurrence-based families such as Fibonacci, Lucas and Tribonacci with figurate numbers such as triangular and square numbers, or with powers of two.",
+    faqs: [
+      { question: "Which number sequences can I explore?", answer: "The explorer includes Fibonacci, Lucas, Tribonacci, triangular numbers, square numbers and powers of two." },
+      { question: "What is the difference between Fibonacci and Lucas numbers?", answer: "Both use the rule that each term is the sum of the two preceding terms. Their starting values differ: Fibonacci begins 0, 1, while Lucas begins 2, 1." },
+      { question: "What is a Tribonacci sequence?", answer: "A Tribonacci sequence extends the Fibonacci idea: each term is the sum of the three terms immediately before it. This explorer starts with 0, 0, 1." },
+    ],
+  },
+  "golden-ratio": {
+    title: "Golden Ratio explorer",
+    description: "Explore the Golden Ratio φ (approximately 1.618), calculate consecutive Fibonacci ratios and visualize how the ratios converge toward this mathematical constant.",
+    intro: "Follow consecutive Fibonacci ratios as they approach the mathematical constant φ.",
+    group: "PROPORTION & LIMITS", component: "math", tab: "golden",
+    keywords: ["Golden Ratio calculator", "Golden Ratio explorer", "phi calculator", "1.618 ratio", "Fibonacci ratio", "Fibonacci convergence", "Golden Ratio sequence", "consecutive Fibonacci ratios", "what is phi"],
+    overview: "The Golden Ratio is φ = (1 + √5) / 2, approximately 1.6180339887. Ratios of consecutive Fibonacci numbers approach φ as the index increases, connecting a simple recurrence to a notable mathematical limit.",
+    faqs: [
+      { question: "What is the value of the Golden Ratio?", answer: "The Golden Ratio is φ = (1 + √5) / 2, approximately 1.6180339887." },
+      { question: "How is the Golden Ratio related to Fibonacci numbers?", answer: "The ratio of consecutive Fibonacci numbers, such as Fₙ₊₁ / Fₙ, approaches the Golden Ratio as n increases." },
+      { question: "Do Fibonacci ratios equal the Golden Ratio?", answer: "Finite consecutive Fibonacci ratios are generally approximations. They get closer to φ as the index grows, rather than becoming exactly equal at a finite index." },
+    ],
+  },
+  recurrence: {
+    title: "Custom recurrence builder",
+    description: "Build and calculate a custom second-order linear recurrence. Choose starting values and coefficients for aₙ = c₁aₙ₋₁ + c₂aₙ₋₂, then inspect the generated terms.",
+    intro: "Choose initial values and coefficients, then generate a sequence from your own rule.",
+    group: "SEQUENCES", component: "math", tab: "recurrence",
+    keywords: ["recurrence relation calculator", "recursive sequence generator", "second order recurrence calculator", "linear recurrence solver", "custom recurrence sequence", "recurrence relation examples", "sequence recurrence builder"],
+    overview: "A recurrence relation defines each term using earlier terms. Set the first two values and coefficients in aₙ = c₁aₙ₋₁ + c₂aₙ₋₂ to generate and inspect your own second-order linear sequence.",
+    faqs: [
+      { question: "What is a second-order recurrence relation?", answer: "It is a rule that defines each new term using the two preceding terms, together with specified starting values." },
+      { question: "Which recurrence formula does this builder use?", answer: "The builder uses aₙ = c₁aₙ₋₁ + c₂aₙ₋₂, where you choose the initial values a₀ and a₁ and the coefficients c₁ and c₂." },
+      { question: "Can I create the Fibonacci sequence with this tool?", answer: "Yes. Set a₀ = 0, a₁ = 1, c₁ = 1 and c₂ = 1 to generate the Fibonacci sequence." },
+    ],
+  },
+  "number-theory": {
+    title: "Number theory calculator",
+    description: "Calculate prime factorization, greatest common divisor (GCD) and least common multiple (LCM). Explore prime factors and common divisors with free interactive number theory tools.",
+    intro: "Investigate the multiplicative building blocks and shared divisors of integers.",
+    group: "NUMBER SYSTEMS", component: "math", tab: "number",
+    keywords: ["number theory calculator", "prime factorization calculator", "GCD calculator", "greatest common divisor calculator", "LCM calculator", "least common multiple calculator", "prime factors", "integer factorization"],
+    overview: "Explore three foundational number-theory operations. Prime factorization expresses an integer as a product of primes; the greatest common divisor finds the largest positive integer dividing both inputs; the least common multiple finds the smallest positive shared multiple.",
+    faqs: [
+      { question: "What is prime factorization?", answer: "Prime factorization writes a positive integer greater than 1 as a product of prime numbers. For example, 360 = 2³ × 3² × 5." },
+      { question: "How do I find the greatest common divisor (GCD)?", answer: "Enter two integers. The GCD is the greatest positive integer that divides both numbers without a remainder." },
+      { question: "How do I calculate the least common multiple (LCM)?", answer: "Enter two integers. Their LCM is the smallest positive integer that is a multiple of both; for nonzero integers, it can be calculated from the absolute product divided by the GCD." },
+    ],
+  },
+  derivative: {
+    title: "Derivative and tangent calculator",
+    description: "Differentiate supported mathematical functions, evaluate derivatives at a point and explore tangent lines, slopes and instantaneous rates of change with an interactive calculus tool.",
+    intro: "Move from a function to its derivative, then see the tangent slope at a chosen point.",
+    group: "CALCULUS", component: "calculus", tab: "derivative",
+    keywords: ["derivative calculator", "differentiate a function", "symbolic derivative calculator", "tangent line calculator", "derivative at a point", "instantaneous rate of change", "calculus derivative tool", "function slope calculator"],
+    overview: "A derivative describes the instantaneous rate at which a function changes. Differentiate a supported expression, evaluate its derivative at a chosen x-value and connect the result to the slope of the tangent line on the function's graph.",
+    faqs: [
+      { question: "What does a derivative represent?", answer: "The derivative gives a function's instantaneous rate of change. Geometrically, it is the slope of the tangent line to the graph at a point, when that derivative exists." },
+      { question: "Which functions does this calculator support?", answer: "The expression parser supports numbers, x and y, arithmetic operations, powers, parentheses, implicit multiplication, and sin, cos, tan, exp, ln, log and sqrt functions." },
+      { question: "How is the tangent line related to the derivative?", answer: "At x = a, the derivative f′(a) is the tangent slope. The tangent line is y = f(a) + f′(a)(x − a)." },
+    ],
+  },
+  integral: {
+    title: "Definite integral calculator",
+    description: "Approximate definite integrals and visualize signed area under a curve. Set integration bounds, explore accumulation and learn how numerical integration estimates an integral.",
+    intro: "Set an interval, approximate the integral and inspect the shaded area under the curve.",
+    group: "CALCULUS", component: "calculus", tab: "integral",
+    keywords: ["definite integral calculator", "integral calculator", "area under curve calculator", "numerical integration", "Simpson's rule calculator", "calculus integral visualizer", "integral between two bounds", "signed area"],
+    overview: "A definite integral accumulates a function over an interval. Its value represents signed area: regions above the x-axis contribute positively, while regions below contribute negatively. This tool estimates the integral numerically using composite Simpson's rule.",
+    faqs: [
+      { question: "What does a definite integral calculate?", answer: "A definite integral accumulates the values of a function over an interval. For a graph, it represents signed area between the curve and the x-axis." },
+      { question: "What numerical method does this calculator use?", answer: "It uses composite Simpson's rule, a numerical integration method that approximates the area using parabolic segments." },
+      { question: "Why can an integral be negative?", answer: "A definite integral is signed area. Portions of the function below the x-axis contribute negative values, which can outweigh positive portions." },
+    ],
+  },
+  multivariable: {
+    title: "Multivariable calculus explorer",
+    description: "Explore partial derivatives, numerical gradients, gradient-vector fields, 3D function surfaces and double integrals for functions of two variables.",
+    intro: "Study how a function of two variables changes across a surface and a region.",
+    group: "CALCULUS", component: "calculus", tab: "multi",
+    keywords: ["multivariable calculus calculator", "partial derivative calculator", "gradient calculator", "gradient vector field", "3D function plotter", "surface plot calculator", "double integral calculator", "functions of two variables"],
+    overview: "Multivariable calculus studies functions that depend on more than one input. Explore partial derivatives with respect to x and y, use the gradient to understand the direction of steepest increase, and investigate double integrals over rectangular regions.",
+    faqs: [
+      { question: "What is a partial derivative?", answer: "A partial derivative measures how a multivariable function changes with respect to one variable while the other variables are held constant." },
+      { question: "What does the gradient vector show?", answer: "The gradient collects a function's partial derivatives. It points in the direction of steepest local increase, and its magnitude gives the maximum directional rate of change." },
+      { question: "What is a double integral used for?", answer: "A double integral accumulates a function over a two-dimensional region. Depending on the function, it can represent volume under a surface or other accumulated quantities." },
+    ],
+  },
+  "unit-converter": {
+    title: "Metric and imperial unit converter",
+    description: "Convert length, mass, temperature, volume, area, speed, pressure, energy, power, time and digital storage. Switch between metric, imperial and scientific units in either direction.",
+    intro: "Translate measurements between units in either direction, across eleven categories.",
+    group: "MEASUREMENTS", component: "unit", tab: "",
+    keywords: ["unit converter", "metric to imperial converter", "imperial to metric converter", "measurement conversion calculator", "length converter", "weight converter", "temperature converter", "volume converter", "area converter", "speed converter", "pressure converter", "energy converter", "digital storage converter"],
+    overview: "Convert measurements across eleven categories, including length, mass, temperature, volume, area, speed, pressure, energy, power, time and digital storage. Choose a category, select source and destination units, and swap conversion direction whenever needed.",
+    faqs: [
+      { question: "Which measurement categories are supported?", answer: "The converter supports length, mass, temperature, volume, area, speed, pressure, energy, power, time and digital storage." },
+      { question: "Can I convert between metric and imperial units?", answer: "Yes. Choose compatible units such as kilometres and miles, kilograms and pounds, or litres and US gallons, then enter a value to convert." },
+      { question: "Does the converter distinguish decimal and binary storage units?", answer: "Yes. Decimal units such as kB and MB use powers of 1,000, while binary units such as KiB and MiB use powers of 1,024." },
+    ],
+  },
 } as const;
 
-export function generateStaticParams() { return Object.keys(toolPages).map(tool => ({ tool })); }
+export function generateStaticParams() {
+  return Object.keys(toolPages).map((tool) => ({ tool }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ tool: string }> }): Promise<Metadata> {
   const { tool } = await params;
   const item = toolPages[tool as keyof typeof toolPages];
-  if (!item) return { title: "Math tool not found" };
+  if (!item) return { title: "Math tool not found", robots: { index: false, follow: false } };
+
   const canonical = "/tools/" + tool;
+  const fullTitle = item.title + " | Fibonacci Visualized";
   return {
     title: item.title,
     description: item.description,
+    keywords: [...item.keywords],
     alternates: { canonical },
     openGraph: {
       type: "website",
-      title: item.title + " | Fibonacci Visualized",
+      siteName: "Fibonacci Visualized",
+      locale: "en_US",
+      title: fullTitle,
       description: item.description,
       url: canonical,
+      images: [{
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: item.title + " — interactive mathematics tool",
+      }],
     },
     twitter: {
-      card: "summary",
-      title: item.title + " | Fibonacci Visualized",
+      card: "summary_large_image",
+      site: "@itzyasiii",
+      creator: "@itzyasiii",
+      title: fullTitle,
       description: item.description,
+      images: ["/opengraph-image"],
     },
-    robots: { index: true, follow: true },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
   };
 }
+
 export default async function ToolDetailPage({ params }: { params: Promise<{ tool: string }> }) {
   const { tool } = await params;
   const item = toolPages[tool as keyof typeof toolPages];
   if (!item) notFound();
-  return <>
-    <SiteHeader />
-    <main className="tools-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: item.title,
-          applicationCategory: "EducationalApplication",
-          operatingSystem: "Any",
-          url: "https://fibonacci-visualized.netlify.app/tools/" + tool,
-          description: item.description,
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          author: { "@type": "Person", name: "Yasir Ali" },
-        }).replace(/</g, "\\u003c") }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://fibonacci-visualized.netlify.app/" },
-            { "@type": "ListItem", position: 2, name: "Math Tools", item: "https://fibonacci-visualized.netlify.app/tools" },
-            { "@type": "ListItem", position: 3, name: item.title, item: "https://fibonacci-visualized.netlify.app/tools/" + tool },
-          ],
-        }).replace(/</g, "\\u003c") }}
-      />
-      <section className="tool-detail-hero section-shell"><Link className="tool-back-link" href="/tools">← All math tools</Link><p className="eyebrow">{item.group} / INTERACTIVE TOOL</p><h1>{item.title.split(" & ")[0]}{item.title.includes(" & ") ? <> <em>& {item.title.split(" & ")[1]}</em></> : null}</h1><p>{item.intro}</p><ToolSelect label="JUMP TO ANOTHER TOOL" value={tool} basePath="/tools/" options={Object.entries(toolPages).map(([slug, value])=>({ value: slug, label: value.title }))} /></section>
-      {item.component === "math" && <MathTools initialTab={item.tab as "calculator" | "sequence" | "golden" | "recurrence" | "number"} standalone />}
-      {item.component === "calculus" && <CalculusTools initialMode={item.tab as "derivative" | "integral" | "multi"} standalone />}
-      {item.component === "unit" && <UnitConverter standalone />}
-    </main>
-    <SiteFooter />
-  </>;
+
+  const canonicalUrl = siteUrl + "/tools/" + tool;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": canonicalUrl + "#webpage",
+        url: canonicalUrl,
+        name: item.title,
+        description: item.description,
+        isPartOf: { "@id": siteUrl + "/#website" },
+        breadcrumb: { "@id": canonicalUrl + "#breadcrumb" },
+        mainEntity: { "@id": canonicalUrl + "#software" },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": canonicalUrl + "#software",
+        name: item.title,
+        applicationCategory: "EducationalApplication",
+        applicationSubCategory: item.group,
+        operatingSystem: "Any",
+        url: canonicalUrl,
+        description: item.description,
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        author: { "@type": "Person", name: "Yasir Ali" },
+        isPartOf: { "@id": siteUrl + "/#website" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": canonicalUrl + "#breadcrumb",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+          { "@type": "ListItem", position: 2, name: "Math Tools", item: siteUrl + "/tools" },
+          { "@type": "ListItem", position: 3, name: item.title, item: canonicalUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": canonicalUrl + "#faq",
+        mainEntity: item.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
+  };
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="tools-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
+        <section className="tool-detail-hero section-shell">
+          <Link className="tool-back-link" href="/tools">← All math tools</Link>
+          <p className="eyebrow">{item.group} / INTERACTIVE TOOL</p>
+          <h1>{item.title.split(" & ")[0]}{item.title.includes(" & ") ? <> <em>& {item.title.split(" & ")[1]}</em></> : null}</h1>
+          <p>{item.intro}</p>
+          <ToolSelect
+            label="JUMP TO ANOTHER TOOL"
+            value={tool}
+            basePath="/tools/"
+            options={Object.entries(toolPages).map(([slug, value]) => ({ value: slug, label: value.title }))}
+          />
+        </section>
+
+        {item.component === "math" && <MathTools initialTab={item.tab as "calculator" | "sequence" | "golden" | "recurrence" | "number"} standalone />}
+        {item.component === "calculus" && <CalculusTools initialMode={item.tab as "derivative" | "integral" | "multi"} standalone />}
+        {item.component === "unit" && <UnitConverter standalone />}
+
+        <section className="tool-seo-content section-shell" aria-labelledby="tool-overview-title">
+          <p className="eyebrow">UNDERSTANDING THE MATHEMATICS</p>
+          <h2 id="tool-overview-title">About the {item.title.toLowerCase()}</h2>
+          <p>{item.overview}</p>
+          <div className="tool-seo-faq">
+            <h2>Frequently asked questions</h2>
+            {item.faqs.map((faq) => (
+              <article className="tool-seo-faq-item" key={faq.question}>
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+          <p className="tool-seo-related">
+            Explore more mathematics with the <Link href="/tools">complete collection of interactive math tools</Link>, or return to the <Link href="/">Fibonacci sequence visualizer</Link>.
+          </p>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }
