@@ -157,7 +157,7 @@ export default function HomePage() {
       </main>
 
       <footer className="site-footer">
-        <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true">∞</span><span>Fibonacci <span className="brand-light">Visualized</span></span></Link>
+        <Link className="brand" href="/"><span className="brand-mark"><FibonacciMark /></span><span>Fibonacci <span className="brand-light">Visualized</span></span></Link>
         <p>Designed by <a href="https://github.com/itzyasii" target="_blank" rel="noreferrer">Yasir Ali</a> with mathematics in mind.</p>
       </footer>
     </>
