@@ -55,8 +55,8 @@ export default function PrivacyPage() {
           <section>
             <h2>Cookies and advertising</h2>
             <p>
-              Fibonacci Visualized uses Google AdSense to support the website
-              through advertising. When Google ads are served, Google and its
+              Fibonacci Visualized is configured to use Google AdSense to support the
+              website through advertising. If and when Google ads are served, Google and its
               advertising partners may use cookies, web beacons, IP addresses,
               or similar identifiers to deliver, measure, and improve ads.
               These technologies may allow ads to be based on a visitor's
