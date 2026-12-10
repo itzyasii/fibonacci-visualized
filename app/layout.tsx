@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { ScrollMotion } from "@/components/scroll-motion";
 import { WelcomeModal } from "@/components/welcome-modal";
@@ -89,6 +90,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
+        {process.env.NODE_ENV === "production" ? (
+          <Script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1179324298187585"
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        ) : null}
         <AdvertisementLayout>{children}</AdvertisementLayout>
         <WelcomeModal />
         <ScrollMotion />
