@@ -29,7 +29,7 @@ export function SiteHeader({ home = false }: SiteHeaderProps) {
           <a href="#nature">In nature</a>
           <Link href="/equations">Equations</Link>
           <a href="#discoveries">Discoveries</a>
-          <a href="#understanding">Check your understanding</a>
+          <a href="#understanding">Explore &amp; test</a>
           <a href="#learn">Learn</a>
         </> : <>
           <Link href="/">Home</Link>
