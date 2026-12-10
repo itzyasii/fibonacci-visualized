@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./advertisements.css";
 import { ScrollMotion } from "@/components/scroll-motion";
 import { WelcomeModal } from "@/components/welcome-modal";
+import { AdvertisementLayout } from "@/components/advertisement-layout";
 
 const siteUrl = "https://fibonacci-visualized.netlify.app";
 const socialImage = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&h=630&fit=crop&crop=center";
@@ -41,6 +43,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "gtJY7yjoU20YhLJ3TL8oyKCnPWDzCWm6ErybtSlDcrs",
+  },
+  other: {
+    "google-adsense-account": "ca-pub-1179324298187585",
   },
   alternates: { canonical: "/" },
   openGraph: {
@@ -85,7 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
-        {children}
+        <AdvertisementLayout>{children}</AdvertisementLayout>
         <WelcomeModal />
         <ScrollMotion />
       </body>
