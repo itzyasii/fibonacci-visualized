@@ -32,7 +32,7 @@ const questions = [
     explanation: "Add the five terms shown: 0 + 1 + 1 + 2 + 3 = 7. A useful identity for the sequence is F₀ + … + Fₙ = Fₙ₊₂ − 1.",
     details: [
       "Correct. The total is 7; the zero is part of the first five terms.",
-      "This would be the sum if the terms were 1, 1, 2, 3, 1, not the sequence shown.",
+      "The five listed terms add to 7; 8 is not the total of this addition.",
       "Recheck the addition: 0 + 1 + 1 + 2 + 3 equals 7."
     ],
   },
