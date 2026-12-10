@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./advertisements.css";
 import { ScrollMotion } from "@/components/scroll-motion";
 import { WelcomeModal } from "@/components/welcome-modal";
 import { AdvertisementLayout } from "@/components/advertisement-layout";
