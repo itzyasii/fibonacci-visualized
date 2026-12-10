@@ -2217,3 +2217,109 @@ svg { max-width:100%; }
 @media(max-width:760px) { .fibonacci-lab-heading { grid-template-columns:1fr; gap:14px; } .lab-step-content { grid-template-columns:1fr; gap:22px; } }
 @media(max-width:520px) { .fibonacci-lab { width:calc(100% - 32px); padding-top:58px; padding-bottom:68px; } .lab-step { grid-template-columns:31px minmax(0,1fr); gap:10px; padding:26px 0 29px; } .lab-step-concept h3 { font-size:25px; } .lab-question legend { font-size:18px; } .lab-completion { align-items:stretch; flex-direction:column; } .lab-reset { width:100%; justify-content:center; } }
 @media(prefers-reduced-motion:reduce) { .lab-progress-track span,.lab-option,.lab-reset { transition:none; } }
+
+
+/* A moment of insight — three concise discoveries in a side-by-side grid */
+.insight-section {
+  padding-top:clamp(62px,8vw,96px);
+  padding-bottom:clamp(66px,8vw,100px);
+  border-top:1px solid var(--line);
+}
+.insight-heading {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);
+  align-items:end;
+  gap:32px;
+  margin-bottom:30px;
+}
+.insight-heading .eyebrow { margin-bottom:13px; }
+.insight-heading h2 {
+  margin:0;
+  font:500 clamp(32px,4vw,48px)/1.12 var(--serif);
+  letter-spacing:-.04em;
+}
+.insight-heading h2 em { color:var(--gold); }
+.insight-heading > p {
+  max-width:440px;
+  margin:0 0 4px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+.insight-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.insight-card {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  padding:24px clamp(18px,2.4vw,30px) 25px;
+  background:var(--surface);
+}
+.insight-card + .insight-card { border-left:1px solid var(--line); }
+.insight-card-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:28px;
+  color:var(--gold);
+  font:10px var(--mono);
+  letter-spacing:.1em;
+}
+.insight-card-top i {
+  width:7px;
+  height:7px;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  background:var(--gold-soft);
+}
+.insight-card h3 {
+  margin:0 0 15px;
+  font:500 clamp(20px,2.2vw,25px)/1.2 var(--serif);
+  letter-spacing:-.025em;
+}
+.insight-formula {
+  display:flex;
+  min-height:66px;
+  align-items:center;
+  margin:0 0 16px;
+  padding:13px 14px;
+  border-left:2px solid var(--gold);
+  background:#f0eee6;
+  color:var(--ink);
+  font:clamp(11px,1.2vw,13px)/1.7 var(--mono);
+  overflow-wrap:anywhere;
+}
+.insight-description {
+  margin:0 0 24px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.85;
+}
+.insight-detail {
+  margin-top:auto;
+  padding-top:15px;
+  border-top:1px solid var(--line);
+}
+.insight-detail > span {
+  color:var(--accent);
+  font:8px var(--mono);
+  letter-spacing:.13em;
+}
+.insight-detail p {
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+@media(max-width:760px) {
+  .insight-heading { grid-template-columns:1fr; gap:12px; }
+  .insight-grid { grid-template-columns:1fr; }
+  .insight-card { padding:22px 20px; }
+  .insight-card + .insight-card { border-top:1px solid var(--line); border-left:0; }
+  .insight-card-top { margin-bottom:18px; }
+  .insight-formula { min-height:0; }
+}
