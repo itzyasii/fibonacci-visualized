@@ -1,26 +1,42 @@
 # Advertisement placements
 
-Fibonacci Visualized reserves responsive advertisement space through the shared Next.js root layout.
+Fibonacci Visualized uses Google AdSense Auto ads. AdSense controls where responsive ads appear; the site should not display empty manual-ad placeholders alongside those placements.
 
-## Current behavior
+## Integration
 
-- At widths from 1380px, the right-hand advertisement rail is displayed beside the page.
-- At widths from 1720px, left and right advertisement rails are displayed around the main content.
-- Below 1380px, the right-hand slot moves into normal document flow after the page content. The left rail is hidden.
-- Slots have reserved minimum dimensions and are not fixed, sticky, or overlays.
-- Every slot is labelled "Advertisement" and currently renders an inert "Ad space" placeholder.
+- The Google AdSense loader is included once in the root layout and is enabled only in production.
+- The publisher verification meta tag remains in the document metadata.
+- The site does not create manual ad units or duplicate ad requests.
+- The root `ads.txt` file declares the publisher account using Google's required format.
 
-## Activating a provider
+## Protecting the learning experience
 
-No ad network is connected yet. Do not add a made-up publisher/client ID or slot ID.
+Review the Auto ads preview in AdSense before enabling or retaining placements. Exclude pages or areas where ads would interrupt the experience, especially:
 
-When an ad provider account is ready:
+- The interactive sequence lab and its controls.
+- Calculators, equation tools, and other interactive workspaces.
+- Quizzes, answer controls, and educational interactions.
+- Any area where an ad could be mistaken for navigation, a button, or learning content.
 
-1. Add the provider's verified publisher/client identifier through the appropriate environment variable or provider-approved configuration.
-2. Replace the contents of `AdvertisementSlot` in `components/advertisement-layout.tsx` with a provider-specific, accessible slot component.
-3. Configure distinct provider slot IDs for the left and right placements if the provider requires them.
-4. Load the provider script once, asynchronously, and only in production. Defer slot initialization until the slot is near the viewport where supported.
-5. Keep the reserved slot dimensions stable after the provider fills them, and do not render ads inside interactive visualizations, canvases, or controls.
-6. Review the provider's consent, privacy, and regional requirements before enabling personalized advertising.
+Prefer natural breaks between complete sections. Do not place ads over, inside, or immediately adjacent to interactive controls, canvases, charts, or forms. Keep ad density conservative and check desktop, tablet, and mobile previews.
 
-The provider integration must preserve the responsive breakpoints and must never use a fixed overlay or obstruct page interaction.
+These placement exclusions and density controls should be configured in the AdSense Auto ads settings; CSS cannot reliably control Google's dynamically inserted ads.
+
+## Future manual placements
+
+Do not add manual sidebar slots while Auto ads is handling placement. If a deliberate left/right desktop layout is desired later, first review Auto ads performance and disable or exclude overlapping automatic placements. Then:
+
+1. Add provider-approved responsive ad components with real slot IDs.
+2. Load the AdSense script once, asynchronously, through the shared application layout.
+3. Keep manual units outside interactive visualizations, canvases, controls, quizzes, and forms.
+4. Test layout stability and reading flow across desktop, tablet, and mobile.
+5. Review consent, privacy, and regional requirements before enabling personalized advertising.
+
+Never invent publisher or slot IDs, and never use fixed overlays that obstruct page interaction.
+
+## Review checklist outside the codebase
+
+- Confirm the site's AdSense review status in the AdSense account; a connected site is not necessarily approved to serve ads.
+- Configure a Google-certified consent management platform for visitors in the EEA, UK, and Switzerland when required by Google's consent rules.
+- Review the Auto ads preview and exclude interactive areas where placements would interrupt use.
+- After deployment, verify that `/ads.txt` is publicly reachable and that AdSense reports the publisher as authorized.
