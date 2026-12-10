@@ -59,12 +59,12 @@ export default function PrivacyPage() {
               website through advertising. If and when Google ads are served, Google and its
               advertising partners may use cookies, web beacons, IP addresses,
               or similar identifiers to deliver, measure, and improve ads.
-              These technologies may allow ads to be based on a visitor's
+              These technologies may allow ads to be based on a visitor&apos;s
               previous visits to this website or other websites.
             </p>
             <p>
               Third-party vendors, including Google, use cookies to serve ads
-              based on a user's prior visits to this website or other websites.
+              based on a user&apos;s prior visits to this website or other websites.
               Google's advertising cookies enable Google and its partners to
               serve ads based on visits to this site and/or other sites on the
               Internet.
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
           <section>
             <h2>Policy updates</h2>
             <p>
-              This policy may change when the website's features, advertising
+              This policy may change when the website&apos;s features, advertising
               partners, or legal requirements change. The latest revision date
               will be shown at the top of this page.
             </p>
