@@ -1,13 +1,13 @@
 # Advertisement placements
 
-Fibonacci Visualized currently uses Google AdSense Auto ads. AdSense controls where responsive ads appear; the site should not display empty manual-ad placeholders alongside those placements.
+Fibonacci Visualized uses Google AdSense Auto ads. AdSense controls where responsive ads appear; the site should not display empty manual-ad placeholders alongside those placements.
 
-## Current behavior
+## Integration
 
-- No decorative "Advertisement / Ad space" placeholders or empty sidebar rails are rendered.
-- The shared AdvertisementLayout remains as a lightweight integration point for future manual ad units.
-- Google Auto ads can choose placements and formats based on its settings and the available page content.
-- The site does not load a second AdSense script or create duplicate ad requests in application code.
+- The Google AdSense loader is included once in the root layout and is enabled only in production.
+- The publisher verification meta tag remains in the document metadata.
+- The site does not create manual ad units or duplicate ad requests.
+- The root `ads.txt` file declares the publisher account using Google's required format.
 
 ## Protecting the learning experience
 
@@ -33,3 +33,10 @@ Do not add manual sidebar slots while Auto ads is handling placement. If a delib
 5. Review consent, privacy, and regional requirements before enabling personalized advertising.
 
 Never invent publisher or slot IDs, and never use fixed overlays that obstruct page interaction.
+
+## Review checklist outside the codebase
+
+- Confirm the site's AdSense review status in the AdSense account; a connected site is not necessarily approved to serve ads.
+- Configure a Google-certified consent management platform for visitors in the EEA, UK, and Switzerland when required by Google's consent rules.
+- Review the Auto ads preview and exclude interactive areas where placements would interrupt use.
+- After deployment, verify that `/ads.txt` is publicly reachable and that AdSense reports the publisher as authorized.
