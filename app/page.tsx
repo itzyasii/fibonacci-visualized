@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { FibonacciVisualizer } from "@/components/visualizer";
 import { SiteFooter } from "@/components/site-footer";
 import { DiscoveryGallery } from "@/components/discovery-gallery";
-import { KnowledgeCheck } from "@/components/knowledge-check";
+import { UnderstandingCheck } from "@/components/understanding-check";
 
 const openingSequence = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
 
@@ -216,7 +216,7 @@ export default function HomePage() {
         </section>
 
 
-        <KnowledgeCheck />
+        <UnderstandingCheck />
 
         <DiscoveryGallery />
 
