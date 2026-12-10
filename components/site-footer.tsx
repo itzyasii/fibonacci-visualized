@@ -61,7 +61,11 @@ export function SiteFooter() {
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Fibonacci Visualized</span>
-        <span className="footer-bottom-note">An open invitation to keep asking why.</span>
+        <nav className="footer-legal-links" aria-label="About and legal">
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/privacy">Privacy</Link>
+        </nav>
         <Link href="/tools">Keep exploring <span aria-hidden="true">→</span></Link>
       </div>
     </footer>
