@@ -180,7 +180,7 @@ export function KnowledgeCheck() {
           </div>
           {selected !== null && (
             <div className={selected === current.answer ? "knowledge-feedback good" : "knowledge-feedback"}>
-              <strong>{selected === current.answer ? "That's right." : "Not quite — let's unpack it."}</strong>
+              <strong>{selected === current.answer ? "That's right." : "Not quite — let&apos;s unpack it."}</strong>
               <p>{current.explanation}</p>
               <details><summary>Why the other options don't fit</summary>
                 <ul>{current.options.map((option, i) => i !== current.answer && <li key={option}><strong>{option}:</strong> {current.distractors[i < current.answer ? i : i - 1] ?? "This does not satisfy the stated conditions."}</li>)}</ul>
