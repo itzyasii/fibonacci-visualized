@@ -44,6 +44,9 @@ export const metadata: Metadata = {
   verification: {
     google: "gtJY7yjoU20YhLJ3TL8oyKCnPWDzCWm6ErybtSlDcrs",
   },
+  other: {
+    "google-adsense-account": "ca-pub-1179324298187585",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
