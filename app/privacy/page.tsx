@@ -65,7 +65,7 @@ export default function PrivacyPage() {
             <p>
               Third-party vendors, including Google, use cookies to serve ads
               based on a user&apos;s prior visits to this website or other websites.
-              Google's advertising cookies enable Google and its partners to
+              Google&apos;s advertising cookies enable Google and its partners to
               serve ads based on visits to this site and/or other sites on the
               Internet.
             </p>
