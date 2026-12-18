@@ -61,6 +61,8 @@ export function FibonacciVisualizer() {
   const [notice, setNotice] = useState("");
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [animationPhase, setAnimationPhase] = useState<"idle" | "summing" | "forming">("idle");
+  const previousSequenceLength = useRef(sequence.length);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const chartRef = useRef<HTMLDivElement | null>(null);
 
@@ -139,6 +141,18 @@ export function FibonacciVisualizer() {
   }, [playing, sequence.length, limit, stop]);
 
   useEffect(() => {
+    if (previousSequenceLength.current === sequence.length) return;
+    previousSequenceLength.current = sequence.length;
+    setAnimationPhase("summing");
+    const formTimer = window.setTimeout(() => setAnimationPhase("forming"), 420);
+    const settleTimer = window.setTimeout(() => setAnimationPhase("idle"), 1120);
+    return () => {
+      window.clearTimeout(formTimer);
+      window.clearTimeout(settleTimer);
+    };
+  }, [sequence.length]);
+
+  useEffect(() => {
     const chart = chartRef.current;
     if (!chart) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -206,13 +220,16 @@ export function FibonacciVisualizer() {
             <div ref={chartRef} className="bar-chart" role="region" tabIndex={0} aria-label="Generated Fibonacci bars. Scroll horizontally to explore earlier terms; the latest term is kept in view."><div className="bar-chart-list" role="list" aria-label="Generated Fibonacci terms">
               {sequence.map((value, index) => {
                 const height = 16 + logBigInt(value + 1n) / maxLog * 170;
-                return <div className={`bar-column ${index === sequence.length - 1 ? "bar-current" : ""}`} role="listitem" key={index} title={`F${index}: ${value}`}>
+                const isSource = sequence.length > 2 && (index === sequence.length - 3 || index === sequence.length - 2);
+                const isGenerated = sequence.length > 2 && index === sequence.length - 1;
+                const animationClass = isSource && animationPhase === "summing" ? "bar-source" : isGenerated ? `bar-generated bar-phase-${animationPhase}` : "";
+                return <div className={`bar-column ${index === sequence.length - 1 ? "bar-current" : ""} ${animationClass}`} role="listitem" key={index} title={`F${index}: ${value}`}>
                   <span className="bar-value">{format(value)}</span><div className="sequence-bar" style={{ height: `${height}px` }} /><span className="bar-index">F{index}</span>
                 </div>;
               })}
             </div></div>
             <p className="bar-chart-hint">Swipe or scroll horizontally to explore · latest term stays in view</p>
-            <div className="sequence-equation"><span>{sequence.length >= 3 ? "LAST STEP" : "NEXT STEP"}</span><strong>{format(sequence[sequence.length >= 3 ? sequence.length - 3 : 0] ?? 0n)} + {format(sequence[sequence.length >= 3 ? sequence.length - 2 : 1] ?? 0n)}</strong><span className="equation-arrow">→</span><strong className="equation-result">{format(sequence.length >= 3 ? current : (sequence[0] ?? 0n) + (sequence[1] ?? 0n))}</strong></div>
+            <div className={`sequence-equation ${animationPhase !== "idle" ? `equation-${animationPhase}` : ""}`} aria-live="polite"><span>{animationPhase === "summing" ? "ADDING PREVIOUS TWO" : animationPhase === "forming" ? "NEW TERM FORMED" : sequence.length >= 3 ? "LAST STEP" : "NEXT STEP"}</span><strong>{format(sequence[sequence.length >= 3 ? sequence.length - 3 : 0] ?? 0n)} + {format(sequence[sequence.length >= 3 ? sequence.length - 2 : 1] ?? 0n)}</strong><span className="equation-arrow">→</span><strong className="equation-result">{format(sequence.length >= 3 ? current : (sequence[0] ?? 0n) + (sequence[1] ?? 0n))}</strong></div>
             <div className="lab-controls">
               <div className="primary-controls"><button type="button" className="lab-primary-button" onClick={next} disabled={sequence.length >= MAX_TERMS}>＋ Next term</button><button type="button" className="lab-secondary-button" onClick={playing ? stop : start}>{playing ? "Ⅱ Pause" : "▶ Auto play"}</button><button type="button" className="lab-quiet-button" onClick={stop} disabled={!playing}>Stop</button><button type="button" className="lab-quiet-button" onClick={reset}>Reset</button></div>
               <div className="range-control"><label htmlFor="term-limit">Auto-play limit <strong>{limit} terms</strong></label><input id="term-limit" type="range" min="3" max={MAX_TERMS} value={limit} onChange={(event) => setLimit(Number(event.target.value))}/></div>
