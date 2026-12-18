@@ -2063,3 +2063,74 @@ svg { max-width:100%; }
   .orbit-art .orbit-3d-svg { max-height:205px; }
   .orbit-art .orbit-caption { display:none; }
 }
+
+
+/* Fibonacci addition sequence — source terms combine before the new bar forms. */
+.bar-source .sequence-bar {
+  position:relative;
+  background:var(--lab-accent)!important;
+  box-shadow:0 0 0 3px var(--lab-accent-soft),0 0 18px color-mix(in srgb,var(--lab-accent) 24%,transparent);
+  animation:fib-source-pulse 420ms ease-in-out both;
+}
+.bar-source .bar-value,.bar-source .bar-index {
+  color:var(--lab-accent);
+  font-weight:600;
+}
+.bar-generated.bar-phase-summing .sequence-bar {
+  opacity:0;
+  transform:scaleY(.02);
+  transform-origin:bottom;
+}
+.bar-generated.bar-phase-forming .sequence-bar,
+.bar-generated.bar-phase-idle .sequence-bar {
+  opacity:1;
+  transform:scaleY(1);
+}
+.bar-generated.bar-phase-forming .sequence-bar {
+  animation:fib-bar-form 680ms cubic-bezier(.2,.75,.25,1) both;
+  background:var(--lab-accent);
+}
+.bar-generated.bar-phase-forming .bar-value {
+  animation:fib-value-arrive 420ms 180ms ease both;
+}
+.sequence-equation.equation-summing strong {
+  animation:fib-equation-emphasis 420ms ease both;
+}
+.sequence-equation.equation-forming .equation-result {
+  animation:fib-result-arrive 560ms cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes fib-source-pulse {
+  0% { transform:scaleY(1); filter:brightness(1); }
+  45% { transform:scaleY(1.045); filter:brightness(1.12); }
+  100% { transform:scaleY(1); filter:brightness(1); }
+}
+@keyframes fib-bar-form {
+  0% { opacity:.25; transform:scaleY(.02); }
+  72% { opacity:1; transform:scaleY(1.045); }
+  100% { opacity:1; transform:scaleY(1); }
+}
+@keyframes fib-value-arrive {
+  from { opacity:0; transform:translateY(5px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fib-equation-emphasis {
+  0% { opacity:.65; transform:translateY(3px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+@keyframes fib-result-arrive {
+  0% { opacity:.45; transform:translateX(-5px) scale(.94); }
+  70% { opacity:1; transform:translateX(1px) scale(1.06); }
+  100% { opacity:1; transform:translateX(0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bar-source .sequence-bar,.bar-generated .sequence-bar,
+  .bar-generated .bar-value,.sequence-equation.equation-summing strong,
+  .sequence-equation.equation-forming .equation-result {
+    animation:none!important;
+    transition:none!important;
+  }
+  .bar-generated.bar-phase-summing .sequence-bar {
+    opacity:1;
+    transform:none;
+  }
+}
