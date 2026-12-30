@@ -37,6 +37,7 @@ export function SiteFooter() {
 
         <nav className="footer-column" aria-label="Explore">
           <h2>Explore</h2>
+          <Link href="/learn/fibonacci">Fibonacci learning guide</Link>
           <Link href="/equations">The equation library</Link>
           <Link href="/#sequence">The Fibonacci sequence</Link>
           <Link href="/#nature">Patterns in nature</Link>
