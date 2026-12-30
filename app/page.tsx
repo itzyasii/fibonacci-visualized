@@ -1,4 +1,7 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 import { SiteHeader } from "@/components/site-header";
 import { FibonacciVisualizer } from "@/components/visualizer";
 import { SiteFooter } from "@/components/site-footer";
@@ -71,6 +74,7 @@ export default function HomePage() {
             <div className="hero-actions">
               <a className="button button-primary" href="#sequence">Explore the sequence <span aria-hidden="true">↗</span></a>
               <Link className="text-link" href="/tools">Open the math workspace <span aria-hidden="true">→</span></Link>
+              <Link className="text-link" href="/learn/fibonacci">Read the learning guide →</Link>
             </div>
             <div className="hero-note">
               <span className="note-dot" />
