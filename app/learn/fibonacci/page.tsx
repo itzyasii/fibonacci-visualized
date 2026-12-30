@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
+import { FibonacciVisualLesson } from "@/components/fibonacci-visual-lesson";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default function FibonacciGuide() {
           <h2>5. Common mistakes</h2>
           <ul><li>Confusing the index n with the value Fₙ.</li><li>Dividing by F₀ = 0 when computing a ratio.</li><li>Treating φ as an exact ratio of every pair of consecutive terms.</li><li>Assuming every spiral in nature is a Fibonacci spiral.</li></ul>
         </section>
+        <FibonacciVisualLesson />
       </div>
     </main>
     <SiteFooter />
