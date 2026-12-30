@@ -7,6 +7,7 @@ import { CalculusTools } from "@/components/calculus-tools";
 import { UnitConverter } from "@/components/unit-converter";
 import { SiteFooter } from "@/components/site-footer";
 import { ToolSelect } from "@/components/tool-select";
+import { toolLessons } from "@/lib/tool-lessons";
 
 const siteUrl = "https://fibonacci-visualized.netlify.app";
 const socialImage = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&h=630&fit=crop&crop=center";
@@ -182,6 +183,7 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ too
   const item = toolPages[tool as keyof typeof toolPages];
   if (!item) notFound();
 
+  const lesson = toolLessons[tool];
   const canonicalUrl = siteUrl + "/tools/" + tool;
   const toolNumber = String(Object.keys(toolPages).indexOf(tool) + 1).padStart(2, "0");
   const structuredData = {
@@ -281,6 +283,13 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ too
             <h2 id="tool-overview-title">Understand the idea <em>behind the result.</em></h2>
             <p>{item.overview}</p>
           </div>
+          {lesson && <div className="tool-seo-intro">
+            <p className="eyebrow">GUIDED EXPERIMENT</p>
+            <h2>{lesson.experiment}</h2>
+            <ol>{lesson.steps.map(step => <li key={step}>{step}</li>)}</ol>
+            <p><strong>Expected result:</strong> {lesson.result}</p>
+            <p><strong>Watch out:</strong> {lesson.caution}</p>
+          </div>}
           <div className="tool-seo-faq">
             <div className="tool-seo-faq-heading"><span>REFERENCE / 0{toolNumber}</span><h2>Questions worth asking.</h2></div>
             <div className="tool-seo-faq-list">
