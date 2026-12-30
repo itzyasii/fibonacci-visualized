@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { ScrollMotion } from "@/components/scroll-motion";
-import { WelcomeModal } from "@/components/welcome-modal";
 import { AdvertisementLayout } from "@/components/advertisement-layout";
 
 const siteUrl = "https://fibonacci-visualized.netlify.app";
@@ -47,7 +46,6 @@ export const metadata: Metadata = {
   other: {
     "google-adsense-account": "ca-pub-1179324298187585",
   },
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Fibonacci Visualized",
@@ -99,7 +97,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           />
         ) : null}
         <AdvertisementLayout>{children}</AdvertisementLayout>
-        <WelcomeModal />
         <ScrollMotion />
       </body>
     </html>
