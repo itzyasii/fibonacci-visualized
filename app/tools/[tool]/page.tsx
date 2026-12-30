@@ -132,6 +132,18 @@ const toolPages = {
   },
 } as const;
 
+const relatedTools: Record<string, readonly string[]> = {
+  fibonacci: ["sequences", "golden-ratio", "recurrence"],
+  sequences: ["fibonacci", "recurrence", "golden-ratio"],
+  "golden-ratio": ["fibonacci", "sequences", "recurrence"],
+  recurrence: ["fibonacci", "sequences", "golden-ratio"],
+  "number-theory": ["sequences", "fibonacci", "unit-converter"],
+  derivative: ["integral", "multivariable", "recurrence"],
+  integral: ["derivative", "multivariable", "unit-converter"],
+  multivariable: ["derivative", "integral", "unit-converter"],
+  "unit-converter": ["number-theory", "integral", "multivariable"],
+};
+
 export function generateStaticParams() {
   return Object.keys(toolPages).map((tool) => ({ tool }));
 }
@@ -303,7 +315,14 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ too
           </div>
           <div className="tool-seo-related">
             <span>CONTINUE EXPLORING</span>
-            <p>Mathematics connects one idea to another. Explore the <Link href="/tools">complete tool collection</Link>, read the <Link href="/equations">equations and their stories</Link>, or return to the <Link href="/">Fibonacci sequence visualizer</Link>.</p>
+            <h2>Related learning tools</h2>
+            <ul>
+              {relatedTools[tool]?.map(slug => {
+                const related = toolPages[slug as keyof typeof toolPages];
+                return <li key={slug}><Link href={"/tools/" + slug}>{related.title}</Link> — {related.intro}</li>;
+              })}
+            </ul>
+            <p>Read the <Link href="/learn/fibonacci">Fibonacci learning guide</Link>, explore the <Link href="/equations">equation library</Link>, or browse the <Link href="/tools">complete tool collection</Link>.</p>
           </div>
         </section>
       </main>
